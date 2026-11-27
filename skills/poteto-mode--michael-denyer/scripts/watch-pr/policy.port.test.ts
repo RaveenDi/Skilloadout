@@ -9,6 +9,7 @@ import {
   selectTierMajorStackDecision,
 } from "./policy.ts";
 import { fakeReader, failedCheck, pendingCheck } from "./fakes.test-helper.ts";
+import { unsettledSuiteChecks } from "./github.ts";
 import type {
   GitHubReader,
   NonEmpty,
@@ -151,17 +152,55 @@ describe("facts that change while the snapshot is read", () => {
       });
   });
 
+  it.each([
+    [
+      { mergeable: "UNKNOWN", mergeStateStatus: "DIRTY" },
+      "mergeStateStatus DIRTY -> CLEAN",
+    ],
+    [
+      { mergeable: "CONFLICTING", mergeStateStatus: "UNKNOWN" },
+      "mergeable CONFLICTING -> MERGEABLE",
+    ],
+  ] as const)(
+    "retries when one merge field is unknown and the other clears a known conflict (%j)",
+    async (facts, detail) => {
+      await expect(
+        read({
+          facts,
+          factsOnReread: { mergeable: "MERGEABLE", mergeStateStatus: "CLEAN" },
+          fastPath: { kind: "none-reported" },
+          rollupPages: [{ kind: "no-rollup" }],
+          commitRollups: [
+            { oid: "earlier", state: "SUCCESS" },
+            { oid: "head", state: null },
+          ],
+        })
+      ).rejects.toMatchObject({
+        failure: {
+          kind: "snapshot-changed",
+          retryable: true,
+          detail: expect.stringContaining(detail),
+        },
+      });
+    }
+  );
+
   it("keeps an unknown first read when GitHub computes mergeability before the re-read", async () => {
     const unknown = {
       mergeable: "UNKNOWN",
       mergeStateStatus: "UNKNOWN",
     } as const;
-    expect(
-      await read({
-        facts: unknown,
-        factsOnReread: { mergeable: "MERGEABLE", mergeStateStatus: "CLEAN" },
-      })
-    ).toMatchObject({ kind: "open", facts: unknown });
+    for (const facts of [
+      unknown,
+      { mergeable: "UNKNOWN", mergeStateStatus: "CLEAN" },
+      { mergeable: "MERGEABLE", mergeStateStatus: "UNKNOWN" },
+    ] as const)
+      expect(
+        await read({
+          facts,
+          factsOnReread: { mergeable: "MERGEABLE", mergeStateStatus: "CLEAN" },
+        })
+      ).toMatchObject({ kind: "open", facts });
     await expect(
       read({
         facts: unknown,
@@ -690,6 +729,24 @@ describe("a PR with no checks configured", () => {
       });
   });
 
+  it("keeps earlier passing CI in a conflicting head's unreported status", async () => {
+    const snapshot = await read({
+      facts: { mergeStateStatus: "DIRTY" },
+      commitRollups: [
+        { oid: "earlier", state: "SUCCESS" },
+        { oid: "head", state: null },
+      ],
+    });
+    expect(snapshot).toMatchObject({
+      kind: "open",
+      ci: { kind: "ci-unreported", hadPreviousPassingCi: true },
+    });
+    expect(classifyPr(snapshot)).toMatchObject({
+      kind: "blocker",
+      blocker: { kind: "merge-conflicts" },
+    });
+  });
+
   it("fails closed while the head may not have reported yet", async () => {
     const unsettled = [
       {
@@ -709,6 +766,7 @@ describe("a PR with no checks configured", () => {
 
 describe("check suites that no check read shows", () => {
   const gated = {
+    source: "check-suites",
     kind: "failed",
     name: "GitHub Actions check suite",
     reportedState: "ACTION_REQUIRED",
@@ -773,6 +831,30 @@ describe("check suites that no check read shows", () => {
     });
   });
 
+  it("reads suites while review threads are outstanding and rereads facts after both", async () => {
+    const reader = fakeReader();
+    const threads = Promise.withResolvers<void>();
+    reader.reviewThreadPage = async () => {
+      await threads.promise;
+      return { threads: [], endCursor: null };
+    };
+    const snapshot = readSnapshot({
+      reader,
+      context: context(40),
+      pendingHistory: "include",
+      allowDraft: false,
+    });
+    await new Promise<void>((resolve) => setImmediate(resolve));
+    const beforeRelease = [...reader.calls];
+    threads.resolve();
+    await snapshot;
+    expect(beforeRelease).toContain("unsettledSuites:head:reported");
+    expect(beforeRelease.filter((call) => call === "pullRequest")).toHaveLength(
+      1
+    );
+    expect(reader.calls.at(-1)).toBe("pullRequest");
+  });
+
   it("reads the head's suites only when no check has failed or is pending", async () => {
     const suiteReads = async (options: Parameters<typeof fakeReader>[0]) => {
       const reader = fakeReader(options);
@@ -792,5 +874,128 @@ describe("check suites that no check read shows", () => {
       expect(
         await suiteReads({ fastPath: { kind: "checks", checks: [check] } })
       ).toEqual([]);
+  });
+});
+
+describe("apps named with --expect-app", () => {
+  const queuedSuite = (slug: string, name: string) => ({
+    head_sha: "head",
+    status: "queued",
+    conclusion: null,
+    app: { slug, name },
+    latest_check_runs_count: 0,
+  });
+  const azure = queuedSuite("azure-pipelines", "Azure Pipelines");
+  const noChecks = {
+    fastPath: { kind: "none-reported" },
+    rollupPages: [{ kind: "no-rollup" }],
+    commitRollups: [{ oid: "head", state: null }],
+  } as const;
+  // The suite read goes through the real parser, so the slugs travel from
+  // the polling options to the classification.
+  const headWith = (
+    reported: Parameters<typeof fakeReader>[0],
+    ...suites: unknown[]
+  ): GitHubReader => {
+    const reader = fakeReader({ ...reported, facts: { reviewDecision: null } });
+    reader.unsettledSuites = async (_context, head, checksRead, expectedApps) =>
+      unsettledSuiteChecks(
+        [{ total_count: suites.length, check_suites: suites }],
+        head,
+        checksRead,
+        expectedApps
+      );
+    return reader;
+  };
+  const watch = async (
+    reader: GitHubReader,
+    expectedApps?: readonly string[]
+  ) => {
+    const emitted: ProgressVerdict[] = [];
+    const verdict = await runSimple({
+      dependencies: dependencies(reader, ticking(), emitted, 120),
+      contexts: [context(50)],
+      mode: "single",
+      statusOnly: false,
+      options: { ...options, expectedApps },
+    });
+    return { verdict, emitted: kinds(emitted) };
+  };
+
+  it("waits on a named app's queued suite with no runs, with or without another app's check", async () => {
+    for (const reported of [{}, noChecks]) {
+      const { verdict, emitted } = await watch(headWith(reported, azure), [
+        "azure-pipelines",
+      ]);
+      expect(new Set(emitted)).toEqual(new Set(["WAITING:pending-checks"]));
+      expect(verdict).toMatchObject({
+        kind: "TIMEOUT",
+        exitCode: 5,
+        reason: { kind: "pending-checks" },
+      });
+    }
+  });
+
+  it("waits on a named app's queued suite in a queued stack too", async () => {
+    const waits = async (expectedApps?: readonly string[]) => {
+      const emitted: ProgressVerdict[] = [];
+      await runQueued({
+        dependencies: dependencies(
+          headWith({}, azure),
+          ticking(),
+          emitted,
+          120
+        ),
+        contexts: [context(50)],
+        options: { ...options, expectedApps },
+      });
+      return kinds(emitted);
+    };
+    expect(await waits(["azure-pipelines"])).toContain(
+      "WAITING:pending-checks"
+    );
+    expect(await waits()).not.toContain("WAITING:pending-checks");
+  });
+
+  it("names each app whose suite it did not count in the ready proof", async () => {
+    const claude = queuedSuite("claude", "Claude");
+    for (const [reported, ci] of [
+      [{}, "ci-clean"],
+      [noChecks, "ci-none"],
+    ] as const) {
+      expect(
+        (await watch(headWith(reported, azure, claude))).verdict
+      ).toMatchObject({
+        kind: "READY",
+        scope: {
+          pr: {
+            proof: {
+              ci: {
+                kind: ci,
+                queuedWithoutRuns: [
+                  { name: "Azure Pipelines", slug: "azure-pipelines" },
+                  { name: "Claude", slug: "claude" },
+                ],
+              },
+            },
+          },
+        },
+      });
+      expect(
+        (await watch(headWith(reported, claude), ["azure-pipelines"])).verdict
+      ).toMatchObject({
+        kind: "READY",
+        scope: {
+          pr: {
+            proof: {
+              ci: {
+                kind: ci,
+                queuedWithoutRuns: [{ name: "Claude", slug: "claude" }],
+              },
+            },
+          },
+        },
+      });
+    }
   });
 });

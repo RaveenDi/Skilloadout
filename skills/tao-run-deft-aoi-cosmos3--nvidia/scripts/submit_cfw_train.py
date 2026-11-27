@@ -80,7 +80,7 @@ def validate_existing_dcp_output(
 
 def default_bank() -> pathlib.Path:
     configured = os.environ.get("TAO_SKILL_BANK_PATH")
-    return pathlib.Path(configured).expanduser().resolve() if configured else pathlib.Path(__file__).resolve().parents[4]
+    return pathlib.Path(configured).expanduser().resolve() if configured else pathlib.Path(__file__).resolve().parents[3]
 
 
 def resolve_image(skill_bank: pathlib.Path) -> tuple[str, str]:

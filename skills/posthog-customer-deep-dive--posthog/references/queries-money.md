@@ -22,11 +22,11 @@ The dbt line-item tables (`dbt_billing_upcoming_line_items_latest`, `dbt_billing
 
 ## credit-contract-phase
 
-Every account on a contract or holding credit. One row per org: where the contract sits, whether the renewal is signed, and when the credit runs out, in one read. Three of its fields exist nowhere else in this skill: `contract_phase`, `sf_renewal_signed` and `sf_opp_url`.
+Every account on a contract or holding credit. One row per org: where the contract sits, whether the renewal is signed, and when the credit runs out, in one read. Three of its fields exist nowhere else in this skill: `contract_phase`, `renewal_state` and `next_contract_starts_at`.
 
 ```sql
 SELECT contract_phase, contract_starts_at, contract_ends_at, contract_length_months, contract_month,
-       months_to_renewal, sf_renewal_signed, sf_opp_url, sf_order_form_url, sf_contract_credit,
+       months_to_renewal, renewal_state, next_contract_starts_at, sf_contract_credit, credit_program, is_multi_year,
        stripe_account_balance, credit_runway_days, credit_expires_at, projected_credit_depletion_date,
        credit_expiry_to_depletion_months, usage_mrr, forecasted_usage_mrr, forecasted_usage_mrr_change_pct
 FROM accounts_credit_props
@@ -34,7 +34,7 @@ WHERE organization_id = '<ORG_ID>'
 LIMIT 1
 ```
 
-`contract_phase` is set only on contract accounts, so a blank phase on a monthly self-serve account is correct and never a gap. The view holds only Customer Analytics accounts that are neither ignored nor churned, so no row means the org is outside it, not that it has no credit: `money-picture` still has the balance and the discount, and the runway is then unmeasured unless you compute it from the balance over daily spend. `forecasted_usage_mrr` is the gross figure; the forecast for the header is `forecasted_mrr` on `onboarding-state`. Credit running out before `contract_ends_at` is the header line Step 4 asks for; read `projected_credit_depletion_date` against it and show both dates.
+`contract_phase` is set only on contract accounts (plus `Expired` on any account whose plan ended in the last 30 days), so a blank phase on a monthly self-serve account is correct and never a gap. **Whether the renewal is signed is `renewal_state`, never the phase**: it reads `signed` (a closed-won next-term Salesforce opp starting in the future, dated by `next_contract_starts_at`), `lost`, or blank, and a renewal signed early leaves the phase at `Active` until the new term starts. The view no longer carries the Salesforce opp or order-form links. The view holds only Customer Analytics accounts that are neither ignored nor churned, so no row means the org is outside it, not that it has no credit: `money-picture` still has the balance and the discount, and the runway is then unmeasured unless you compute it from the balance over daily spend. `forecasted_usage_mrr` is the gross figure; the forecast for the header is `forecasted_mrr` on `onboarding-state`. Credit running out before `contract_ends_at` is the header line Step 4 asks for; read `projected_credit_depletion_date` against it and show both dates.
 
 ## money-picture
 
@@ -152,7 +152,7 @@ How to read it:
 
 **The product analytics limit caps more than the product analytics line**: on real invoices it has held the product analytics, identified events and group analytics lines together to the limit (two months landing at $1,000.01 and $1,750.00 against limits of $1,000 and $1,750). So compare it with the sum of those three lines in `invoice-line-items` or `in-flight-period`, and confirm on the account's own invoice before saying how close they are.
 
-**Credit products are capped in credits, not dollars**: `custom_limits_map` holds the dollar limit, while the cap billing enforces for PostHog Desktop, PostHog AI, signals and Replay Vision sits in credits on `postgres.posthog_organization.usage` (`eu_postgres_posthog_organization` on EU) (`posthog_code_credits`, `ai_credits`, `signals_credits`, `replay_vision_credits`, each with its used count). Read both before saying how close a credit product is to its limit. The `billing subscription invoice projected` event carries billing's own per-product projection, a cross-check on the `in-flight-period` forecast that can lag it.
+**Credit products are capped in credits, not dollars**: `custom_limits_map` holds the dollar limit, while the cap billing enforces for PostHog Desktop, PostHog AI, signals and Replay Vision sits in credits on `postgres.posthog_organization.usage` (`eu_postgres_posthog_organization` on EU) (`posthog_code_credits`, `ai_credits`, `signals_credits`, `replay_vision_credits`, each with its used count). Read both before saying how close a credit product is to its limit. The `billing subscription invoice projected` event carries billing's own per-product projection, a cross-check on the `in-flight-period` forecast that can lag it. Its properties are named `<product>_projected_amount` and `<product>_projected_usage`; read the real keys with `JSONExtractKeys` before selecting one, because a guessed name returns an empty string on every row rather than an error.
 
 **A limit set to $0 can vanish from `custom_limits_map`**: the update has fired `limit removed` seconds later and left no key, so where `billing-limit-updates` shows a recent $0, quote that as the latest limit and say the map disagrees.
 
@@ -263,6 +263,7 @@ ORDER BY period_end ASC
 LIMIT 1
 ```
 
+- **`iwa_summary_customer_month` has no `period_start`**, so selecting it errors: the row is keyed by `period_end`, as the query above uses.
 - **Read the one open period, never a sum.** The open cycle is normally labelled `upcoming`, but an early cycle can be labelled `completed` while it is still open, which is why the query takes the earliest row ending after now rather than filtering on the label. `upcoming_duplicated` rows are the same forecast copied into the following months, so summing across rows multiplies the bill.
 - **The forecast is a linear projection to period end, not the accrued charge**, and the two diverge hard on a one-off. It assumes the current burn rate continues, so a migration export or a backfill that has already finished is projected as if it runs all month, and the number decays toward the real one as the period closes. Price the units yourself against the tiers, and say which of the two figures you are quoting. Never hand a customer the forecast as "your bill" on an account whose spike has stopped.
 - **Its total can differ from `Forecasted MRR`.** This is the upcoming invoice's per-product view; the header's forecast is `forecasted_mrr` on `onboarding-state`, which adds platform add-ons after credits. Quote this one only for the per-product split, and say so when the two differ.

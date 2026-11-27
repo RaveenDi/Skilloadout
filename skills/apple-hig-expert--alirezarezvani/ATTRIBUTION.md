@@ -2,7 +2,7 @@
 
 - **Item:** Apple Hig Expert (`apple-hig-expert`)
 - **Original source:** https://github.com/alirezarezvani/claude-skills/tree/main/product-team/apple-hig-expert/skills/apple-hig-expert
-- **Repository:** https://github.com/alirezarezvani/claude-skills @ `f8593c494121`
+- **Repository:** https://github.com/alirezarezvani/claude-skills @ `d3cc4c620288`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

@@ -2,7 +2,7 @@
 
 - **Item:** Designer Resume (`designer-resume`)
 - **Original source:** https://github.com/reactive-resume/reactive-resume/tree/main/plugins/reactive-resume/skills/designer-resume
-- **Repository:** https://github.com/reactive-resume/reactive-resume @ `897bcf8e740a`
+- **Repository:** https://github.com/reactive-resume/reactive-resume @ `88b337550eb5`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

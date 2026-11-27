@@ -14,7 +14,7 @@ description: >
   rich/reasoning annotation, one-off Cosmos training, or generic anomaly
   generation.
 license: Apache-2.0 AND CC-BY-4.0
-compatibility: Requires the companion TAO skill-bank skills from `eval.config`, host Python with `pyarrow`, `yaml`, and either Python 3.11+ `tomllib` or Python 3.10 with the `tomli` fallback used by the shared `cosmos_workflow.py` planner, the selected platform's native CLI, and PR 230 model helper `--backend`.
+compatibility: Requires the companion TAO skills, which ship in the same plugin, host Python with `pyarrow`, `yaml`, and either Python 3.11+ `tomllib` or Python 3.10 with the `tomli` fallback used by the shared `cosmos_workflow.py` planner, the selected platform's native CLI, and PR 230 model helper `--backend`.
 metadata:
   author: NVIDIA Corporation
   version: "0.2.0"
@@ -165,7 +165,7 @@ credential value.
   See `references/cosmos-reason.md` and
   `references/tao-mine-aoi-images.md`.
 
-Read `skills/models/tao-finetune-cosmos-reason/SKILL.md`, its
+Read `skills/tao-finetune-cosmos-reason/SKILL.md`, its
 `references/skill_info.yaml`, and the selected Framework backend contract
 before authoring a spec. Replace every dataset/output path with the chosen
 platform's compute-frame path and preserve the selected model variant.

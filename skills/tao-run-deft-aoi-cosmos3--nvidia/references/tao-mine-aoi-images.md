@@ -1,6 +1,6 @@
 # Cosmos3 AOI Real-Pair Mining
 
-Read `skills/data/tao-mine-aoi-images/SKILL.md` before launch. Reuse its fixed
+Read `skills/tao-mine-aoi-images/SKILL.md` before launch. Reuse its fixed
 three-step flow: embed Proxy targets, embed the Mining source pool with the
 same encoder, then run nearest-neighbor mining. Dispatch each GPU invocation
 through the selected platform's four verbs and give each invocation its own
@@ -67,7 +67,7 @@ is a hard stop.
 After the cosine floor, drop filepaths selected by prior iterations:
 
 ```bash
-"$PYTHON" "$BANK_ROOT/skills/data/tao-mine-aoi-images/scripts/filter_mined_history.py" \
+"$PYTHON" "$BANK_ROOT/skills/tao-mine-aoi-images/scripts/filter_mined_history.py" \
   --candidate-parquet "$MINING_DIR/mined_candidates.parquet" \
   --output-parquet "$MINING_DIR/mined_filtered.parquet" \
   --history-file "$RESULTS_DIR/mining_history.json" \

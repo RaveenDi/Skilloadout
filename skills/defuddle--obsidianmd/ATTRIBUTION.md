@@ -2,7 +2,7 @@
 
 - **Item:** Defuddle (`defuddle`)
 - **Original source:** https://github.com/obsidianmd/obsidian-skills/tree/main/plugins/obsidian/skills/defuddle
-- **Repository:** https://github.com/obsidianmd/obsidian-skills @ `462a27fa456e`
+- **Repository:** https://github.com/obsidianmd/obsidian-skills @ `9c9560a870fd`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

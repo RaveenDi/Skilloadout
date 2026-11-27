@@ -2,7 +2,7 @@
 
 - **Item:** Unity Skills (`unity-skills`)
 - **Original source:** https://github.com/Besty0728/Unity-Skills/tree/main/SkillsForUnity/unity-skills~
-- **Repository:** https://github.com/Besty0728/Unity-Skills @ `b33c7ba7ec4f`
+- **Repository:** https://github.com/Besty0728/Unity-Skills @ `f556d9487f05`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

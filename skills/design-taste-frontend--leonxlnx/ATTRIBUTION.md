@@ -2,7 +2,7 @@
 
 - **Item:** Design Taste Frontend (`design-taste-frontend`)
 - **Original source:** https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill
-- **Repository:** https://github.com/Leonxlnx/taste-skill @ `f6b76575f949`
+- **Repository:** https://github.com/Leonxlnx/taste-skill @ `952435f63ace`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

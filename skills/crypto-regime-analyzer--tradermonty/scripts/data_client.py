@@ -33,10 +33,18 @@ import json
 import math
 import os
 import time
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 from pathlib import Path
 
+from coingecko_payloads import (
+    PayloadError,
+    cached_closes,
+    dominance_value,
+    global_rows,
+    market_chart_rows,
+)
 from numeric_utils import MAX_ABS_FUNDING_RATE
 
 try:
@@ -99,6 +107,8 @@ class DataClient:
     """Fetch + cache market data for the crypto regime analysis."""
 
     def __init__(self, cache_dir: str, top_n: int = 20, quiet: bool = False):
+        if isinstance(top_n, bool) or not isinstance(top_n, int) or top_n <= 0:
+            raise ValueError("top_n must be a positive integer")
         self.cache_dir = cache_dir
         self.top_n = top_n
         self.quiet = quiet
@@ -152,9 +162,15 @@ class DataClient:
         """Top-N non-stable, non-wrapped coins by market cap."""
         cache_key = f"universe_top{self.top_n}"
         excluded = STABLECOIN_IDS | WRAPPED_OR_STAKED_IDS | NON_CRYPTO_BETA_IDS
-        cached = self._cached(cache_key)
-        if cached and not any(coin["id"] in excluded for coin in cached):
-            return cached
+        cache_exists = os.path.exists(self._cache_path(cache_key))
+        try:
+            cached = self._cached(cache_key)
+        except (ValueError, UnicodeError):
+            raise ValueError("COINGECKO_UNIVERSE_INVALID_CACHE") from None
+        if cached is not None or cache_exists:
+            self._validate_universe_rows(cached)
+            if not any(coin["id"] in excluded for coin in cached):
+                return cached
         raw = self._get(
             f"{COINGECKO_BASE}/coins/markets",
             {
@@ -168,33 +184,67 @@ class DataClient:
                 "sparkline": "false",
             },
         )
+        self._validate_universe_rows(raw)
         universe = [
             {"id": c["id"], "symbol": c["symbol"].upper()} for c in raw if c["id"] not in excluded
         ][: self.top_n]
+        if not universe:
+            raise ValueError("COINGECKO_UNIVERSE_EMPTY_AFTER_EXCLUSIONS")
         self._store(cache_key, universe)
         return universe
 
+    @staticmethod
+    def _validate_universe_rows(rows) -> None:
+        """Reject provider/cache drift before using IDs as URL/cache path parts."""
+        if not isinstance(rows, list) or not rows:
+            raise ValueError("COINGECKO_UNIVERSE_EMPTY_OR_MALFORMED")
+        for row in rows:
+            if not isinstance(row, dict) or any(
+                not isinstance(row.get(field), str) or not row[field].strip()
+                for field in ("id", "symbol")
+            ):
+                raise ValueError("COINGECKO_UNIVERSE_INVALID_IDENTIFIER")
+            coin_id = row["id"]
+            if (
+                coin_id in {".", ".."}
+                or any(c in coin_id for c in "/\\?#%")
+                or any(unicodedata.category(c).startswith("C") for c in coin_id)
+            ):
+                raise ValueError("COINGECKO_UNIVERSE_UNSAFE_ID")
+
+    def _series_cache(self, name: str, validator):
+        """Distinguish a missing file from invalid cached null/empty evidence."""
+        present = os.path.exists(self._cache_path(name))
+        try:
+            cached = self._cached(name)
+        except (ValueError, UnicodeError):
+            raise PayloadError("COINGECKO_SERIES_INVALID_CACHE") from None
+        if cached is not None or present:
+            return True, validator(cached)
+        return False, None
+
     def fetch_history(self, coin_id: str) -> list:
-        """Daily closes (oldest -> newest) for one coin."""
-        cached = self._cached(f"hist_{coin_id}")
-        if cached:
+        """Daily closes in provider order; reject drift before cache writes."""
+        self._validate_universe_rows([{"id": coin_id, "symbol": "history"}])
+        found, cached = self._series_cache(f"hist_{coin_id}", cached_closes)
+        if found:
             return cached
         raw = self._get(
             f"{COINGECKO_BASE}/coins/{coin_id}/market_chart",
             {"vs_currency": "usd", "days": HISTORY_DAYS},
         )
-        closes = [p[1] for p in raw.get("prices", [])]
+        closes = [row["price"] for row in market_chart_rows(raw)]
         self._store(f"hist_{coin_id}", closes)
         time.sleep(REQUEST_DELAY_S)
         return closes
 
     def fetch_dominance(self) -> float:
-        """Current BTC dominance % and append to local history file."""
-        cached = self._cached("dominance_now")
-        if cached is not None:
+        """Validate current dominance before caching or appending local history."""
+        found, cached = self._series_cache("dominance_now", dominance_value)
+        if found:
             return cached
         raw = self._get(f"{COINGECKO_BASE}/global")
-        dom = raw["data"]["market_cap_percentage"]["btc"]
+        dom = global_rows(raw)[0]["btc_dominance"]
         self._store("dominance_now", dom)
         self._append_dominance_history(dom)
         return dom

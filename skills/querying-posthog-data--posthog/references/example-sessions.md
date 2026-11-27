@@ -13,7 +13,7 @@ SELECT
 FROM
     sessions
 WHERE
-    and(less($start_timestamp, toDateTime('2026-11-19 11:59:17.082544')), greater($start_timestamp, toDateTime('2026-11-18 11:59:12.082896')))
+    and(less($start_timestamp, toDateTime('2025-12-10 00:00:00.000000')), greater($start_timestamp, toDateTime('2025-12-09 00:00:00.000000')))
 ORDER BY
     $start_timestamp DESC
 LIMIT 50000

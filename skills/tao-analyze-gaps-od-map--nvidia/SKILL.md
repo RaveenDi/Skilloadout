@@ -60,9 +60,9 @@ Do not hand-write the spec. Copy the template and fill in the `null`s — every
 tuning value it already carries is the one this stage wants — then validate:
 
 ```bash
-cp skills/data/tao-analyze-gaps-od-map/assets/default_object_detection.yaml "$SPEC"
+cp skills/tao-analyze-gaps-od-map/assets/default_object_detection.yaml "$SPEC"
 # fill ground_truth_ann_path, inference_ann_path, images_dir, results_dir, kpi, input_format
-python3 skills/data/tao-analyze-gaps-od-map/scripts/verify_object_detection_spec.py --spec "$SPEC"
+python3 skills/tao-analyze-gaps-od-map/scripts/verify_object_detection_spec.py --spec "$SPEC"
 ```
 
 `verify` rejects the spellings that fail — uppercase `input_format`, relative or
@@ -73,7 +73,7 @@ warns when a fallback is above zero, since that gates classes you did not list.
 
 ## Quick Start
 
-Run from the `tao-skill-bank` repo root.
+Run from the bank root, the plugin folder that `$TAO_SKILL_BANK_PATH` names.
 
 **Write the spec into the results directory.** The run emits four artifacts and
 does not retain the spec, so a completed gap analysis otherwise cannot tell you

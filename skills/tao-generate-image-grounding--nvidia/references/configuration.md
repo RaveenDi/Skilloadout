@@ -36,7 +36,7 @@ image_grounding:
       timeout: 120
     openai:                             # For OpenAI-compatible endpoints (NIM, vLLM, etc.)
       api_key: ""
-      base_url: ""                      # e.g. "https://inference-api.nvidia.com/v1" — no /chat/completions suffix
+      base_url: ""                      # e.g. "https://<your-endpoint>/v1" — no /chat/completions suffix
       model_name: ""                    # e.g. "Qwen/Qwen3-VL-235B-A22B-Instruct"
       temperature: 0.7
       max_tokens: 4096
@@ -87,7 +87,7 @@ Temperature guidance:
 
 For self-hosted models, the pipeline accepts any endpoint that speaks the OpenAI chat-completions API. Two common ways to provision one:
 
-1. **`skills/applications/tao-run-inference-service` skill** — workflow for standing up a TAO inference microservice locally. Should support Cosmos, Qwen, and Gemma. Check that skill's `references/service.yaml` `valid_network_arch_config_basenames` for the current model list.
+1. **`skills/tao-run-inference-service` skill** — workflow for standing up a TAO inference microservice locally. Should support Cosmos, Qwen, and Gemma. Check that skill's `references/service.yaml` `valid_network_arch_config_basenames` for the current model list.
 2. **Bring-your-own deployment** — vLLM, NIM, or any other OpenAI-compatible server.
 ```yaml
 image_grounding:

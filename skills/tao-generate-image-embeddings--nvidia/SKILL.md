@@ -68,7 +68,7 @@ When embeddings feed a mining step, every parquet compared against another must 
 
 ## Quick Start
 
-Run from the `tao-skill-bank` repo root.
+Run from the bank root, the plugin folder that `$TAO_SKILL_BANK_PATH` names.
 
 **Write the spec beside the output parquet.** The run does not retain it, so the
 embeddings otherwise carry no record of the encoder that produced them. That
@@ -82,7 +82,7 @@ SPEC="$OUT_DIR/image_embeddings.yaml"            # spec lives beside its output
 RUN_ROOT=/absolute/path/that/contains/parquets/images/and/results
 GPU_COUNT=1
 
-python3 skills/data/tao-generate-image-embeddings/scripts/verify_image_embeddings_spec.py \
+python3 skills/tao-generate-image-embeddings/scripts/verify_image_embeddings_spec.py \
   --spec "$SPEC"
 
 DS_IMAGE="$(scripts/resolve_versions_key.py images.tao_toolkit.data_services)"
@@ -122,14 +122,14 @@ the template and fill in the `null`s. Every tuning value it already carries is
 the one this stage wants — change one only deliberately.
 
 ```bash
-cp skills/data/tao-generate-image-embeddings/assets/default_image_embeddings.yaml "$SPEC"
+cp skills/tao-generate-image-embeddings/assets/default_image_embeddings.yaml "$SPEC"
 ```
 
 Fill `input_parquet`, `output_parquet` and — if not using the default encoder —
 `model` and `model_path`, all as absolute paths, then validate:
 
 ```bash
-python3 skills/data/tao-generate-image-embeddings/scripts/verify_image_embeddings_spec.py --spec "$SPEC"
+python3 skills/tao-generate-image-embeddings/scripts/verify_image_embeddings_spec.py --spec "$SPEC"
 ```
 
 ```yaml
@@ -167,7 +167,7 @@ docker image inspect "$DS_IMAGE" > /dev/null || docker pull "$DS_IMAGE"
 3. Validate the spec:
 
 ```bash
-python3 skills/data/tao-generate-image-embeddings/scripts/verify_image_embeddings_spec.py \
+python3 skills/tao-generate-image-embeddings/scripts/verify_image_embeddings_spec.py \
   --spec "$SPEC"
 ```
 

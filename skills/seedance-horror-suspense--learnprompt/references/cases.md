@@ -112,7 +112,7 @@ The group reaches temporary safety behind the storefront. The guard slowly looks
 
 ## E3 · Infected Attack on a Japanese Highway Bus
 
-- Seedance 2.5 · creator: @auqibhabib · heat: 93 · stability: 76
+- Seedance 2.5 · creator: @auqibhabib · heat: 92 · stability: 76
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-cinematic-horror-action-short-film-set-aboard-a-japanese-highway-bus-during-the-5bc85c0e13d8) · [finished media](https://media.goodcase.ai/cases/167033959b74.mp4) · [poster](https://media.goodcase.ai/cases/f5434503545d.jpg) · [original source](https://x.com/auqibhabib/status/2102265619416768799)
 - Summary: Bus driver and conductor stop sudden attack, all passengers safe. Seedance 2.5 Prompt: Cinematic horror-action short film set aboard a Japanese highway bus duri…
 
@@ -178,7 +178,7 @@ Natural diegetic sound throughout — gasping, screaming, bus brakes screeching,
 
 ## E4 · University Lab Infection Turns Students into Zombies
 
-- Seedance 2.5 · creator: @AIwithSynthia · heat: 92
+- Seedance 2.5 · creator: @AIwithSynthia · heat: 91
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-create-a-photorealistic-live-action-zombie-horror-sequence-inside-a-modern-univ-8c8bb77e9ccd) · [finished media](https://media.goodcase.ai/cases/dbdca4f6279f.mp4) · [poster](https://media.goodcase.ai/cases/17336ecf1069.jpg) · [original source](https://x.com/AIwithSynthia/status/2106955772395659431)
 - Summary: The College Lab Infection 🧟‍♀️ Seedance 2.5 on @wavespeed_ai Prompt: Create a photorealistic live-action zombie-horror sequence inside a modern university scie…
 
@@ -218,7 +218,7 @@ NEGATIVE: Excessive gore, graphic dismemberment, graphic eye gore, anime, cartoo
 
 ## E5 · A Woman Turns Zombie and Hunts Survivors in a Parking Garage
 
-- Seedance 2.5 · creator: @AIwithSynthia · heat: 90
+- Seedance 2.5 · creator: @AIwithSynthia · heat: 89
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-0-3s-a-young-korean-woman-in-a-fitted-blue-crop-top-and-white-shorts-walks-thr-3c95ae30346a) · [finished media](https://media.goodcase.ai/cases/4188ecfb268c.mp4) · [poster](https://media.goodcase.ai/cases/d1ba7a99ee62.jpg) · [original source](https://x.com/AIwithSynthia/status/2113840061104206005)
 - Summary: AI can do extraordinary things . 👇is one such example Made using Seedance 2.5 Prompt : 0–3s: A young Korean woman in a fitted blue crop top and white shorts wa…
 
@@ -242,7 +242,7 @@ STYLE: Photorealistic Korean horror, creepy laughter, milky-white eyes, realisti
 
 ## E6 · Neighbors Fight Back Against an Infected Attack at Dusk
 
-- Seedance 2.5 · creator: @auqibhabib · heat: 83
+- Seedance 2.5 · creator: @auqibhabib · heat: 82
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-cinematic-horror-action-short-film-opens-with-an-instant-attack-no-slow-build-f8ebf859523e) · [finished media](https://media.goodcase.ai/cases/8f39846baced.mp4) · [poster](https://media.goodcase.ai/cases/c3e3f99fd4c6.jpg) · [original source](https://x.com/auqibhabib/status/2107346452494381298)
 - Summary: Sudden outbreak on quiet suburban street, residents fight back and contain the threat. Seedance 2.5 Prompt: Cinematic horror-action short film, opens with an in…
 
@@ -308,7 +308,7 @@ Made with seedance 2.5 on @SocialSight
 
 ## E7 · 韩国惊悚片电梯恐怖续写提示词
 
-- Seedance 2.5 · creator: @navi_Ai2 · heat: 82
+- Seedance 2.5 · creator: @navi_Ai2 · heat: 81
 - Evidence: [GoodCase](https://goodcase.ai/cases/case-5be984665a55) · [finished media](https://media.goodcase.ai/cases/3740eeb93988.mp4) · [poster](https://media.goodcase.ai/cases/bd59842ddacc.jpg) · [original source](https://x.com/navi_Ai2/status/2115811148796678209)
 - Summary: 使用 Seedance 2.5 生成的悬疑续写提示词，讲述一名男子在电梯中通过手机屏幕看到自己分身（doppelganger）的韩国真人惊悚故事。
 
@@ -332,7 +332,7 @@ No existing movie references, no copyrighted characters, no logos, no watermarks
 
 ## E8 · Zombie Attack in a Japanese Classroom
 
-- Seedance 2.5 · creator: @AIwithkhan · heat: 81
+- Seedance 2.5 · creator: @AIwithkhan · heat: 79
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-create-a-short-ultra-realistic-japanese-high-school-horror-action-sequence-fea-5cf4a965e81a) · [finished media](https://media.goodcase.ai/cases/679f1e6b50a2.mp4) · [poster](https://media.goodcase.ai/cases/bd58f9078734.jpg) · [original source](https://x.com/AIwithkhan/status/2100575957451153626)
 - Summary: One drop, one bite, and the safest place in school became a nightmare. 😳 Seedance 2.5 Prompt : Create a short, ultra-realistic Japanese high-school horror-acti…
 

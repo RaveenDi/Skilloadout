@@ -2,7 +2,7 @@
 
 - **Item:** Tui Tester (`tui-tester`)
 - **Original source:** https://github.com/google-gemini/gemini-cli/tree/main/.gemini/skills/tui-tester
-- **Repository:** https://github.com/google-gemini/gemini-cli @ `d4cb1713fd7f`
+- **Repository:** https://github.com/google-gemini/gemini-cli @ `60f8082b14ff`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

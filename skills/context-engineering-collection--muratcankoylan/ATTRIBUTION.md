@@ -2,7 +2,7 @@
 
 - **Item:** Context Engineering Collection (`context-engineering-collection`)
 - **Original source:** https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/tree/main
-- **Repository:** https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering @ `9ff0c99108b3`
+- **Repository:** https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering @ `9f062cad10b9`
 - **License:** MIT (resolved via skill)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

@@ -93,7 +93,6 @@
     "context-fundamentals--muratcankoylan",
     "multi-agent-patterns--muratcankoylan",
     "context-engineering--addyosmani",
-    "huggingface-llm-trainer--huggingface",
     "llm-evaluation--wshobson",
     "prompt-optimizer--getsentry",
     "karpathy-guidelines--multica-ai"
@@ -168,7 +167,6 @@
     "robotics-software-principles--arpitg1304",
     "robot-perception--arpitg1304",
     "rerun-data-model--rerun-io",
-    "rerun-urdf--rerun-io",
     "embedded-systems--jeffallan",
     "embedded-iot-mentor--alirezarezvani",
     "m5-onboard--anthropics",

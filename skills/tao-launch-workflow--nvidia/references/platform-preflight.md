@@ -3,16 +3,30 @@
 The `tao-launch-workflow` skill points here for the full per-platform preflight steps.
 
 First verify the bank path and required shared helpers. Reuse the plugin's
-`TAO_SKILL_BANK_PATH` when set. Otherwise obtain a complete checkout at the
-installed skills' release ref with user approval, as described in `tao-setup`.
-Individual skill installs do not include shared helper scripts. Set
-`TAO_SKILL_BANK_PATH` to another checkout root if needed, then run:
+`TAO_SKILL_BANK_PATH` when set. The bank is the `nvidia-tao-toolkit` plugin
+folder, which holds `skills/`, `scripts/`, `catalog/` and `versions.yaml`. When
+`TAO_SKILL_BANK_PATH` is not already set (no session hook exported it, as in
+Codex), set it before the check to the plugin folder that contains this skill,
+the folder two levels above this skill's folder, when that folder passes the
+check. The first lines of the block do that once `<this-skill-folder>` is
+replaced with the folder that holds this skill's `SKILL.md`. A checkout of the
+repository is a bank only when it contains `plugins/nvidia-tao-toolkit`, and
+the bank is then that folder, never the root of the checkout. When it has
+none, install the plugin instead, as described in `tao-setup`. Individual
+skill installs do not include shared helper scripts. Run:
 
 ```bash
-export TAO_SKILL_BANK_PATH="${TAO_SKILL_BANK_PATH:-$HOME/tao-skill-bank}"
-for item in versions.yaml scripts/resolve_tao_model.py scripts/resolve_tao_image.py scripts/check_tao_launch_preflight.py scripts/redact_secrets.py scripts/tao_job_record.py skills/models skills/platform; do
-  [ -e "$TAO_SKILL_BANK_PATH/$item" ] || { echo "Incomplete TAO skill bank: missing $item under $TAO_SKILL_BANK_PATH" >&2; exit 1; }
+# TAO_SKILL_BANK_PATH not set? Set it to the plugin folder that contains this skill: two levels above this skill's folder.
+skill_dir="<this-skill-folder>"   # the folder that holds this skill's SKILL.md
+if [ -z "${TAO_SKILL_BANK_PATH:-}" ] && [ -f "$skill_dir/../../catalog/skill-layers.json" ]; then
+  TAO_SKILL_BANK_PATH="$(cd -P "$skill_dir/../.." && pwd -P)"
+fi
+export TAO_SKILL_BANK_PATH="${TAO_SKILL_BANK_PATH:-$HOME/tao-skill-bank/plugins/nvidia-tao-toolkit}"
+for item in versions.yaml scripts/resolve_tao_model.py scripts/resolve_tao_image.py scripts/check_tao_launch_preflight.py scripts/redact_secrets.py scripts/tao_job_record.py scripts/skill_layers.py catalog/skill-layers.json; do
+  [ -e "$TAO_SKILL_BANK_PATH/$item" ] || { echo "Incomplete TAO skill bank: missing $item under $TAO_SKILL_BANK_PATH. Set TAO_SKILL_BANK_PATH to the nvidia-tao-toolkit plugin folder that contains this skill (two levels above this skill's folder); a repository checkout without plugins/nvidia-tao-toolkit is not a bank." >&2; exit 1; }
 done
+# The shared helpers import PyYAML; stop here when python3 cannot import it.
+python3 -c 'import yaml' 2>/dev/null || { echo "MISSING: PyYAML (python3 cannot import yaml; the shared helper scripts need it). Install it with: python3 -m pip install pyyaml" >&2; exit 1; }
 ```
 
 Run the selected platform's preflight checks before any launch artifact is
@@ -85,7 +99,8 @@ For SLURM:
    Use the selected platform helper's `Resource defaults` for runtime values.
    For the packaged SLURM defaults, generate launchers with
    `SLURM_TIME_HOURS=4` and `SLURM_TIMEOUT_HOURS=3.8`; never invent a
-   12-hour default for the 4-hour partition list.
+   12-hour default. A longer wall time is the user's choice and must fit
+   the limit of their partition.
    Launching the orchestrator with `nohup` or in the background is allowed for
    durability, but it does not satisfy chat monitoring by itself. After launch,
    keep a foreground chat-side polling loop attached until terminal state or

@@ -2,7 +2,7 @@
 
 - **Item:** Ap Processor (`ap-processor`)
 - **Original source:** https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/ap-processor
-- **Repository:** https://github.com/anthropics/knowledge-work-plugins @ `0e0fcacddcc8`
+- **Repository:** https://github.com/anthropics/knowledge-work-plugins @ `5e504ae11498`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

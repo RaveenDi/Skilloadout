@@ -42,10 +42,9 @@ SHA256_DIGEST = re.compile(r"^sha256:[0-9a-fA-F]{64}$")
 
 def default_model_preparation_script() -> Path:
     """Locate the converter owned by the installed Cosmos Reason model skill."""
-    skills_root = Path(__file__).resolve().parents[3]
+    skills_root = Path(__file__).resolve().parents[2]
     return (
         skills_root
-        / "models"
         / "tao-finetune-cosmos-reason"
         / "scripts"
         / "prepare_cosmos3_vlm_checkpoint.py"

@@ -2,7 +2,7 @@
 
 - **Item:** Openmotion Surreal 3d Poster (`openmotion-surreal-3d-poster`)
 - **Original source:** https://github.com/nexu-io/openmotion/tree/main/library/skills/openmotion-surreal-3d-poster
-- **Repository:** https://github.com/nexu-io/openmotion @ `018fdea04af8`
+- **Repository:** https://github.com/nexu-io/openmotion @ `7717bc729fbf`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

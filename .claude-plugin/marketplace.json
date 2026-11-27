@@ -607,11 +607,6 @@
       "description": "Help recruiters and hiring managers design and run structured candidate assessments beyond interviews — skills tests, work samples, assessment centers, and scoring rubrics. Use when asked to design a candidate assessment, build a skills test for [role], create an assessment center, build a scoring r"
     },
     {
-      "name": "huggingface-llm-trainer--huggingface",
-      "source": "./skills/huggingface-llm-trainer--huggingface",
-      "description": "Train or fine-tune language and vision models using TRL (Transformer Reinforcement Learning) or Unsloth with Hugging Face Jobs infrastructure. Covers SFT, DPO, GRPO and reward modeling training methods, plus GGUF conversion for local deployment. Includes guidance on the TRL Jobs package, UV scripts "
-    },
-    {
       "name": "huggingface-papers--huggingface",
       "source": "./skills/huggingface-papers--huggingface",
       "description": "Look up and read Hugging Face paper pages in markdown, and use the papers API for structured metadata such as authors, linked models/datasets/spaces, Github repo and project page. Use when the user shares a Hugging Face paper page URL, an arXiv URL or ID, or asks to summarize, explain, or analyze an"
@@ -970,11 +965,6 @@
       "name": "rerun-data-model--rerun-io",
       "source": "./skills/rerun-data-model--rerun-io",
       "description": "How raw multimodal robot data maps onto the Rerun data model. Read FIRST, before modeling or converting a dataset — and whenever you are about to convert/ingest/preprocess robot data into an .rrd or build a Rerun recording, even if not asked for the data model. Resolves the entity-vs-component, prop"
-    },
-    {
-      "name": "rerun-urdf--rerun-io",
-      "source": "./skills/rerun-urdf--rerun-io",
-      "description": "Drive the Rerun URDF API (rerun.urdf.UrdfTree) to ingest a URDF as a Transform3D layer on a robot recording. Read when logging a robot model, running forward kinematics from joint states, composing a fixed chain for sensor extrinsics, or when the transform tree will not connect from the data alone. "
     },
     {
       "name": "review-contract--anthropics",

@@ -2,7 +2,7 @@
 
 - **Item:** Short Form Pipeline (`short-form-pipeline`)
 - **Original source:** https://github.com/ericosiu/ai-marketing-skills/tree/main/short-form-pipeline
-- **Repository:** https://github.com/ericosiu/ai-marketing-skills @ `67ebdbeef93e`
+- **Repository:** https://github.com/ericosiu/ai-marketing-skills @ `751a98e8689b`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

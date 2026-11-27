@@ -1,8 +1,8 @@
 # Attribution
 
 - **Item:** Embedded Systems (`embedded-systems`)
-- **Original source:** https://github.com/Jeffallan/claude-skills/tree/main/skills/embedded-systems
-- **Repository:** https://github.com/Jeffallan/claude-skills @ `67c1961b180d`
+- **Original source:** https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/embedded-systems
+- **Repository:** https://github.com/Jeffallan/claude-skills @ `bdbd3bb9179a`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

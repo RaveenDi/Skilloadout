@@ -82,6 +82,20 @@ python3 skills/crypto-regime-analyzer/scripts/crypto_regime_analyzer.py \
 
 Options: `--top-n <int>` universe size (default 20), `--cache-dir <path>` fetch cache location (default `.crypto_regime_cache`), `--quiet`.
 
+
+CoinGecko universe data is checked before use or caching: missing, empty or malformed
+`id`/`symbol` fields, unsafe coin IDs, and an empty universe after exclusions cause
+an explicit `COINGECKO_UNIVERSE_*` error. Invalid same-day caches also fail explicitly;
+remove or repair the affected cache only after investigating its cause. `--top-n`
+must be a positive integer. Global BTC dominance and market_chart price pairs are
+also validated before caching: dominance is a finite non-bool number in (0, 100],
+and nonempty price pairs have finite positive non-bool values/timestamps in strict
+time order. Bad cached closes/dominance fail explicitly and remain untouched.
+Legacy close-only caches carry no timestamp evidence. No rows are reordered,
+zero-filled or resampled. Invalid BTC history prevents a normal report; optional
+dominance failure remains explicitly unavailable. Funding is outside these
+CoinGecko response contracts. Scoring formulas remain unchanged.
+
 ### Phase 2: Interpret the Output
 
 The script writes `crypto_regime.json` (machine-readable, for chaining into other skills) and `crypto_regime.md` (one-page report), and prints a one-line summary:

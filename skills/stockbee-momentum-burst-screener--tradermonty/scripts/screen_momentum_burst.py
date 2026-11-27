@@ -58,6 +58,35 @@ def _load_calendar():
 calendar = _load_calendar()
 
 
+def _load_coverage():
+    """Load the vendored evaluation_coverage contract by path, like the calendar."""
+    name = "_stockbee_momentum_burst_screener_evaluation_coverage"
+    module = sys.modules.get(name)
+    if module is None:
+        path = Path(__file__).resolve().parent / "evaluation_coverage.py"
+        spec = importlib.util.spec_from_file_location(name, path)
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            sys.modules.pop(name, None)
+            raise
+    return module
+
+
+coverage_contract = _load_coverage()
+
+# Hard rejects that mean the screen had no evidence for the session, not a
+# negative decision (docs/dev/evaluation-coverage-contract.md).
+NO_EVIDENCE_REJECTS = (
+    "stale_price_data",
+    "insufficient_history",
+    "invalid_price_date",
+    "no_completed_price_data",
+)
+
+
 @dataclass
 class Bar:
     """Normalized daily OHLCV bar."""
@@ -153,6 +182,7 @@ class FMPClient:
         self._budget_error = shared.ApiCallBudgetExceeded
         self._client = shared.FMPClient(api_key=self.api_key, max_api_calls=max_api_calls)
         self.cache: dict[str, Any] = {}
+        self.last_fetch_error: str | None = None
 
     def _call(self, fn, *args, **kwargs):
         try:
@@ -207,9 +237,14 @@ class FMPClient:
         symbol = normalize_symbol(symbol)
         cache_key = f"history_{symbol}_{days}"
         if cache_key in self.cache:
+            # Only provider answers are cached, so a cache hit has no fetch error.
+            self.last_fetch_error = None
             return self.cache[cache_key]
 
         rows = self._call(self._client.fetch_eod_rows, symbol, days, pad_days=10)
+        # None = transport/HTTP failure (the reason is the client's last error);
+        # [] = the provider answered without rows.
+        self.last_fetch_error = self._client._last_error if rows is None else None
         # Keep every supplied row for date validation; apply the requested
         # history length only after the completed-session cutoff in analysis.
         bars = normalize_fmp_historical_response(rows, symbol, None)
@@ -450,34 +485,79 @@ def read_universe_file(path: str) -> list[str]:
     return sorted({s for s in symbols if s})
 
 
-def read_prices_json(path: str) -> dict[str, list[Bar]]:
-    """Read offline OHLCV JSON in one of several common shapes."""
+MAP_ROW_FIELDS = ("historical",)
+LIST_ROW_FIELDS = ("historical", "bars", "prices")
+
+
+def offline_rows(value: Any, fields: tuple[str, ...]) -> tuple[list[Any], str | None]:
+    """Pick the OHLCV rows of one offline entry.
+
+    ``value`` is a symbol's rows, or a dict holding them under one of ``fields``;
+    the first non-empty list wins. Without rows, the reason is ``missing_data``
+    when they are absent, null or an empty list, and ``invalid_data`` when a
+    field holds something other than a list.
+    """
+    if isinstance(value, list):
+        return value, None if value else "missing_data"
+    if value is None:
+        return [], "missing_data"
+    if not isinstance(value, dict):
+        return [], "invalid_data"
+    reason = "missing_data"
+    for field in fields:
+        rows = value.get(field)
+        if isinstance(rows, list):
+            if rows:
+                return rows, None
+        elif rows is not None:
+            reason = "invalid_data"
+    return [], reason
+
+
+def read_prices_json(path: str, unusable: dict[str, str] | None = None) -> dict[str, list[Bar]]:
+    """Read offline OHLCV JSON in one of several common shapes.
+
+    Every symbol the file names is kept: in the result when it has usable bars,
+    otherwise in ``unusable`` with an evaluation_coverage reason,
+    ``missing_data`` (no rows) or ``invalid_data``. List items that are not a
+    dict or carry no ``symbol``/``ticker`` name no symbol and are skipped.
+    """
     data = json.loads(Path(path).read_text(encoding="utf-8"))
-    by_symbol: dict[str, list[dict[str, Any]]] = {}
+    entries: list[tuple[str, Any, tuple[str, ...]]] = []
 
     if isinstance(data, dict) and "symbols" in data and isinstance(data["symbols"], dict):
         data = data["symbols"]
 
     if isinstance(data, dict):
         for symbol, value in data.items():
-            if isinstance(value, dict) and isinstance(value.get("historical"), list):
-                by_symbol[normalize_symbol(symbol)] = value["historical"]
-            elif isinstance(value, list):
-                by_symbol[normalize_symbol(symbol)] = value
+            entries.append((normalize_symbol(symbol), value, MAP_ROW_FIELDS))
     elif isinstance(data, list):
         for item in data:
-            if not isinstance(item, dict):
-                continue
-            symbol = normalize_symbol(item.get("symbol") or item.get("ticker"))
-            historical = item.get("historical") or item.get("bars") or item.get("prices")
-            if symbol and isinstance(historical, list):
-                by_symbol[symbol] = historical
+            if isinstance(item, dict):
+                symbol = normalize_symbol(item.get("symbol") or item.get("ticker"))
+                entries.append((symbol, item, LIST_ROW_FIELDS))
 
     normalized: dict[str, list[Bar]] = {}
-    for symbol, rows in by_symbol.items():
-        bars = normalize_bars(rows)
-        if symbol and bars:
+    reasons: dict[str, str] = {}
+    for symbol, value, fields in entries:
+        if not symbol:
+            continue
+        rows, reason = offline_rows(value, fields)
+        try:
+            bars = normalize_bars(rows) if rows else []
+        except (ValueError, TypeError, OverflowError):
+            # A row that cannot be converted (e.g. volume "Infinity") makes this
+            # entry unusable; it must not abort the file or hide other entries.
+            bars = []
+            reason = "invalid_data"
+        if bars:
             normalized[symbol] = bars
+            reasons.pop(symbol, None)
+        elif symbol not in normalized:
+            # A repeated symbol without usable rows does not hide earlier bars.
+            reasons[symbol] = reason or "invalid_data"
+    if unusable is not None:
+        unusable.update(reasons)
     return normalized
 
 
@@ -974,15 +1054,44 @@ def build_symbol_list(args: argparse.Namespace) -> list[str]:
     return sorted(symbols)[: args.max_symbols]
 
 
+def fetch_failure_reason(last_error: str | None) -> str:
+    """evaluation_coverage reason code for an empty fetch; never a response body."""
+    if not last_error:
+        return "missing_data"
+    if last_error.startswith(("HTTP 429", "daily rate limit")):
+        return "rate_limited"
+    if last_error.startswith("HTTP 402"):
+        return "plan_gated"
+    if last_error.startswith(("HTTP ", "request exception")):
+        return "provider_error"
+    return "invalid_data"
+
+
 def collect_price_data(
     args: argparse.Namespace,
+    outcomes: dict[str, str | None] | None = None,
 ) -> tuple[dict[str, list[Bar]], dict[str, Any] | None]:
-    """Collect price data from offline JSON or FMP."""
+    """Collect price data from offline JSON or FMP.
+
+    ``outcomes`` receives one entry per requested symbol: None when bars were
+    collected, otherwise an evaluation_coverage reason.
+    """
+    if outcomes is None:
+        outcomes = {}
     if args.prices_json:
-        offline = read_prices_json(args.prices_json)
+        unusable: dict[str, str] = {}
+        offline = read_prices_json(args.prices_json, unusable)
         explicit_symbols = set(build_symbol_list(args))
         if explicit_symbols:
             offline = {s: bars for s, bars in offline.items() if s in explicit_symbols}
+            for symbol in sorted(explicit_symbols):
+                outcomes[symbol] = (
+                    None if symbol in offline else unusable.get(symbol, "missing_data")
+                )
+        else:
+            # The file's symbols are the universe, including those without usable bars.
+            outcomes.update(dict.fromkeys(offline))
+            outcomes.update(unusable)
         return offline, None
 
     client = FMPClient(api_key=args.api_key, max_api_calls=args.max_api_calls)
@@ -1011,10 +1120,16 @@ def collect_price_data(
             raw = client.get_historical_prices(symbol, days=args.history_days)
         except ApiCallBudgetExceeded:
             print(f"WARNING: API budget exhausted at {symbol}. Processing collected data.")
+            outcomes.update((s, "not_requested") for s in symbols[idx - 1 :] if s not in outcomes)
             break
         bars = normalize_bars(raw)
         if bars:
             price_data[symbol] = bars
+            outcomes[symbol] = None
+        else:
+            outcomes[symbol] = (
+                "invalid_data" if raw else fetch_failure_reason(client.last_fetch_error)
+            )
 
     return price_data, client.get_api_stats()
 
@@ -1049,7 +1164,10 @@ def report_warnings(metadata: dict[str, Any]) -> list[str]:
 
 
 def generate_json_report(
-    results: list[dict[str, Any]], metadata: dict[str, Any], output_path: str
+    results: list[dict[str, Any]],
+    metadata: dict[str, Any],
+    output_path: str,
+    evaluation_coverage: dict[str, Any] | None = None,
 ) -> None:
     payload = {
         "schema_version": "1.0",
@@ -1058,7 +1176,31 @@ def generate_json_report(
         "metadata": metadata,
         "candidates": results,
     }
+    if evaluation_coverage is not None:
+        payload["evaluation_coverage"] = evaluation_coverage
     Path(output_path).write_text(json.dumps(payload, indent=2, sort_keys=False), encoding="utf-8")
+
+
+def coverage_incomplete(coverage: dict[str, Any] | None) -> bool:
+    return coverage is not None and coverage["verdict"] != "complete"
+
+
+def coverage_summary_lines(coverage: dict[str, Any] | None) -> list[str]:
+    """Evaluated / total beside the headline counts, with reasons when incomplete."""
+    if coverage is None:
+        return []
+    lines = [
+        f"- Evaluation coverage: {coverage['evaluated']}/{coverage['universe_size']} "
+        f"evaluated ({coverage['verdict']})"
+    ]
+    if coverage["not_evaluated_reasons"]:
+        reasons = ", ".join(f"{k}: {v}" for k, v in coverage["not_evaluated_reasons"].items())
+        lines.append(f"- Not evaluated: {reasons}. Missing symbols may change the conclusion.")
+    if coverage_incomplete(coverage):
+        lines.append(
+            "- Result undetermined for the full universe; candidates cover only evaluated symbols."
+        )
+    return lines
 
 
 def format_candidate_md(row: dict[str, Any]) -> str:
@@ -1102,6 +1244,7 @@ def generate_markdown_report(
     output_path: str,
     top: int,
     include_rejected: bool,
+    evaluation_coverage: dict[str, Any] | None = None,
 ) -> None:
     counts: dict[str, int] = {}
     for row in results:
@@ -1120,6 +1263,7 @@ def generate_markdown_report(
         "## Summary",
         "",
         f"- Symbols processed: {metadata['symbols_processed']}",
+        *coverage_summary_lines(evaluation_coverage),
         f"- Non-rejected candidates: {len(actionable)}",
         f"- Rejected candidates: {len(rejected)}",
         f"- Expected completed NYSE session: {metadata.get('expected_session', 'unavailable')}",
@@ -1147,6 +1291,9 @@ def generate_markdown_report(
     if actionable:
         for row in actionable:
             lines.append(format_candidate_md(row))
+    elif coverage_incomplete(evaluation_coverage):
+        lines.append("Result undetermined: incomplete evaluation coverage.")
+        lines.append("")
     else:
         lines.append("No non-rejected candidates found.")
         lines.append("")
@@ -1167,14 +1314,14 @@ def main() -> None:
 
     try:
         args._expected_session = resolve_expected_session(args.as_of)
-        price_data, api_stats = collect_price_data(args)
+        outcomes: dict[str, str | None] = {}
+        price_data, api_stats = collect_price_data(args, outcomes)
     except (ValueError, FileNotFoundError, calendar.CalendarUnavailableError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         sys.exit(2 if isinstance(exc, calendar.CalendarDependencyMissingError) else 1)
 
     if not price_data:
-        print("No price data found. Exiting.")
-        sys.exit(0)
+        print("No price data found; the report records why no symbol was evaluated.")
 
     print(f"  Symbols with price data: {len(price_data)}")
     results = []
@@ -1184,6 +1331,12 @@ def main() -> None:
     except (ValueError, calendar.CalendarUnavailableError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         sys.exit(2 if isinstance(exc, calendar.CalendarDependencyMissingError) else 1)
+
+    for row in results:
+        missing = [r for r in row["reject_reasons"] if r in NO_EVIDENCE_REJECTS]
+        if missing:
+            outcomes[row["symbol"]] = missing[0]
+    coverage = coverage_contract.build_evaluation_coverage(outcomes)
 
     results = sort_results(results)
     input_mode = (
@@ -1215,16 +1368,27 @@ def main() -> None:
     json_path = os.path.join(args.output_dir, f"stockbee_momentum_burst_{timestamp}.json")
     md_path = os.path.join(args.output_dir, f"stockbee_momentum_burst_{timestamp}.md")
 
-    generate_json_report(results, metadata, json_path)
+    generate_json_report(results, metadata, json_path, evaluation_coverage=coverage)
     generate_markdown_report(
-        results, metadata, md_path, top=args.top, include_rejected=args.include_rejected
+        results,
+        metadata,
+        md_path,
+        top=args.top,
+        include_rejected=args.include_rejected,
+        evaluation_coverage=coverage,
     )
 
     print()
     print("Screening complete")
+    print(
+        f"  Evaluation coverage: {coverage['evaluated']}/{coverage['universe_size']} "
+        f"evaluated ({coverage['verdict']})"
+    )
     print(f"  JSON Report:     {json_path}")
     print(f"  Markdown Report: {md_path}")
     top = [r for r in results if r.get("state") != "REJECTED"][:5]
+    if not top and coverage_incomplete(coverage):
+        print("  Result undetermined: incomplete evaluation coverage.")
     if top:
         print()
         print("Top candidates:")

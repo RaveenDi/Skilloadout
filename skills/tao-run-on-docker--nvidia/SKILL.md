@@ -35,7 +35,7 @@ Sources: official Docker CLI reference (<https://docs.docker.com/reference/cli/d
 ```bash
 set -a; source /path/to/.env; set +a   # omit if already exported
 SB="${TAO_SKILL_BANK_PATH:-${TAO_SKILL_BANK_ROOT:-$PWD}}"
-SETUP_SCRIPT="${SB}/skills/platform/tao-setup-nvidia-gpu-host/scripts/setup-nvidia-gpu-host.sh"
+SETUP_SCRIPT="${SB}/skills/tao-setup-nvidia-gpu-host/scripts/setup-nvidia-gpu-host.sh"
 
 bash "$SETUP_SCRIPT" --backend docker --check-only || {
   echo "MISSING: TAO GPU host runtime is not ready."
@@ -399,11 +399,11 @@ user approval and a reviewed `docker system df` inventory.
 This skill both **runs** TAO jobs on Docker (§ Execution) and documents the docker
 *how* that other skills defer to. Related:
 
-- `tao-skill-bank:tao-run-on-brev` — provisions a Brev instance, then defers the
+- `nvidia-tao-toolkit:tao-run-on-brev` — provisions a Brev instance, then defers the
   container-how to these same docker verbs.
-- `tao-skill-bank:tao-launch-workflow` — the intake/routing front door and the
+- `nvidia-tao-toolkit:tao-launch-workflow` — the intake/routing front door and the
   platform-agnostic four-verb contract this skill implements.
-- `tao-skill-bank:tao-data-io` — the storage-tier decision + staging + the
+- `nvidia-tao-toolkit:tao-data-io` — the storage-tier decision + staging + the
   compute-frame verify gate the `submit` verb calls.
 
 Model and data skills produce the spec-bundle (**what**); this skill runs it (**how**).

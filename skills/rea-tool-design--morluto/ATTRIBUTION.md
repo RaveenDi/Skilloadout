@@ -2,7 +2,7 @@
 
 - **Item:** Rea Tool Design (`rea-tool-design`)
 - **Original source:** https://github.com/morluto/rea/tree/main/.agents/skills/rea-tool-design
-- **Repository:** https://github.com/morluto/rea @ `8bb01b514ac7`
+- **Repository:** https://github.com/morluto/rea @ `366e1d98c1b3`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

@@ -2,7 +2,7 @@
 
 - **Item:** 3d Falling Leaves (`3d-falling-leaves`)
 - **Original source:** https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-falling-leaves
-- **Repository:** https://github.com/MengTo/Skills @ `4bce53fd1e98`
+- **Repository:** https://github.com/MengTo/Skills @ `3a8517e09e9a`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

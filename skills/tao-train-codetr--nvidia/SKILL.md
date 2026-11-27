@@ -25,7 +25,7 @@ Co-DETR trains a DETR detector alongside auxiliary one-to-many assignment heads 
 ## Availability — probe, then fall back to the module
 
 The `codetr` **console script is not registered** in the TAO PyTorch images checked so far
-(`7.0.1-pyt` and the `2026.7.31-rc-12-multiarch` nightly), even though the module itself
+(including `7.0.1-pyt`), even though the module itself
 ships. So a bare `codetr` invocation fails while the network is perfectly usable.
 
 Probe in two steps and use whichever works:
@@ -55,7 +55,7 @@ Generated TAO Core schemas are **not yet packaged** for this model, so `schemas/
 
 ## Train Action Policy
 
-This model is **not** AutoML-enabled (`automl_enabled: false` in `references/skill_info.yaml`). Run train directly; do not route through `tao-skill-bank:tao-run-automl`. Never add an `automl_policy` or `workflow:` key to the spec — TAO's Hydra `ExperimentConfig` schema rejects unknown top-level keys at config-merge time.
+This model is **not** AutoML-enabled (`automl_enabled: false` in `references/skill_info.yaml`). Run train directly; do not route through `nvidia-tao-toolkit:tao-run-automl`. Never add an `automl_policy` or `workflow:` key to the spec — TAO's Hydra `ExperimentConfig` schema rejects unknown top-level keys at config-merge time.
 
 ## Supported Actions
 

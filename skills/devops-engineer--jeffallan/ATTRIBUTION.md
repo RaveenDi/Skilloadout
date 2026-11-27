@@ -1,8 +1,8 @@
 # Attribution
 
 - **Item:** Devops Engineer (`devops-engineer`)
-- **Original source:** https://github.com/Jeffallan/claude-skills/tree/main/skills/devops-engineer
-- **Repository:** https://github.com/Jeffallan/claude-skills @ `67c1961b180d`
+- **Original source:** https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/devops-engineer
+- **Repository:** https://github.com/Jeffallan/claude-skills @ `bdbd3bb9179a`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

@@ -68,8 +68,8 @@ def parse_arguments():
     )
     parser.add_argument(
         "--output-dir",
-        default=".",
-        help="Output directory for reports (default: current directory)",
+        default="reports",
+        help="Output directory for reports (default: reports/)",
     )
 
     parser.add_argument("--run-id", default=None, help="Shared workflow run identifier")
@@ -154,7 +154,22 @@ def main():
 
     # Component 6: S&P 500 vs Breadth Divergence (10%)
     print("  [6/6] S&P 500 vs Breadth Divergence...", end=" ", flush=True)
-    comp6 = calculate_divergence(detail_rows)
+    # Determine instrument metadata based on data source
+    if args.detail_url == DEFAULT_DETAIL_URL:
+        instrument = {
+            "symbol": "SPY",
+            "instrument_type": "ETF",
+            "proxy_for": "S&P 500 / ^GSPC",
+            "adjustment": "unknown",
+        }
+    else:
+        instrument = {
+            "symbol": "custom",
+            "instrument_type": "unknown",
+            "proxy_for": "unknown",
+            "adjustment": "unknown",
+        }
+    comp6 = calculate_divergence(detail_rows, instrument)
     print(f"Score: {comp6['score']} ({comp6['signal']})")
 
     print()
@@ -202,6 +217,7 @@ def main():
     # Step 3.5: Score History & Trend
     # ========================================================================
     data_date = detail_rows[-1]["Date"]
+    os.makedirs(args.output_dir, exist_ok=True)
     history_file = os.path.join(args.output_dir, "market_breadth_history.json")
     updated_history = append_history(
         history_file,

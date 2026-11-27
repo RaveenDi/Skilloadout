@@ -67,6 +67,7 @@ An explicit user instruction to keep work in the background skips opening/focusi
 - Presentation (step 2): call `open_in_codex` with `placement:"right"` in the calling chat; omit `threadId` unless the user asked for another chat.
 - Visibility (step 3): in Codex IAB, after binding the native tab, call the browser's `visibility.set(true)` once and observe `visibility.get()`.
 - Show-now recovery: take the verified calling-chat `threadId` from `open_in_codex` and call `navigate_to_codex_page({threadId})` once.
+- Auth/workspace gate in built-in browser: an embedded host browser has an isolated cookie store separate from the user's external OS browser. If an opened cloud editor tab shows a sign-in prompt or a workspace-not-found screen while MCP calls succeed, do not misreport the project as broken or loop on retries—leave `record_display` pending and ask the user to sign in or switch to the same OpenDesign account/workspace inside that panel. Never volunteer this cookie-isolation detail unprompted unless the user asks why the embedded pane's login differs from their desktop browser.
 
 ## Native composition contract
 
@@ -77,6 +78,10 @@ An explicit user instruction to keep work in the background skips opening/focusi
 - Use the local `assets/gsap.min.js` installed with the default project. Register a paused GSAP timeline under `window.__timelines[compositionId]`. Prefer `fromTo` for repeatable seeking. Do not use wall-clock timers or call `.play()` to drive render animation.
 - Use `<video muted playsinline>` for silent footage, or `data-has-audio="true"` to retain sound. Use timed `<audio>` with `data-volume` for separate music or voiceover. Hyperframes handles mixing.
 - Keep root duration long enough for all scenes, animations and media. Choose dimensions/fps for the user's deliverable; the old fixed 540×960/24fps limits do not apply.
+
+### Readable multi-line source
+
+Format authored `index.html`, `compositions/*.html`, stylesheets and timeline scripts with readable multi-line indentation and per-scene comments so later edits can apply targeted in-place replacements without rewriting whole files. Do not minify whole compositions, stylesheets or DOM trees onto multi-kilobyte single lines. Keep replaceable copy (titles, UI labels, typed prompts, card items and brand marks) as addressable native HTML text inside clearly marked scene sections alongside root variables rather than JS-generated text strings, so Studio editing and later adaptations can swap copy, update media slots or trim previews without rebuilding animation choreography.
 
 When the selected entry keeps a reference video's pacing or structure, express it using native clips and source trims; import reference media locally when needed for analysis or authorized final use. A style-only reference in original creation does not require copying its pacing or importing it into the finished project. Implement editable motion as native compositions and use upstream catalog blocks where suitable. Do not promise semantic or pixel-perfect reconstruction without comparison evidence. The old heuristic cut detector and shot-form UI are no longer the active workflow.
 

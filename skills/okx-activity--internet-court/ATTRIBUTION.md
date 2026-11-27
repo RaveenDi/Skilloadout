@@ -2,7 +2,7 @@
 
 - **Item:** Okx Activity (`okx-activity`)
 - **Original source:** https://github.com/internet-court/internet-court-skill/tree/main/vendored/okx/okx-activity
-- **Repository:** https://github.com/internet-court/internet-court-skill @ `462bf30efaea`
+- **Repository:** https://github.com/internet-court/internet-court-skill @ `96967eaff3d1`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

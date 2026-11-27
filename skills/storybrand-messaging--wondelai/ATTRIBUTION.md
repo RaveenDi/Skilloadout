@@ -2,7 +2,7 @@
 
 - **Item:** Storybrand Messaging (`storybrand-messaging`)
 - **Original source:** https://github.com/wondelai/skills/tree/main/plugins/marketing-cro/skills/storybrand-messaging
-- **Repository:** https://github.com/wondelai/skills @ `c5265583b1a9`
+- **Repository:** https://github.com/wondelai/skills @ `c37678106e63`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

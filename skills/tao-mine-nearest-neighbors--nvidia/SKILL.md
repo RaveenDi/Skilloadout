@@ -58,14 +58,14 @@ The default template is `assets/default_nearest_neighbors.yaml`.
 
 ## Quick Start
 
-Run from the `tao-skill-bank` repo root. Resolve the pinned TAO Data Services image from `versions.yaml`, verify the spec, mount the run root with identical host/container paths, and stream the Docker logs.
+Run from the bank root, the plugin folder that `$TAO_SKILL_BANK_PATH` names. Resolve the pinned TAO Data Services image from `versions.yaml`, verify the spec, mount the run root with identical host/container paths, and stream the Docker logs.
 
 ```bash
 SPEC=/absolute/path/to/nearest_neighbors.yaml
 RUN_ROOT=/absolute/path/that/contains/specs/data/and/results
 GPU_COUNT=1
 
-python3 skills/data/tao-mine-nearest-neighbors/scripts/verify_nearest_neighbors_spec.py \
+python3 skills/tao-mine-nearest-neighbors/scripts/verify_nearest_neighbors_spec.py \
   --spec "$SPEC"
 
 DS_IMAGE="$(scripts/resolve_versions_key.py images.tao_toolkit.data_services)"
@@ -86,7 +86,7 @@ Do not pass `--user $(id -u):$(id -g)` to the TAO data-services container unless
 If the user provides source/target/output parquet paths instead of a ready spec, generate a spec from the default template:
 
 ```bash
-python3 skills/data/tao-mine-nearest-neighbors/scripts/prepare_nearest_neighbors_spec.py \
+python3 skills/tao-mine-nearest-neighbors/scripts/prepare_nearest_neighbors_spec.py \
   --source-parquet /absolute/path/source_embeddings.parquet \
   --target-parquet /absolute/path/target_embeddings.parquet \
   --output-parquet /absolute/path/results/mined.parquet \
@@ -120,7 +120,7 @@ docker image inspect "$DS_IMAGE" > /dev/null || docker pull "$DS_IMAGE"
 3. Validate the spec:
 
 ```bash
-python3 skills/data/tao-mine-nearest-neighbors/scripts/verify_nearest_neighbors_spec.py \
+python3 skills/tao-mine-nearest-neighbors/scripts/verify_nearest_neighbors_spec.py \
   --spec "$SPEC"
 ```
 
