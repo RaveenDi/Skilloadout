@@ -2,7 +2,7 @@
 
 - **Item:** Senior Pm (`senior-pm`)
 - **Original source:** https://github.com/alirezarezvani/claude-skills/tree/main/project-management/skills/senior-pm
-- **Repository:** https://github.com/alirezarezvani/claude-skills @ `d3cc4c620288`
+- **Repository:** https://github.com/alirezarezvani/claude-skills @ `40b19f35dbeb`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

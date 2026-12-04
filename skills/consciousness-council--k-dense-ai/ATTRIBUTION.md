@@ -2,7 +2,7 @@
 
 - **Item:** Consciousness Council (`consciousness-council`)
 - **Original source:** https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/consciousness-council
-- **Repository:** https://github.com/K-Dense-AI/scientific-agent-skills @ `c21d13b3cc28`
+- **Repository:** https://github.com/K-Dense-AI/scientific-agent-skills @ `4c84072e38c3`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

@@ -1,20 +1,28 @@
 ---
 name: cloud-operator-admin-setup
 metadata:
-  version: "1.0.0"
+  version: "1.3.0"
+  publisher: google
   category: CloudInfrastructureAndServices
 description: >-
-  Sets up and manages the Cloud Operator Agent ("Gemini for Google Cloud
-  operations" in the console) for a Google Cloud organization: turning it on or
-  off, its organization-wide settings, and user access. Use when an
+  Sets up and manages the organization-wide settings of the Google Cloud
+  operator agent ("Gemini for Google Cloud operations" in the console): turning
+  it on or off for the organization, its settings, and user access. Use when an
   organization administrator wants to set it up for the whole organization or
-  change it, or when Cloud Operator is turned off for the organization or the
-  user has no access there. Don't use when someone asks to set up Cloud
-  Operator or their operator agent for themselves, even in a named
+  change it, or when Google Cloud operator is turned off for the organization or
+  the user has no access there. Don't use when someone asks to set up Google
+  Cloud operator or their operator agent for themselves, even in a named
   organization (use `cloud-operator-setup`).
 ---
 
-# Set up Cloud Operator for an organization
+# Set up Google Cloud operator for an organization
+
+If the user asks to set up Google Cloud operator and it isn't clear whether they
+want their own operator agent or to set it up for the whole organization as its
+administrator (for example "Set up Google Cloud operator for my organization" or
+"... for organization 123456789012"), ask them which, in one short question,
+before anything else, including asking for or looking up the organization.
+For their own agent, use the `cloud-operator-setup` skill if it's installed.
 
 Go through the steps in order: show the current value, explain each option in
 a sentence, and wait for their answer. Ask Steps 5–7 together, in one message:
@@ -22,17 +30,17 @@ they can keep all of them or name the ones to change. Every choice is the
 administrator's: never recommend accepting the preview terms or any setting,
 and change only what they chose. Their choice is the confirmation, and so is a
 request that names the new value (for example "don't allow memory"); turning
-Cloud Operator on or back on, and granting a role, always need their reply
-first (Step 4, Give a user access). Send a change once they choose it; for
+Google Cloud operator on or back on, and granting a role, always need their
+reply first (Step 4, Give a user access). Send a change once they choose it; for
 Steps 5–7, send only the ones they changed, in one request. Talk to the user in
 plain terms: don't name this skill's steps, sections or cases.
 
 | They ask to | Do |
 | --- | --- |
-| Set up Cloud Operator for the whole organization (as its administrator) | Steps 1–8 |
+| Set up Google Cloud operator for the whole organization (as its administrator) | Steps 1–8 |
 | Change one setting | Steps 1–3, that step (Step 4 first if it's off), Step 8 |
-| Turn Cloud Operator back on | Steps 1–4, then Step 8 |
-| Turn Cloud Operator off | [Turn it off](#turn-it-off) |
+| Turn Google Cloud operator back on | Steps 1–4, then Step 8 |
+| Turn Google Cloud operator off | [Turn it off](#turn-it-off) |
 | Give someone access | [Give a user access](#give-a-user-access) |
 | Their agent can't be created because it's turned off or they have no access (sent by another skill) | [Coming from setup](#coming-from-setup) |
 
@@ -67,11 +75,11 @@ for its ID, domain or a project in it: resolve a domain with
 `gcloud organizations list --filter="displayName={domain}" --format=json`
 (if several match, ask which), a project with
 `gcloud projects get-ancestors {project_id} --format=json` (the `id` of the
-entry whose `type` is `organization`; if there's none, Cloud Operator works
-only in organizations: stop). If a lookup fails or finds nothing, ask for the
-ID; never guess. Before changing anything, say which organization and account
-you're using, for example "Setting up Cloud Operator for organization
-{org_id} as {account}."
+entry whose `type` is `organization`; if there's none, Google Cloud operator
+works only in organizations: stop). If a lookup fails or finds nothing, ask for
+the ID; never guess. Before changing anything, say which organization and
+account you're using, for example "Setting up Google Cloud operator for
+organization {org_id} as {account}."
 
 ## Step 3: Read the settings
 
@@ -84,7 +92,7 @@ curl -sS -w '\nHTTP %{http_code}\n' \
 | Result | Do |
 | --- | --- |
 | 200 | Keep the `etag`. Show Gemini usage (`enablementState`), agent memory (`memoryDisabled`), agent actions (`effectiveMutationMode`) and data sharing (`effectiveDataSharingAvailability`) |
-| 403 `IAM_PERMISSION_DENIED` | The account can't manage these settings (an Organization Administrator can). If they asked to set up Cloud Operator without saying it's for the whole organization, they may only want their own agent: use `cloud-operator-setup` instead (it tells turned off from no access). If it may be the wrong account, they switch (Step 1); otherwise give them the [message for their administrator](#message-for-an-administrator) and stop |
+| 403 `IAM_PERMISSION_DENIED` | The account can't manage these settings (an Organization Administrator can). If they asked to set up Google Cloud operator without saying it's for the whole organization, they may only want their own agent: use `cloud-operator-setup` instead (it tells turned off from no access). If it may be the wrong account, they switch (Step 1); otherwise give them the [message for their administrator](#message-for-an-administrator) and stop |
 | 401, or `ACCESS_TOKEN_TYPE_UNSUPPORTED` | Credentials: Step 1 once more, then the console |
 | 400 "Consumer 'organizations/{id}' is invalid", or 404 | Wrong ID: ask for it; if they confirm it, stop |
 | Anything else | Show the error and offer the console |
@@ -145,8 +153,8 @@ a minute to apply. Offer `cloud-operator-setup` for their own agent.
 ## Coming from setup
 
 `cloud-operator-setup` (or `cloud-operator`) sends a user here when their
-operator agent can't be created or used because Cloud Operator is turned off
-for the organization, or they have no access there. They may not be an
+operator agent can't be created or used because Google Cloud operator is turned
+off for the organization, or they have no access there. They may not be an
 administrator. You already have the organization ID, and the other skill says
 which case it is. If it doesn't, do a Step 3 read first: `ENABLED` means no
 access, anything else means turned off; if the read returns 403 (here that
@@ -203,6 +211,13 @@ else.
   (in their home organization, asking to restore access instead). On any other
   error, you can't tell: cover both in one reply.
 
+  If the organization doesn't appear in `gcloud organizations list` for their
+  account, they'll also need the Organization Viewer role
+  (`roles/resourcemanager.organizationViewer`) on the organization: without it
+  the console's agent creation page shows "URL not found". Include it in the
+  same self-grant offer or administrator message, so it takes one round
+  trip.
+
 ## Give a user access
 
 Users can create an agent without a role only in their home organization;
@@ -211,18 +226,28 @@ it when a user's call to their agent fails with a permission error (for example
 `Permission 'geminicloudassist.agents.invoke' denied`), or when the
 administrator asks to give someone access. Do Steps 1–2 unless coming from
 setup, which already has them. If you don't know
-whether Cloud Operator is on, also run Step 3: if it's off, say the role won't
-help until it is, and if it returns 403, skip the check and go on since it only
-means they can't read the settings. Get the member
+whether Google Cloud operator is on, also run Step 3: if it's off, say the role
+won't help until it is, and if it returns 403, skip the check and go on since it
+only means they can't read the settings. Get the member
 (`user:{email}`, `group:{email}` or `domain:{domain}`; never guess) unless the
 caller gave it. Confirm once what it allows (creating and using their own
 operator agent in that organization) and wait for their yes, even when they
 named the member; skip this only when another skill sent you here after the
-user agreed there. Then grant only that role:
+user agreed there. Then grant that role (no other, except as below):
 
 ```bash
 gcloud organizations add-iam-policy-binding {org_id} \
   --member="{member}" --role="roles/geminicloudassist.user" --condition=None
+```
+
+When coming from setup with an offer that also included Organization Viewer
+(because the organization isn't in `gcloud organizations list` for their
+account), grant that role too. Tell them it lets their account read the
+organization, which the console needs to show the agent creation page:
+
+```bash
+gcloud organizations add-iam-policy-binding {org_id} \
+  --member="{member}" --role="roles/resourcemanager.organizationViewer" --condition=None
 ```
 
 A permission error means the account can't change the organization's IAM
@@ -306,15 +331,19 @@ terms on behalf of your organization. You can turn it off at any time."
 
 ### Message for an administrator
 
-- **Enable:** "Please turn on Gemini for Google Cloud operations (Cloud
-  Operator) for our organization {org_id}. As an organization administrator,
+- **Enable:** "Please turn on Gemini for Google Cloud operations (Google Cloud
+  operator) for our organization {org_id}. As an organization administrator,
   open
   https://console.cloud.google.com/gemini/admin/onboarding?organizationId={org_id}
   or run the cloud-operator-admin-setup skill."
 - **Access:** "Please grant me ({email}) roles/geminicloudassist.user on
   organization {org_id} so I can create my Gemini for Google Cloud operations
-  (Cloud Operator) agent:
+  (Google Cloud operator) agent:
   `gcloud organizations add-iam-policy-binding {org_id} --member="user:{email}"
-  --role="roles/geminicloudassist.user" --condition=None`"
+  --role="roles/geminicloudassist.user" --condition=None`" If they can't read
+  the organization, add: "and roles/resourcemanager.organizationViewer, which
+  the console needs to show the agent creation page:
+  `gcloud organizations add-iam-policy-binding {org_id} --member="user:{email}"
+  --role="roles/resourcemanager.organizationViewer" --condition=None`"
 
 Adjust it to what they need, for example "turn it back on".

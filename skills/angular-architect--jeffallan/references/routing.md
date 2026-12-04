@@ -48,7 +48,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(
       routes,
-      withComponentInputBinding(),  // Bind route params to @Input()
+      withComponentInputBinding(),  // Bind route params to component inputs
       withViewTransitions(),        // Enable view transitions
       withPreloading(PreloadAllModules)
     )
@@ -126,7 +126,7 @@ export const canDeactivateGuard: CanDeactivateFn<FormComponent> = (component) =>
 
 ```typescript
 // resolvers/user.resolver.ts
-import { inject } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { ResolveFn } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { User } from '../models/user.model';
@@ -144,9 +144,8 @@ export const userResolver: ResolveFn<User | null> = (route, state) => {
 // Component receives resolved data
 @Component({
   selector: 'app-user-detail',
-  standalone: true,
   template: `
-    @if (user) {
+    @if (user(); as user) {
       <h1>{{ user.name }}</h1>
     } @else {
       <p>User not found</p>
@@ -166,7 +165,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-product-detail',
-  standalone: true
 })
 export class ProductDetailComponent {
   private route = inject(ActivatedRoute);
@@ -214,7 +212,6 @@ import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-root',
-  standalone: true
 })
 export class AppComponent {
   private router = inject(Router);

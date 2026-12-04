@@ -2,7 +2,7 @@
 
 - **Item:** Update Skills (`update-skills`)
 - **Original source:** https://github.com/nanocoai/nanoclaw/tree/main/.claude/skills/update-skills
-- **Repository:** https://github.com/nanocoai/nanoclaw @ `310f739b4351`
+- **Repository:** https://github.com/nanocoai/nanoclaw @ `7189cc58ef24`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

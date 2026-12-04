@@ -2,7 +2,7 @@
 
 - **Item:** Literature Review Tools (`literature-review-tools`)
 - **Original source:** https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/tree/main/skills/71-brycewang-lit-review-agent-tools/literature-review-tools
-- **Repository:** https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills @ `e0f6130670da`
+- **Repository:** https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills @ `1d4d759267b8`
 - **License:** CC0-1.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

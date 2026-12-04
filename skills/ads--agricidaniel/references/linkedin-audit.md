@@ -1,5 +1,8 @@
 # LinkedIn Ads audit control catalog
 
+**Verified:** 2026-12-01
+**Refresh tier:** cliff (30d) | api_policy (90d)
+
 <!-- Catalog IDs preserved from the legacy runtime; current platform facts require dated source or account evidence. -->
 
 ## Runtime evaluation contract
@@ -20,19 +23,16 @@ The registered sources below cover only the measurement, API, and import foundat
 - `linkedin-marketing-api-official`: [LinkedIn Marketing Developer Platform](https://learn.microsoft.com/en-us/linkedin/marketing/overview)
 - `linkedin-conversion-tracking-official`: [LinkedIn conversion tracking](https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/conversion-tracking)
 - `linkedin-conversions-api-official`: [LinkedIn Conversions API use cases](https://learn.microsoft.com/en-us/linkedin/marketing/conversions/conversions-usecase)
-- `linkedin-marketing-api-changes-official`: [Recent LinkedIn Marketing API changes](https://learn.microsoft.com/en-us/linkedin/marketing/integrations/recent-changes?view=li-lms-2026-09)
+- `linkedin-marketing-api-changes-official`: [Recent LinkedIn Marketing API changes](https://learn.microsoft.com/en-us/linkedin/marketing/integrations/recent-changes)
 
-## API version status verified 2026-10-16
+## API version status verified 2026-12-01
 
-LinkedIn's change log labels Marketing API version `202610` as the latest, while
-the page's default version is still `202609`. It lists version `202510` for
-sunset on 2026-10-15, a date that has now passed, and version `202511` for sunset
-on 2026-11-16 (`CLM-0217`). The page lists the schedule only; it does not
-confirm that `202510` was removed. Treat those dates as migration deadlines and
-verify the requested replacement version and endpoint compatibility before
-changing an integration. Do not report `202511` as already removed before the
-effective date, do not report `202510` as removed from the schedule alone, and
-recheck on or after each date before reporting removal.
+LinkedIn Marketing API version `202611` is the latest release (`CLM-0217`).
+Versions `202510` (sunset 2026-10-15) and `202511` (sunset 2026-11-16) are
+**retired**. Version `202601` is scheduled to sunset on **2027-01-15** (`cliff`
+tier). Flag any client pinned to `202510` or `202511` as broken/retired, and
+flag any client pinned to `202601` for imminent migration before 2027-01-15. Do
+not report `202601` as already removed before the effective date.
 
 LinkedIn also states that legacy Geo targeting support ended on 2026-08-31:
 creating a campaign with legacy geo fails with a `400` error
@@ -40,56 +40,74 @@ creating a campaign with legacy geo fails with a `400` error
 LinkedIn's migration guide. Check existing campaigns and integrations for legacy
 geo before reporting a targeting finding.
 
+From **2026-12-15** (`cliff`, `CLM-0217`), on every API version:
+
+- creating publisher lists (`/adPublisherRestrictions`) on version `202610` or
+  earlier returns `400` `SURFACE_AWARE_API_VERSION_REQUIRED`; use `202611` or
+  later;
+- updating a legacy publisher list (`surface` is `BOTH` or absent) returns `400`
+  `LEGACY_PUBLISHER_LIST_UPDATE_NOT_ALLOWED`, and campaigns accept only lists
+  whose `surface` matches their placement type;
+- EU-targeted campaigns created without a `politicalIntent` declaration are
+  rejected with `400`.
+
+Before 2026-12-15, report these as imminent changes rather than active errors.
+
 ## Control registry
+
+Disposition legend:
+- `tier1-scored`: active scored health control in `scoring-profiles.json`; evaluate from current account evidence, otherwise return `unknown` or `not_applicable` (none active on Tier-2 LinkedIn).
+- `conditional`: conditional evidence control; establish applicability and evaluate from current account evidence, otherwise return `unknown` or `not_applicable`.
+- `discovery`: unscored source-refresh discovery watchlist; verify current official availability, account eligibility, and governance need (non-adoption is never a failure).
 
 | ID | Audit intent | Runtime disposition |
 |---|---|---|
-| L01 | Insight Tag installed | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L02 | Conversions API applicability and status | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L03 | Job title targeting precision | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L04 | Company size filtering | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L05 | Seniority level targeting | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L06 | Matched Audiences | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L07 | ABM company-list applicability | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L08 | Audience expansion setting | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L09 | Predictive audiences | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L10 | Thought Leader Ads applicability | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L11 | Ad format diversity | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L12 | Video ads present | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L13 | Creative refresh cadence | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L14 | Lead Gen Form friction | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L15 | Lead Gen Form CRM integration | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L16 | Bid strategy appropriate | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L17 | Budget sufficiency | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L18 | Ad Set objective alignment | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L19 | A/B testing active | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L20 | Frequency monitoring | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L21 | CTR benchmark | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L22 | CPC benchmark | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L23 | Lead quality tracking | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L24 | Conversion tracking attribution | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L25 | Demographics report review | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L-CRM1 | CRM integration for revenue attribution | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L-EU1 | EU Sponsored Messaging compliance | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| L28 | Off-Platform Event Ads | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| L29 | Campaign Manager terminology rename trap | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| L30 | Accelerate auto-campaign creation | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| L31 | AI Ad Variants | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| L32 | Career Journey targeting | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| L33 | Reserved Ads | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| L34 | First Impression Ads | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| L35 | BrandLink expansion | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| L36 | Wire | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| L37 | Thought Leader Event Ads | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| L38 | CTV expansion | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| L39 | Company Attribution in Revenue Attribution Report | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| L40 | MRC accreditation for video metrics | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| L41 | Company Intelligence API | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| L42 | Flexible Ad Creation availability | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| L43 | SMB Auto-targeting + Draft with AI | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| L44 | Real-time CRM data in Campaign Manager | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| L45 | Ads Agency Certification | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| L46 | Organic-signal relevance | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
+| L01 | Insight Tag installed | `conditional` |
+| L02 | Conversions API applicability and status | `conditional` |
+| L03 | Job title targeting precision | `conditional` |
+| L04 | Company size filtering | `conditional` |
+| L05 | Seniority level targeting | `conditional` |
+| L06 | Matched Audiences | `conditional` |
+| L07 | ABM company-list applicability | `conditional` |
+| L08 | Audience expansion setting | `conditional` |
+| L09 | Predictive audiences | `conditional` |
+| L10 | Thought Leader Ads applicability | `conditional` |
+| L11 | Ad format diversity | `conditional` |
+| L12 | Video ads present | `conditional` |
+| L13 | Creative refresh cadence | `conditional` |
+| L14 | Lead Gen Form friction | `conditional` |
+| L15 | Lead Gen Form CRM integration | `conditional` |
+| L16 | Bid strategy appropriate | `conditional` |
+| L17 | Budget sufficiency | `conditional` |
+| L18 | Ad Set objective alignment | `conditional` |
+| L19 | A/B testing active | `conditional` |
+| L20 | Frequency monitoring | `conditional` |
+| L21 | CTR benchmark | `conditional` |
+| L22 | CPC benchmark | `conditional` |
+| L23 | Lead quality tracking | `conditional` |
+| L24 | Conversion tracking attribution | `conditional` |
+| L25 | Demographics report review | `conditional` |
+| L-CRM1 | CRM integration for revenue attribution | `conditional` |
+| L-EU1 | EU Sponsored Messaging compliance | `conditional` |
+| L28 | Off-Platform Event Ads | `discovery` |
+| L29 | Campaign Manager terminology rename trap | `discovery` |
+| L30 | Accelerate auto-campaign creation | `discovery` |
+| L31 | AI Ad Variants | `discovery` |
+| L32 | Career Journey targeting | `discovery` |
+| L33 | Reserved Ads | `discovery` |
+| L34 | First Impression Ads | `discovery` |
+| L35 | BrandLink expansion | `discovery` |
+| L36 | Wire | `discovery` |
+| L37 | Thought Leader Event Ads | `discovery` |
+| L38 | CTV expansion | `discovery` |
+| L39 | Company Attribution in Revenue Attribution Report | `discovery` |
+| L40 | MRC accreditation for video metrics | `discovery` |
+| L41 | Company Intelligence API | `discovery` |
+| L42 | Flexible Ad Creation availability | `discovery` |
+| L43 | SMB Auto-targeting + Draft with AI | `discovery` |
+| L44 | Real-time CRM data in Campaign Manager | `discovery` |
+| L45 | Ads Agency Certification | `discovery` |
+| L46 | Organic-signal relevance | `discovery` |
 
 ## Recommendation boundary
 

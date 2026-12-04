@@ -1,7 +1,8 @@
 # Contextual Benchmarks
 
-**Verified:** 2026-07-11
-**Refresh:** quarterly, and whenever a cited dataset changes
+**Verified:** 2026-11-27
+**Refresh tier:** foundation (365d)
+**Refresh:** annually (next due 2027-11-27), and whenever a cited dataset changes
 **Evidence status:** no numeric benchmark is bundled as a universal account threshold
 
 Benchmarks are comparison evidence, not pass/fail controls. Use them to form a

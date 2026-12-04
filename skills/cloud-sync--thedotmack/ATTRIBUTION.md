@@ -2,7 +2,7 @@
 
 - **Item:** Cloud Sync (`cloud-sync`)
 - **Original source:** https://github.com/thedotmack/claude-mem/tree/main/plugin/skills/cloud-sync
-- **Repository:** https://github.com/thedotmack/claude-mem @ `ad682a38da4c`
+- **Repository:** https://github.com/thedotmack/claude-mem @ `1b4532d11b65`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

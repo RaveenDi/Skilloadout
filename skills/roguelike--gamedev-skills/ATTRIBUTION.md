@@ -2,7 +2,7 @@
 
 - **Item:** Roguelike (`roguelike`)
 - **Original source:** https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/genres/roguelike
-- **Repository:** https://github.com/gamedev-skills/awesome-gamedev-agent-skills @ `c6ca6c41c839`
+- **Repository:** https://github.com/gamedev-skills/awesome-gamedev-agent-skills @ `e76df68d84fa`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

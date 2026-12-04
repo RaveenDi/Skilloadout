@@ -1,7 +1,8 @@
 # Creative Specification Resolution
 
-**Verified:** 2026-10-07 for the retained RSA facts (`CLM-0100`, `CLM-0101`); the Meta Reels entry point was rechecked 2026-10-12; the Amazon and Reddit entries could not be rechecked 2026-10-12 and stay unverified
-**Refresh due:** 2026-11-06
+**Verified:** 2026-11-27
+**Refresh tier:** api_policy (90d)
+**Refresh due:** 2027-02-25
 **Evidence status:** source index and validation workflow, not a universal spec sheet
 
 Creative requirements vary by format, placement, objective, geography, account

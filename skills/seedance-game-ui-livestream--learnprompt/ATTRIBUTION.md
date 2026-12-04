@@ -2,7 +2,7 @@
 
 - **Item:** Seedance Game Ui Livestream (`seedance-game-ui-livestream`)
 - **Original source:** https://github.com/LearnPrompt/awesome-seedance/tree/main/agents/skills/seedance-game-ui-livestream
-- **Repository:** https://github.com/LearnPrompt/awesome-seedance @ `4a50ab6d1fc6`
+- **Repository:** https://github.com/LearnPrompt/awesome-seedance @ `3aac3c1de48d`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

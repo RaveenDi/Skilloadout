@@ -1,10 +1,16 @@
 # YouTube Ads creative generation contract
 
+**Verified:** 2026-12-01
+**Refresh tier:** cliff (30d) | api_policy (90d)
+
 Use this reference for video briefs, storyboards, thumbnails, companion assets, and
 Demand Gen assets intended for YouTube inventory. Exact duration, skippability,
 ratio, resolution, file size, safe zone, thumbnail control, and copy limits depend
 on campaign subtype and placement. Verify them from current official sources and
-the selected Google Ads account.
+the selected Google Ads account. Note Demand Gen `v26` `OPTED_IN` video defaults,
+`v26.2` `OVERLAY_TEXT_ON_VIDEOS`, and the week-of-2026-12-01 change that fixes
+campaign-level `target_content_network` to `true` and moves Display choice to ad
+group channel controls (`CLM-0226`) when planning YouTube and Shorts placements.
 
 ## Specification gate
 

@@ -1,5 +1,8 @@
 # LinkedIn Ads creative generation contract
 
+**Verified:** 2026-11-27
+**Refresh tier:** api_policy (90d)
+
 Use this reference for LinkedIn creative planning. Exact ratios, dimensions, copy
 limits, file sizes, durations, page limits, Audience Network behavior, and form
 fields must be verified from current official sources and the target account.

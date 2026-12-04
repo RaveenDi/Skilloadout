@@ -1,7 +1,8 @@
 # Budget Allocation and Scaling
 
-**Verified:** 2026-07-11
-**Refresh:** foundational review by 2027-01-07; platform eligibility at run time
+**Verified:** 2026-11-27
+**Refresh tier:** foundation (365d)
+**Refresh:** foundational review by 2027-11-27; platform eligibility at run time
 **Evidence status:** deterministic finance math; allocation heuristics are contextual
 
 Allocate budget from business constraints and marginal evidence. Do not begin

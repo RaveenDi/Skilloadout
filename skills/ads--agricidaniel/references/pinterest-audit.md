@@ -1,6 +1,9 @@
 # Pinterest Ads control reference
 
-Catalog reviewed: 2026-10-07. Use the per-source and per-claim verification
+**Verified:** 2026-12-01
+**Refresh tier:** cliff (30d) | api_policy (90d)
+
+Catalog reviewed: 2026-11-27. Use the per-source and per-claim verification
 dates in the control-plane ledgers. This date does not verify every control.
 
 ## Category model
@@ -52,13 +55,23 @@ unscored opportunities.
 - `pinterest-api-changelog-official`: [API changelog](https://developers.pinterest.com/docs/changelog/changelog/)
 - `pinterest-advertising-guidelines-official`: [Advertising guidelines](https://policy.pinterest.com/en/advertising-guidelines)
 
-Checked October 7, 2026 (CLM-0218): SALES and LEADS are in production. The
-listed legacy-objective creation restrictions are scheduled for February 1,
-2027, with listed legacy campaign archival scheduled for April 30, 2027. Vendor
-dates may change. During migration, reporting filters need both current and
-applicable legacy objective values. Recheck the active API and account context
-before recommending changes. The announced November 12, 2026 policy preview is
-not the active policy on the verification date.
+Checked 2026-12-01 (`CLM-0218`):
+
+- **Advertising Guidelines:** Audit creatives, disclosures, targeting, and
+  consent against the currently published guidelines. A specific guidelines
+  update date is not confirmed in the ledger; read the live page's date.
+- **Agency Owned Ad Accounts (AOAA):** In Pinterest's API changelog, AOAA means
+  Agency Owned Ad Account. The ledger does not confirm a specific AOAA denial
+  error or enforcement date, so treat any `403` on agency-owned accounts as an
+  access or permission question to verify with the returned error body, not as
+  missing account data.
+- **Objective migration (`cliff`):** `SALES` and `LEADS` objectives are in
+  production. Legacy-objective creation restrictions (including no new
+  `CATALOG_SALES` campaigns) take effect on **2027-02-01**, with
+  listed legacy campaign archival scheduled for **2027-04-30**. Vendor dates may
+  change. During migration, reporting filters need both current and applicable
+  legacy objective values. Recheck the active API and account context before
+  recommending changes.
 
 - `pinterest-conversions-api`: [Pinterest API for Conversions](https://help.pinterest.com/en/business/article/the-pinterest-api-for-conversions)
 

@@ -1,9 +1,12 @@
 # Reddit Ads control reference
 
-Catalog reviewed: 2026-10-07. Use the per-source and per-claim verification
+**Verified:** 2026-12-01
+**Refresh tier:** cliff (30d) | api_policy (90d)
+
+Catalog reviewed: 2026-11-27. Use the per-source and per-claim verification
 dates in the control-plane ledgers. This date does not verify every control.
 
-## Current API changes verified 2026-10-12
+## Current API changes verified 2026-11-27
 
 The official `reddit-ads-api-history-official` changelog records these contract
 changes (`CLM-0216`):
@@ -22,10 +25,26 @@ changes (`CLM-0216`):
   accounts or dates.
 - Since 2026-10-01, `SALES` and `LEAD_GENERATION` objectives are supported in
   Create Campaign for Max campaigns.
-- From 2026-12-08, report requests using the `HOUR` breakdown for more than seven
-  days, or using unsupported breakdown combinations, return `400 Bad Request`.
-  Until then, treat this as a migration deadline, not an already-active response
-  contract.
+- Since 2026-11-05, List Lead Generation Forms and Get Lead Generation Form are
+  deprecated: use them only to retrieve existing forms, and expect them to be
+  unavailable in later API versions.
+- **Imminent enforcement (`cliff`, 2026-12-08):** From **2026-12-08**, report
+  requests using the `HOUR` breakdown for more than seven days (`<=7` days limit),
+  or using unsupported breakdown combinations, return `400 Bad Request`. Until
+  2026-12-08, treat this as an imminent migration deadline, not an already-active
+  response contract.
+- **Daily retroactive conversion refresh:** Account for Reddit's daily
+  retroactive conversion refresh when comparing recent reporting snapshots, as
+  conversion totals can restate across attribution windows.
+- **Scheduled 2027-02-08 (`cliff`):** Reddit will no longer automatically create
+  a Pixel when an ad account is created. For new accounts from that date, verify
+  that a Pixel exists and is set as `conversion_pixel_id` before auditing
+  conversion tracking.
+- **Scheduled 2027-02-10 (`cliff`):** `MAXIMIZE_VOLUME` can no longer be used to
+  create or update `APP_INSTALLS`, `CATALOG_SALES`, `CONVERSIONS`,
+  `LEAD_GENERATION`, or `SALES` campaigns or ad groups. Campaigns already using
+  it keep running; Reddit points to `TARGET_CPX` where eligible, otherwise
+  `BIDLESS`. Until the date, report it as an upcoming change, not a defect.
 
 ## Category model
 

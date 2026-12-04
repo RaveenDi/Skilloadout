@@ -1,5 +1,8 @@
 # Meta Ads creative generation contract
 
+**Verified:** 2026-11-27
+**Refresh tier:** api_policy (90d)
+
 Use this reference for Facebook and Instagram creative planning. Placement ratios,
 safe zones, durations, copy truncation, file limits, enhancement behavior, and
 format availability are volatile. Resolve them from current official evidence and

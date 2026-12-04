@@ -2,7 +2,7 @@
 
 - **Item:** Stitch::Manage Design System (`stitch::manage-design-system`)
 - **Original source:** https://github.com/google-labs-code/stitch-skills/tree/main/plugins/stitch-design/skills/manage-design-system
-- **Repository:** https://github.com/google-labs-code/stitch-skills @ `75f4696f1620`
+- **Repository:** https://github.com/google-labs-code/stitch-skills @ `74b8bcf98757`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

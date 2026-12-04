@@ -1,6 +1,6 @@
 # Case evidence · Fashion lookbook and portrait film
 
-53 source-checked cases are filed under this template in awesome-seedance; the 8 hottest are below, full prompts included. Pick one as the anchor before drafting.
+56 source-checked cases are filed under this template in awesome-seedance; the 8 hottest are below, full prompts included. Pick one as the anchor before drafting.
 
 Generated from `data/cases.json` + `data/case-taxonomy.json`. Do not hand-edit.
 
@@ -101,7 +101,7 @@ Negative prompt: distorted face, changing identity, extra fingers, extra limbs, 
 
 ## E5 · Pink-Haired Woman Wandering Through a Fading European City
 
-- Seedance 2.5 · creator: @Just_sharon7 · heat: 84
+- Seedance 2.5 · creator: @Just_sharon7 · heat: 83
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-what-if-every-beautiful-moment-disappears-before-we-even-realize-it-was-happeni-e781d14cb692) · [finished media](https://media.goodcase.ai/cases/0440b58f61c0.mp4) · [poster](https://media.goodcase.ai/cases/78da937a2c39.jpg) · [original source](https://x.com/Just_sharon7/status/2102013620066636225)
 - Summary: What if every beautiful moment disappears before we even realize it was happening? Seedance 2.5 on @TapNow_AI Prompt A cinematic fashion short film, ~20 seconds…
 
@@ -160,7 +160,7 @@ Style: photorealistic cinematic fashion video, warm cozy atmosphere, seamless tr
 
 ## E7 · A Seoul Girl’s Day from Morning Makeup to City Strolls
 
-- Seedance 2.5 · creator: @AIwithkhan · heat: 80
+- Seedance 2.5 · creator: @AIwithkhan · heat: 79
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-shot-1-ecu-85mm-push-in-close-up-of-a-smartphone-alarm-vibrating-beside-a-k-e0b5d7d74a37) · [finished media](https://media.goodcase.ai/cases/1be66a61eacc.mp4) · [poster](https://media.goodcase.ai/cases/6d751a665387.jpg) · [original source](https://x.com/AIwithkhan/status/2113244959990329635)
 - Summary: A Day in the Life of a Korean Baddie 💋 Seedance 2.5 just got us amazed Prompt : STYLE: Hyper-realistic cinematic K-fashion editorial, Seoul street aesthetic, c…
 
@@ -200,7 +200,7 @@ SHOT 14: WS, 35mm orbit / Golden-hour rooftop scene overlooking Seoul. She poses
 
 ## E8 · Model and Fashion Items in Synchronized 360° Rotation
 
-- Seedance 2.5 · creator: @AI__TSUBAKI · heat: 77 · stability: 60
+- Seedance 2.5 · creator: @AI__TSUBAKI · heat: 76 · stability: 60
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-a-clean-premium-4-second-fashion-lookbook-animation-starting-from-the-first-fr-a7de463708af) · [finished media](https://media.goodcase.ai/cases/0d093f32d701.mp4) · [poster](https://media.goodcase.ai/cases/04e386463d97.jpg) · [original source](https://x.com/AI__TSUBAKI/status/2102459655700287648)
 - Summary: Korean outfit style board GPT Image 2.5 and Seedance 2.5 on @renoiseaijp Prompt: A clean, premium 4-second fashion lookbook animation starting from the first fr…
 

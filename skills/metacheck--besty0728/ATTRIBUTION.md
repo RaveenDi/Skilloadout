@@ -2,7 +2,7 @@
 
 - **Item:** Metacheck (`metacheck`)
 - **Original source:** https://github.com/Besty0728/Unity-Skills/tree/main/.agents/skills/metacheck
-- **Repository:** https://github.com/Besty0728/Unity-Skills @ `f556d9487f05`
+- **Repository:** https://github.com/Besty0728/Unity-Skills @ `fb8eceeff863`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

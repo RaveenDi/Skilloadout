@@ -2,7 +2,7 @@
 
 - **Item:** Caveman Stats (`caveman-stats`)
 - **Original source:** https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-stats
-- **Repository:** https://github.com/JuliusBrussee/caveman @ `e74a11ccdb38`
+- **Repository:** https://github.com/JuliusBrussee/caveman @ `41d4d9afb04a`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

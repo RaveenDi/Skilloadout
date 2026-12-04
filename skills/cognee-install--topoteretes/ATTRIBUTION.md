@@ -2,7 +2,7 @@
 
 - **Item:** Cognee Install (`cognee-install`)
 - **Original source:** https://github.com/topoteretes/cognee/tree/main/.agents/skills/cognee-install
-- **Repository:** https://github.com/topoteretes/cognee @ `bed2666e3b97`
+- **Repository:** https://github.com/topoteretes/cognee @ `f63e43e4bc7d`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

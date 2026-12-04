@@ -2,7 +2,7 @@
 
 - **Item:** Hyperframes (`hyperframes`)
 - **Original source:** https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes
-- **Repository:** https://github.com/heygen-com/hyperframes @ `113b4d875d8f`
+- **Repository:** https://github.com/heygen-com/hyperframes @ `76a442fc57c5`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

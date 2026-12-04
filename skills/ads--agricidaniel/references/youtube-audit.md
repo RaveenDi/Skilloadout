@@ -1,6 +1,9 @@
 # YouTube Ads control reference
 
-Catalog reviewed: 2026-10-07. Use the per-source and per-claim verification
+**Verified:** 2026-12-01
+**Refresh tier:** cliff (30d) | api_policy (90d)
+
+Catalog reviewed: 2026-11-27. Use the per-source and per-claim verification
 dates in the control-plane ledgers. This date does not verify every control.
 
 ## Category model
@@ -16,9 +19,10 @@ weights only after scoring applicable controls within each category.
   `unknown`; unavailable or ineligible surfaces are `not_applicable`.
 - Verify campaign subtype, inventory, objective, geography, format, reporting
   fields, measurement path, and account eligibility before evaluation.
-- The registered source below grounds Google Ads API video campaign support only.
-  Current Demand Gen, migration, engagement-goal, creative, policy, and availability
-  claims require additional dated official source IDs or account evidence.
+- The registered sources below ground Google Ads API video campaign support,
+  VAC-to-Demand-Gen upgrades, and Demand Gen API controls. Additional creative,
+  policy, and availability claims require dated official source IDs or account
+  evidence.
 - This reference is advisory and export-read only. It does not provide a live
   Google/YouTube API reader or mutation adapter.
 
@@ -51,19 +55,33 @@ are unscored opportunities.
 
 - `youtube-google-ads-video-official`: [Google Ads API video campaigns](https://developers.google.com/google-ads/api/docs/video/overview)
 - `google-ads-vac-demand-gen-upgrade-official`: [Video Action Campaigns are being upgraded to Demand Gen](https://support.google.com/google-ads/answer/15110871)
+- `google-ads-demand-gen-min-budget-official`: [Demand Gen API controls and budget floor](https://developers.google.com/ads/blog/posts/2026/02/minimum-budget-requirement-for-demand)
+- `google-ads-demand-gen-display-targeting-official`: [Display targeting changes in Demand Gen](https://developers.google.com/ads/blog/posts/2026/11/display-targeting-changes-in-demand-gen)
+- `google-ads-api-release-notes-official`: [Google Ads API release notes](https://developers.google.com/google-ads/api/docs/release-notes)
 
-## Video Action Campaign status verified 2026-10-12
+## Demand Gen (`v26.2` + Dec 1 Display targeting change) and VAC status verified 2026-12-01
 
-Google states that Video Action Campaigns were automatically upgraded to Demand
-Gen, with the final campaigns upgraded by April 2026 (`CLM-0224`). Do not look
-for a surviving legacy campaign state. Original campaigns remain in the account
-as removed or paused and keep their historical reporting, and the upgraded Demand
-Gen campaign does not count spend made in the original. YT-S02 therefore checks
-that reporting joins the original and upgraded campaigns across the change,
-using status filters that include removed and paused campaigns, and that
-settings that do not carry over are reviewed. Google's page contains some
-conflicting timing text and no update date, so label any account-level mismatch
-as `unknown` rather than a failure.
+- **Demand Gen Display targeting change (`cliff`, `YT-S01`, `YT-M03`):** From
+  the week of **2026-12-01**, campaign-level `target_content_network` defaults
+  to `true` for new Demand Gen campaigns and can no longer be set to `false`
+  (`OPERATION_NOT_PERMITTED_FOR_CONTEXT`, `CLM-0226`). Display is controlled
+  only by ad group channel controls; existing opted-out campaigns are
+  backfilled, and Display-only ad groups in them are set to `PAUSED`. Review
+  ad group channel controls (YouTube In-Stream, In-Feed, Shorts, Discover,
+  Gmail, and Google Display Network) so Display inventory does not silently
+  dilute YouTube budgets.
+- **API `v26` / `v26.2` video asset defaults (`YT-C02`, `YT-C04`):** In API
+  `v26`, Demand Gen video opt-in defaults to `OPTED_IN`, and `v26.2` adds
+  `OVERLAY_TEXT_ON_VIDEOS` (`CLM-0226`). For YouTube Shorts inventory, verify
+  dedicated vertical (9:16) video creative and preview Shorts UI overlays rather
+  than relying solely on auto-cropped horizontal assets.
+- **Video Action Campaign historical continuity (`YT-S02`):** Google states that
+  Video Action Campaigns were automatically upgraded to Demand Gen, with final
+  campaigns upgraded by April 2026 (`CLM-0224`). Original campaigns remain in
+  the account as removed or paused and keep their historical reporting, while
+  upgraded Demand Gen campaigns do not count spend made in the original. Join
+  original and upgraded campaigns with status filters including removed and
+  paused rows, and label any account-level mismatch as `unknown`.
 
 Official sources override this summary when they change. Unsupported controls stay
 `unknown`; vendor case studies remain labeled and contextual.

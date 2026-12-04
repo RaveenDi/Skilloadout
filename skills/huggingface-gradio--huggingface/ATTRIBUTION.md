@@ -2,7 +2,7 @@
 
 - **Item:** Huggingface Gradio (`huggingface-gradio`)
 - **Original source:** https://github.com/huggingface/skills/tree/main/skills/huggingface-gradio
-- **Repository:** https://github.com/huggingface/skills @ `aafb3adfb809`
+- **Repository:** https://github.com/huggingface/skills @ `b76dfd959d2b`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

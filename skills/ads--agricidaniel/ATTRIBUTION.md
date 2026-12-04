@@ -1,8 +1,8 @@
 # Attribution
 
 - **Item:** Ads (`ads`)
-- **Original source:** https://github.com/AgriciDaniel/claude-ads/tree/main/ads
-- **Repository:** https://github.com/AgriciDaniel/claude-ads @ `fc3908e786c3`
+- **Original source:** https://github.com/AgriciDaniel/claude-ads/tree/main/plugins/paid-ads/skills/ads
+- **Repository:** https://github.com/AgriciDaniel/claude-ads @ `660b53340df3`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

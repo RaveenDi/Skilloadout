@@ -2,7 +2,7 @@
 
 - **Item:** Frontend Design (`frontend-design`)
 - **Original source:** https://github.com/tech-leads-club/agent-skills/tree/main/packages/skills-catalog/skills/(design)/frontend-design
-- **Repository:** https://github.com/tech-leads-club/agent-skills @ `d0c46bfad8b1`
+- **Repository:** https://github.com/tech-leads-club/agent-skills @ `4d424cb0eb11`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

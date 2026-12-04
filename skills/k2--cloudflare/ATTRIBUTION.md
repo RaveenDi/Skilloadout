@@ -2,7 +2,7 @@
 
 - **Item:** K2 (`k2`)
 - **Original source:** https://github.com/cloudflare/skills/tree/main/skills/k2
-- **Repository:** https://github.com/cloudflare/skills @ `ff191de7d903`
+- **Repository:** https://github.com/cloudflare/skills @ `47dfc2ce969b`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

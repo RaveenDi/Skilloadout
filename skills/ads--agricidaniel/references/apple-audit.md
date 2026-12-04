@@ -1,6 +1,9 @@
 # Apple Ads control reference
 
-Catalog reviewed: 2026-10-07. Use the per-source and per-claim verification
+**Verified:** 2026-12-01
+**Refresh tier:** cliff (30d)
+
+Catalog reviewed: 2026-11-27. Use the per-source and per-claim verification
 dates in the control-plane ledgers. This date does not verify every control.
 
 ## Category model
@@ -51,18 +54,30 @@ are unscored opportunities.
 
 - `apple-ads-api-official`: [Using Apple Ads API functionality](https://developer.apple.com/documentation/apple_ads/using-apple-search-ads-api-functionality)
 - `apple-ads-platform-api-official`: [Apple Ads Platform API](https://developer.apple.com/documentation/apple-ads-platform-api)
+- `apple-ads-platform-campaigns-report-official`: [Apple Ads Platform API Campaigns Report](https://developer.apple.com/documentation/apple-ads-platform-api/get-app-campaign-reports)
 
-## API lifecycle status verified 2026-10-12
+## API lifecycle status verified 2026-12-01
 
-Apple's deprecation banner states that the Apple Ads Campaign Management API is
-deprecated and will be sunset on 2027-01-26, and it names the Apple Ads Platform
-API as the replacement. The `v5` endpoints, including the campaign reporting
-endpoint behind the `apple-ads-api-v5-campaign-daily-v1` profile (`CLM-0206`),
-belong to the deprecated API. Treat that profile and any `v5` reader as ending on
-2027-01-26 and plan a migration. Only the existence of the replacement page was
-confirmed (`CLM-0220`); its endpoints, authentication, capabilities, and field
-mappings were not read, so do not assume the `v5` field names or semantics carry
-over.
+- **Urgent API `v5` hard shutoff (`cliff`, `CLM-0013`, `CLM-0206`):** Apple's
+  deprecation notice states that the Apple Ads Campaign Management API (`v5`
+  endpoints, including the campaign reporting endpoint behind
+  `apple-ads-api-v5-campaign-daily-v1`) has a **hard shutoff on 2027-01-26**.
+  Treat every `v5` reader and export pipeline as ending on 2027-01-26 and flag
+  migration immediately.
+- **Successor Apple Ads Platform API `v1` adapter (`CLM-0220`):** Apple names
+  the **Apple Ads Platform API** (`api.ads.apple.com/v1/`) as the replacement.
+  Paid Ads `v3.0.0` ships the fixture-verified Apple Ads Platform API `v1`
+  native export adapter as the default Apple profile, with the legacy `v5`
+  profile kept as deprecated until the 2027-01-26 shutoff. The `v1` profile
+  reads Campaigns Report rows (`POST /v1/reports/apps/campaigns/query`)
+  flattened by documented JSON path: `metadata.id`, `metadata.name`,
+  `metadata.adAccountId`, `metadata.status`, and one DAILY `granularMetrics`
+  entry (`date`, `localSpend.amount`, `localSpend.currency`, `impressions`,
+  `taps`, `tapInstalls`), so no `--account-id` or `--currency` flags are needed.
+  Installs map to `tapInstalls`; `totalInstalls` appears only in `totalMetrics`.
+  The documented campaign report has no impression share or daily budget, so
+  do not infer them from `v1` rows, and do not assume `v5` field names carry
+  over unchanged.
 
 Official sources override this summary when they change. Unsupported controls stay
 `unknown`; vendor case studies remain labeled and contextual.

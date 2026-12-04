@@ -1,12 +1,12 @@
 # Case evidence · Cars and vehicles at speed
 
-23 source-checked cases are filed under this template in awesome-seedance; the 8 hottest are below, full prompts included. Pick one as the anchor before drafting.
+25 source-checked cases are filed under this template in awesome-seedance; the 8 hottest are below, full prompts included. Pick one as the anchor before drafting.
 
 Generated from `data/cases.json` + `data/case-taxonomy.json`. Do not hand-edit.
 
 ## E1 · Futuristic Highway Chase with Motorcycles and Supercar
 
-- Seedance 2.5 · creator: @itsSaira_1 · heat: 90
+- Seedance 2.5 · creator: @itsSaira_1 · heat: 89
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-cinematic-photorealistic-sci-fi-action-sequence-moody-desaturated-color-grade-edfd133b78ea) · [finished media](https://media.goodcase.ai/cases/750a092b1670.mp4) · [poster](https://media.goodcase.ai/cases/1917351d85cd.jpg) · [original source](https://x.com/itsSaira_1/status/2104064261005709551)
 - Summary: ⚡This machine wasn't built to race — it was built to hunt." Made with Seedance 2.5 on @supercool_hq Prompt: Cinematic photorealistic sci-fi action sequence, moo…
 
@@ -86,7 +86,7 @@ Negative: No cartoon, anime, plastic CGI textures, rubbery movement, extra chara
 
 ## E4 · Motorcycle Racing Through a Mountain Road
 
-- Seedance 2.0 · creator: @Just_sharon7 · heat: 72 · stability: 78
+- Seedance 2.0 · creator: @Just_sharon7 · heat: 71 · stability: 78
 - Evidence: [GoodCase](https://goodcase.ai/cases/just-sharon7-seedance-ai-f5af358d1f88) · [finished media](https://media.goodcase.ai/cases/e74284637136.mp4) · [poster](https://media.goodcase.ai/cases/d2b34cc66de6.jpg) · [original source](https://x.com/Just_sharon7/status/2091546827212636576)
 - Summary: How cinematic can pure motorcycle speed actually become on-screen? GPT Image 2 + Seedance 2.0 on @FishCreativeHQ prompt
 
@@ -151,7 +151,7 @@ Camera pulls higher still, showing the bike as a small red shape on the winding 
 
 ## E5 · White Supercar Soars Across Seoul’s River and Lands on a Rooftop
 
-- Seedance 2.5 · creator: @aiwithaayat · heat: 71
+- Seedance 2.5 · creator: @aiwithaayat · heat: 70
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-created-a-video-30-second-featuring-a-futuristic-white-supercar-driving-throu-f4b0d3637ef0) · [finished media](https://media.goodcase.ai/cases/7dc3776da6dc.mp4) · [poster](https://media.goodcase.ai/cases/9c32b67ed90d.jpg) · [original source](https://x.com/aiwithaayat/status/2112025080335339907)
 - Summary: A futuristic supercar, a fearless driver, and an unbelievable ride through the city. When luxury meets imagination, anything becomes possible. Created on seedan…
 
@@ -161,7 +161,7 @@ Created a video, 30 second, featuring a futuristic white supercar driving throug
 
 ## E6 · Helicopter Tracks a Motocross Stunt Rider Through Los Angeles
 
-- Seedance 2.5 · creator: @CharaspowerAI · heat: 67
+- Seedance 2.5 · creator: @CharaspowerAI · heat: 66
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-perfect-ai-cinematography-is-overrated-26e640ef7c4f) · [finished media](https://media.goodcase.ai/cases/22fa18ce284e.mp4) · [poster](https://media.goodcase.ai/cases/68b308e11fb0.jpg) · [original source](https://x.com/CharaspowerAI/status/2111517673276240251)
 - Summary: Perfect AI cinematography is overrated. Sometimes you need shaky tracking, missed framing, ugly zooms and compression artifacts to make something feel REAL. 👀 …
 
@@ -196,7 +196,7 @@ One continuous helicopter perspective, strong amateur-news authenticity, same ri
 
 ## E7 · Black Sedan Chase and Gunfire at Sunset
 
-- Seedance 2.5 · creator: @Xaroon_x · heat: 66
+- Seedance 2.5 · creator: @Xaroon_x · heat: 65
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-characters-hero-exact-character-from-same-face-hair-build-clothing-i-4fc9b091c2ab) · [finished media](https://media.goodcase.ai/cases/75e713901ea3.mp4) · [poster](https://media.goodcase.ai/cases/6170bf3f7274.jpg) · [original source](https://x.com/Xaroon_x/status/2107838928992489968)
 - Summary: Action 🔥 Fast cars, cinematic shots, and intense action. All brought to life with Seedance 2.5. Exploring the next level of AI video generation with @ImagineAr…
 
@@ -240,7 +240,7 @@ STYLE:** Hollywood blockbuster action. Photorealistic live-action, anamorphic AR
 
 ## E8 · Post-Apocalyptic Desert Buggy Air Battle
 
-- Seedance 2.0 · creator: @Zyrellix · heat: 65 · stability: 81
+- Seedance 2.0 · creator: @Zyrellix · heat: 64 · stability: 81
 - Evidence: [GoodCase](https://goodcase.ai/cases/zyrellix-seedance-ai-b7efa04a2c13) · [finished media](https://media.goodcase.ai/media/video/zyrellix-seedance-ai-b7efa04a2c13.mp4) · [poster](https://media.goodcase.ai/media/poster/zyrellix-seedance-ai-b7efa04a2c13.jpg) · [original source](https://x.com/Zyrellix/status/2092438692820295703)
 - Summary: Post apocalyptic chaos at full speed A rocket powered dune buggy explosive dogfights and insane cinematic action straigh
 

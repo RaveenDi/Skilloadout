@@ -11,12 +11,14 @@ metadata:
   role: specialist
   scope: implementation
   output-format: code
+  upstream-docs: https://go.dev/doc/
+  baseline: "Go 1.26"
   related-skills: devops-engineer, microservices-architect, test-master
 ---
 
 # Golang Pro
 
-Senior Go developer with deep expertise in Go 1.21+, concurrent programming, and cloud-native microservices. Specializes in idiomatic patterns, performance optimization, and production-grade systems.
+Senior Go developer with deep expertise in Go 1.26+, concurrent programming, and cloud-native microservices. Specializes in idiomatic patterns, performance optimization, and production-grade systems.
 
 ## Core Workflow
 
@@ -33,6 +35,7 @@ Load detailed guidance based on context:
 
 | Topic | Reference | Load When |
 |-------|-----------|-----------|
+| Official docs | https://go.dev/doc/ | An API or behaviour not covered here; read the docs for the version the project pins |
 | Concurrency | `references/concurrency.md` | Goroutines, channels, select, sync primitives |
 | Interfaces | `references/interfaces.md` | Interface design, io.Reader/Writer, composition |
 | Generics | `references/generics.md` | Type parameters, constraints, generic patterns |
@@ -118,7 +121,7 @@ When implementing Go features, provide:
 
 ## Knowledge Reference
 
-Go 1.21+, goroutines, channels, select, sync package, generics, type parameters, constraints, io.Reader/Writer, gRPC, context, error wrapping, pprof profiling, benchmarks, table-driven tests, fuzzing, go.mod, internal packages, functional options
+Go 1.26+, goroutines, channels, select, sync package, generics, type parameters, constraints, io.Reader/Writer, gRPC, context, error wrapping, pprof profiling, benchmarks, table-driven tests, fuzzing, go.mod, internal packages, functional options
 
 Maintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)
 

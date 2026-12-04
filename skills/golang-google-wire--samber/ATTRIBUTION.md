@@ -2,7 +2,7 @@
 
 - **Item:** Golang Google Wire (`golang-google-wire`)
 - **Original source:** https://github.com/samber/cc-skills-golang/tree/main/skills/golang-google-wire
-- **Repository:** https://github.com/samber/cc-skills-golang @ `d68d80aec298`
+- **Repository:** https://github.com/samber/cc-skills-golang @ `545e9d9aaf00`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

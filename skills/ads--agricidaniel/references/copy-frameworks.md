@@ -19,7 +19,7 @@ as a default winner.
 - Route regulated-category, disclosure, endorsement, privacy, and targeting questions
   through current platform and regulator source IDs. Do not provide legal conclusions.
 
-## Attention–Interest–Desire–Action
+## Attention-Interest-Desire-Action
 
 Use as a question sequence:
 
@@ -30,7 +30,7 @@ Use as a question sequence:
 
 Risk checks: sensational hooks, implied guarantees, hidden conditions, or competing actions.
 
-## Problem–Agitation–Solution
+## Problem-Agitation-Solution
 
 Use as a question sequence:
 
@@ -42,7 +42,7 @@ Use as a question sequence:
 Risk checks: invented pain, manipulative pressure, sensitive-trait language, or a
 solution claim stronger than the supplied proof.
 
-## Before–After–Bridge
+## Before-After-Bridge
 
 Use as a question sequence:
 
@@ -53,7 +53,7 @@ Use as a question sequence:
 Risk checks: unrealistic transformation, fabricated timelines, altered imagery, or
 omitted dependencies.
 
-## Promise–Picture–Proof–Push
+## Promise-Picture-Proof-Push
 
 This pattern is sometimes called `4P`. Use it only when every promise and proof item
 has an owner-approved source.
@@ -66,7 +66,7 @@ has an owner-approved source.
 Risk checks: unqualified outcomes, fictional customers, inaccessible substantiation,
 or disclosure text that does not fit the current field.
 
-## Feature–Advantage–Benefit
+## Feature-Advantage-Benefit
 
 Use as a translation sequence:
 
@@ -77,7 +77,7 @@ Use as a translation sequence:
 Risk checks: unsupported comparisons, jargon, unavailable features, or feature claims
 that vary by plan, region, device, or account eligibility.
 
-## Star–Story–Solution
+## Star-Story-Solution
 
 Use as a narrative sequence:
 

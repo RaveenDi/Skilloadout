@@ -49,7 +49,7 @@
     {
       "name": "archify--tt-a1i",
       "source": "./skills/archify--tt-a1i",
-      "description": "Create validated architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline, and waterfall diagrams as explorable standalone HTML with dark/light themes, motion and image/SVG/WebM export. Accept requirements or Mermaid; inspect repository evidence for code-backed diagra"
+      "description": "Create validated architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline, and waterfall diagrams as explorable standalone HTML with dark/light themes, motion and image/SVG/WebM export. Accept requirements or Mermaid and trace repository evidence for code-backed diagr"
     },
     {
       "name": "architecture-patterns--wshobson",
@@ -174,7 +174,7 @@
     {
       "name": "cameras--phaserjs",
       "source": "./skills/cameras--phaserjs",
-      "description": "Use this skill when working with cameras in Phaser 4. Covers camera effects (shake, fade, flash, pan, zoom), following sprites, scroll, bounds, viewports, multiple cameras, and minimap. Triggers on: camera, viewport, scroll, zoom, follow, shake, fade."
+      "description": "Phaser 4 cameras: this.cameras (CameraManager) and this.cameras.main; scroll, zoom, rotation, bounds and worldView; startFollow with lerp, offset and deadzone; effects (fadeIn, fadeOut, flash, shake, pan, zoomTo, rotateTo) and their events; extra cameras for a HUD or minimap with ignore; getWorldPoi"
     },
     {
       "name": "canvas-design--anthropics",
@@ -449,7 +449,7 @@
     {
       "name": "embedded-systems--jeffallan",
       "source": "./skills/embedded-systems--jeffallan",
-      "description": "Use when developing firmware for microcontrollers, implementing RTOS applications, or optimizing power consumption. Invoke for STM32, ESP32, FreeRTOS, bare-metal, power optimization, real-time systems, configure peripherals, write interrupt handlers, implement DMA transfers, debug timing issues."
+      "description": "Use when developing firmware for microcontrollers, implementing RTOS applications, or optimizing power consumption. Invoke for STM32, FreeRTOS, bare-metal, power optimization, real-time systems, configure peripherals, write interrupt handlers, implement DMA transfers, debug timing issues."
     },
     {
       "name": "employment-contract-templates--wshobson",
@@ -834,7 +834,7 @@
     {
       "name": "performance-optimization--addyosmani",
       "source": "./skills/performance-optimization--addyosmani",
-      "description": "Optimizes application performance across frontend, backend, queries, and databases. Use when performance requirements exist, when you suspect performance regressions, when Core Web Vitals or load times need improvement, when N+1 query patterns need fixing, or when profiling reveals bottlenecks."
+      "description": "Optimizes application performance across frontend, backend, queries, and databases. Use when performance requirements exist, when you suspect performance regressions, when Core Web Vitals or load times need improvement, when N+1 query patterns need fixing, or when profiling reveals bottlenecks. Use "
     },
     {
       "name": "performance-review--anthropics",
@@ -1024,7 +1024,7 @@
     {
       "name": "scenes--phaserjs",
       "source": "./skills/scenes--phaserjs",
-      "description": "Use this skill when working with Phaser 4 scenes. Covers scene lifecycle methods, scene transitions, parallel scenes, scene communication, sleeping, pausing, restarting, and the SceneManager. Triggers on: Scene, scene lifecycle, preload, create, update, scene transition, SceneManager."
+      "description": "Phaser 4 Scenes: the lifecycle (init, preload, create, update), the Scene config, this.scene (start, restart, launch, run, pause, resume, sleep, wake, switch, stop, transition, get), passing data, parallel Scenes, render order, and cleaning up on SHUTDOWN. Use when adding a menu, level, HUD, pause s"
     },
     {
       "name": "scientific-problem-selection--anthropics",
@@ -1234,7 +1234,7 @@
     {
       "name": "threejs-aaa-graphics-builder--majidmanzarpour",
       "source": "./skills/threejs-aaa-graphics-builder--majidmanzarpour",
-      "description": "Upgrade Three.js games from prototype visuals to premium browser graphics: art-direction critique, procedural model building, material and texture libraries, world prop kits, shaders, VFX, lighting and render pipeline, LOD and instancing, render budgets, and a 10-category visual scorecard. Use when "
+      "description": "Upgrade Three.js games from prototype visuals to premium browser graphics: art-direction critique, procedural hero/world model kits, PBR material and texture libraries, lighting and shadows, surface shaders (onBeforeCompile, skies, HDR bloom), LOD/instancing, render budgets, and the 10-category visu"
     },
     {
       "name": "threejs-fundamentals--openmontageinc",
@@ -1244,12 +1244,12 @@
     {
       "name": "threejs-game-director--majidmanzarpour",
       "source": "./skills/threejs-game-director--majidmanzarpour",
-      "description": "Entrypoint for building, upgrading, and finishing Three.js browser games. Routes work across the sibling threejs-* skills for gameplay, graphics, UI, 3D/image/audio asset generation, debugging, and release. Use for any request to build, upgrade, polish, or ship a Three.js game as a whole, at any sco"
+      "description": "Entrypoint for building, upgrading, and finishing Three.js browser games. Routes work across the nine sibling threejs-* skills for gameplay, graphics, AAA VFX, UI, 3D/image/audio generation, debugging, and release. Use for any request to build, upgrade, polish, or ship a Three.js game as a whole, fr"
     },
     {
       "name": "threejs-gameplay-systems--majidmanzarpour",
       "source": "./skills/threejs-gameplay-systems--majidmanzarpour",
-      "description": "Build and iterate playable Three.js game systems: starter scaffold, architecture, design briefs, core loops, level and encounter design, entities, input, camera, collision and physics, scoring, objectives, and game feel. Use for first playable slices, new Vite/TypeScript/Three.js setups, level/arena"
+      "description": "Build and iterate playable Three.js game systems: starter scaffold, architecture, design briefs, core loops, level and encounter design, entities, input, camera, collision and physics, scoring, objectives, and kinesthetic game feel (hitstop, trauma shake, FOV punch, squash-stretch). Use for first pl"
     },
     {
       "name": "ticket-triage--anthropics",

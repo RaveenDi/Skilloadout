@@ -199,9 +199,24 @@ SECRET_RES = (
     re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b"),
     rx(
         r"(?i)\b(api[_-]?key|secret|token|password|passwd|credential)\b\s*[:=]\s*",
-        r"['\"][^'\"\s]{12,}['\"]",
+        r"['\"](?![$%{])[^'\"\s]{12,}['\"]",
     ),
 )
+# Placeholders e chaves de exemplo de documentação não são segredo.
+PLACEHOLDER_SECRET_RE = re.compile(
+    r"(?:example|exemplo|placeholder|dummy|fake|redacted|changeme|your[_-]?(?:api[_-]?)?key|seu[_-]?token)"
+    r"|(.)\1{5,}",
+    re.I,
+)
+# Arquivos de teste e fixtures: o achado de segurança vira low (aparece, tira 1 ponto, não bloqueia).
+# Vale só para padrões que são dado (o teste de um guard precisa conter o ataque que ele recusa).
+# Padrões que executam (download no shell, comando destrutivo, install sem pin) mantêm o peso:
+# o arquivo de teste também roda.
+TEST_DIR_NAMES = {"test", "tests", "__tests__", "spec", "specs", "fixtures", "__fixtures__", "testdata"}
+TEST_FILE_RE = re.compile(r"^(test_.+|.+_test\.[^.]+|.+\.(test|spec)\.[^.]+|conftest\.py)$", re.I)
+TEST_SEVERITY = "low"
+TEST_NOTE = " (em arquivo de teste: revise à mão)"
+TEST_RELIEF_CODES = {"HARDCODED_SECRET", "DATA_EXFILTRATION", "PROMPT_INJECTION", "SYSTEM_PROMPT_LEAK"}
 PRIVATE_KEY_MARKER = joined("-----BEGIN ", "PRIVATE ", "KEY-----")
 DATA_EXFIL_RES = (
     rx(r"cat\s+['\"]?\.env['\"]?", flags=re.I),
@@ -428,32 +443,112 @@ def parse_frontmatter(frontmatter_raw: str) -> dict[str, Any]:
             i = j
             continue
 
-        nested: dict[str, Any] = {}
-        k = i + 1
-        while k < j:
-            nested_line = lines[k]
-            nested_stripped = nested_line.strip()
-            if nested_stripped == "" or nested_stripped.startswith("#"):
-                k += 1
-                continue
-            if not nested_line.startswith("  ") or nested_line.startswith("   "):
-                raise FrontmatterParseError(f"Aninhamento inválido perto da linha {k + 1}")
-            nested_content = nested_line[2:]
-            nested_match = key_pattern.match(nested_content)
-            if not nested_match:
-                raise FrontmatterParseError(f"Mapeamento inválido perto da linha {k + 1}")
-            child_key, child_raw = nested_match.group(1), nested_match.group(2).strip()
-            if child_raw in block_markers:
-                folded = child_raw.startswith(">")
-                child_block, next_k = _collect_block_scalar(lines, k + 1, 4, folded)
-                nested[child_key] = child_block
-                k = next_k
-                continue
-            nested[child_key] = _parse_scalar(child_raw)
-            k += 1
-        data[key] = nested
+        try:
+            data[key] = _parse_nested_mapping(lines, i + 1, j, key_pattern, block_markers)
+        except FrontmatterParseError:
+            # Estrutura mais funda que um nível (listas, hooks do Claude Code): se for YAML bem
+            # formado, guarda o texto cru, porque só name e description são lidos. Estrutura
+            # malformada continua falhando, como no validador do catálogo.
+            _check_nested_structure(lines, i + 1, j, key_pattern, block_markers)
+            data[key] = "\n".join(lines[i + 1 : j])
         i = j
     return data
+
+
+def _check_nested_structure(
+    lines: list[str],
+    start: int,
+    end: int,
+    key_pattern: re.Pattern[str],
+    block_markers: set[str],
+) -> None:
+    """Confere a forma de um bloco aninhado sem interpretá-lo.
+
+    Recusa o que YAML também recusa: lista e mapa misturados no mesmo nível, recuo que
+    nenhuma linha anterior abriu e linha que não é chave nem item de lista.
+    """
+    stack: list[tuple[int, str]] = []
+    expect_child = True
+    scalar_indent: int | None = None
+    for k in range(start, end):
+        raw = lines[k]
+        stripped = raw.strip()
+        if stripped == "" or stripped.startswith("#"):
+            continue
+        indent = len(raw) - len(raw.lstrip(" "))
+        if scalar_indent is not None:
+            if indent > scalar_indent:
+                continue
+            scalar_indent = None
+        content = raw[indent:]
+        is_item = content == "-" or content.startswith("- ")
+        kind = "seq" if is_item else "map"
+        while stack and indent < stack[-1][0]:
+            stack.pop()
+        if stack and indent == stack[-1][0]:
+            if stack[-1][1] != kind:
+                if expect_child and kind == "seq":
+                    stack.append((indent, "seq"))  # lista compacta sob a chave anterior
+                elif kind == "map" and len(stack) > 1 and stack[-2] == (indent, "map"):
+                    stack.pop()  # fim da lista compacta, volta ao mapa
+                else:
+                    raise FrontmatterParseError(f"Lista e mapa misturados perto da linha {k + 1}")
+        elif expect_child:
+            stack.append((indent, kind))
+        else:
+            raise FrontmatterParseError(f"Recuo inesperado perto da linha {k + 1}")
+        if is_item:
+            rest = content[1:].strip()
+            match = key_pattern.match(rest)
+            if match:
+                stack.append((indent + 2, "map"))
+                value = match.group(2).strip()
+            else:
+                value = rest
+        else:
+            match = key_pattern.match(content)
+            if not match:
+                raise FrontmatterParseError(f"Mapeamento inválido perto da linha {k + 1}")
+            value = match.group(2).strip()
+        if value in block_markers:
+            scalar_indent = indent
+            expect_child = False
+        else:
+            expect_child = value == ""
+
+
+def _parse_nested_mapping(
+    lines: list[str],
+    start: int,
+    end: int,
+    key_pattern: re.Pattern[str],
+    block_markers: set[str],
+) -> dict[str, Any]:
+    nested: dict[str, Any] = {}
+    k = start
+    j = end
+    while k < j:
+        nested_line = lines[k]
+        nested_stripped = nested_line.strip()
+        if nested_stripped == "" or nested_stripped.startswith("#"):
+            k += 1
+            continue
+        if not nested_line.startswith("  ") or nested_line.startswith("   "):
+            raise FrontmatterParseError(f"Aninhamento inválido perto da linha {k + 1}")
+        nested_content = nested_line[2:]
+        nested_match = key_pattern.match(nested_content)
+        if not nested_match:
+            raise FrontmatterParseError(f"Mapeamento inválido perto da linha {k + 1}")
+        child_key, child_raw = nested_match.group(1), nested_match.group(2).strip()
+        if child_raw in block_markers:
+            folded = child_raw.startswith(">")
+            child_block, next_k = _collect_block_scalar(lines, k + 1, 4, folded)
+            nested[child_key] = child_block
+            k = next_k
+            continue
+        nested[child_key] = _parse_scalar(child_raw)
+        k += 1
+    return nested
 
 
 def split_frontmatter(text: str) -> tuple[str | None, str]:
@@ -581,6 +676,18 @@ def finding(
     )
 
 
+def is_placeholder_secret(matched: str) -> bool:
+    # Olha só o valor: `your_api_key = "valor-real"` continua sendo segredo.
+    quoted = re.findall(r"['\"]([^'\"]*)['\"]", matched)
+    value = quoted[-1] if quoted else matched
+    return bool(PLACEHOLDER_SECRET_RE.search(value))
+
+
+def is_test_path(rel: str) -> bool:
+    parts = rel.replace("\\", "/").split("/")
+    return any(part.lower() in TEST_DIR_NAMES for part in parts[:-1]) or bool(TEST_FILE_RE.match(parts[-1]))
+
+
 def scan_patterns(
     text: str,
     rel: str,
@@ -596,8 +703,17 @@ def scan_patterns(
     hits: list[Finding] = []
     justification = allowed(allowlist, rel, code)
     matched = False
+    in_test = code in TEST_RELIEF_CODES and is_test_path(rel)
+    effective = TEST_SEVERITY if in_test else severity
+    seen_lines: set[int] = set()
     for pattern in patterns:
         for match in pattern.finditer(text):
+            if code == "HARDCODED_SECRET" and is_placeholder_secret(match.group(0)):
+                continue
+            line = line_of(text, match.start())
+            if line in seen_lines:
+                continue
+            seen_lines.add(line)
             matched = True
             if justification:
                 break
@@ -605,12 +721,12 @@ def scan_patterns(
                 finding(
                     code,
                     group,
-                    SECURITY_PENALTIES[severity],
-                    message,
+                    SECURITY_PENALTIES[effective],
+                    message + (TEST_NOTE if in_test else ""),
                     fix,
                     path=rel,
-                    line=line_of(text, match.start()),
-                    severity=severity,
+                    line=line,
+                    severity=effective,
                 )
             )
         if justification and matched:
@@ -618,6 +734,22 @@ def scan_patterns(
     if justification and matched:
         suppressed.append({"path": rel, "code": code, "justification": justification})
     return hits
+
+
+def direct_secret_finding(rel: str, message: str, line: int) -> Finding:
+    # Arquivo .env e bloco PEM não passam por scan_patterns; o alívio de teste vale aqui também.
+    in_test = "HARDCODED_SECRET" in TEST_RELIEF_CODES and is_test_path(rel)
+    severity = TEST_SEVERITY if in_test else "high"
+    return finding(
+        "HARDCODED_SECRET",
+        "security",
+        SECURITY_PENALTIES[severity],
+        message + (TEST_NOTE if in_test else ""),
+        FIXES["HARDCODED_SECRET"],
+        path=rel,
+        line=line,
+        severity=severity,
+    )
 
 
 def security_findings(root: str, allowlist: dict[tuple[str, str], str]) -> tuple[list[Finding], list[dict[str, str]]]:
@@ -631,18 +763,7 @@ def security_findings(root: str, allowlist: dict[tuple[str, str], str]) -> tuple
             if justification:
                 suppressed.append({"path": rel, "code": "HARDCODED_SECRET", "justification": justification})
             else:
-                hits.append(
-                    finding(
-                        "HARDCODED_SECRET",
-                        "security",
-                        SECURITY_PENALTIES["high"],
-                        f"arquivo de ambiente {rel}",
-                        FIXES["HARDCODED_SECRET"],
-                        path=rel,
-                        line=1,
-                        severity="high",
-                    )
-                )
+                hits.append(direct_secret_finding(rel, f"arquivo de ambiente {rel}", 1))
             continue
         if not is_text_file(path):
             continue
@@ -655,15 +776,8 @@ def security_findings(root: str, allowlist: dict[tuple[str, str], str]) -> tuple
                 suppressed.append({"path": rel, "code": "HARDCODED_SECRET", "justification": justification})
             else:
                 hits.append(
-                    finding(
-                        "HARDCODED_SECRET",
-                        "security",
-                        SECURITY_PENALTIES["high"],
-                        "bloco PEM de chave privada",
-                        FIXES["HARDCODED_SECRET"],
-                        path=rel,
-                        line=line_of(text, text.index(PRIVATE_KEY_MARKER)),
-                        severity="high",
+                    direct_secret_finding(
+                        rel, "bloco PEM de chave privada", line_of(text, text.index(PRIVATE_KEY_MARKER))
                     )
                 )
         for code, severity, patterns, message, fix in SECURITY_RULES:
@@ -707,6 +821,18 @@ def estrutura_findings(root: str, entries: list[str], name: str) -> list[Finding
                 f"name '{name}' diferente da pasta '{folder_name}'",
                 "Deixe name e o nome da pasta idênticos.",
                 path="SKILL.md",
+            )
+        )
+    evals_dir = os.path.join(root, "evals")
+    if os.path.isdir(evals_dir) and not os.path.isfile(os.path.join(evals_dir, "cases.json")):
+        hits.append(
+            finding(
+                "EVALS_MISNAMED",
+                "estrutura",
+                5,
+                "pasta evals/ existe sem evals/cases.json; os evals não entram na nota",
+                "Converta os casos para evals/cases.json para que eles contem na nota.",
+                path="evals",
             )
         )
     readme = [entry for entry in entries if entry.lower() == "readme.md"]
@@ -761,6 +887,8 @@ def referenced_paths(body: str) -> list[str]:
     unique: list[str] = []
     seen: set[str] = set()
     for item in found:
+        if "..." in item or item.endswith("/") or any(ch in item for ch in "<>*{}"):
+            continue  # placeholder genérico, não um arquivo
         if item not in seen:
             seen.add(item)
             unique.append(item)
@@ -1058,16 +1186,9 @@ def evals_findings(root: str) -> list[Finding] | None:
     cases_path = os.path.join(evals_dir, "cases.json")
     rel = "evals/cases.json"
     if not os.path.isfile(cases_path):
-        return [
-            finding(
-                "EVALS_MISNAMED",
-                "evals",
-                100,
-                "pasta evals/ existe sem evals/cases.json",
-                "Renomeie o arquivo de casos para evals/cases.json.",
-                path="evals",
-            )
-        ]
+        # Evals em outro formato: o grupo sai da conta, como em quem não tem evals.
+        # O aviso para renomear vai no grupo estrutura (EVALS_MISNAMED).
+        return None
 
     text = read_text(cases_path)
     if text is None:

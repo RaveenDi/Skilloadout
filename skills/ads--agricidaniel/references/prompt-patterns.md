@@ -23,18 +23,20 @@ User: “Use this product photo to make four Meta ad concepts.”
   "objective": "Audit Google conversion measurement for the supplied window",
   "scope": ["conversion taxonomy", "tag and enhanced-conversion evidence", "deduplication"],
   "exclusions": ["creative", "budget", "account mutation"],
-  "evidence_policy": ["account export", "official current sources"],
+  "evidence_policy": ["account export", "../ads/references/google-audit.md", "official current sources"],
   "privacy_class": "confidential",
   "mutation_authority": "read-only",
-  "inputs": ["run:20260711-demo/account-snapshot.json"],
-  "output_contract": "Finding[] v1.0.0",
+  "inputs": ["run:20261127-demo/account-snapshot.json"],
+  "output_contract": "audit-worker-result v1.0.0",
   "verification": ["schema validate", "cite every failed control"],
   "recovery": ["return needs_input for missing tag evidence"]
 }
 ```
 
-The worker returns findings and recovery hints to the conductor. It does not write
-`google-audit-results.md`, calculate a platform score, or broaden into budget work.
+The worker returns an `audit-worker-result v1.0.0` packet (findings and recovery
+hints) to the conductor, following `../ads/references/worker-contract.md`. It does
+not write `google-audit-results.md`, calculate a platform score, or broaden into
+budget work.
 
 ## 3. Missing evidence
 

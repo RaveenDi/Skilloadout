@@ -1,8 +1,8 @@
 # Attribution
 
 - **Item:** Seo Audit (`seo-audit`)
-- **Original source:** https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills/tree/main/skills/seo-audit
-- **Repository:** https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills @ `f587b0a69dc1`
+- **Original source:** https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills/tree/main/skills/seo-audit
+- **Repository:** https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills @ `8a417253da24`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

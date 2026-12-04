@@ -1,18 +1,24 @@
 # GAQL compatibility and accuracy notes
 
+**Verified:** 2026-12-01
+**Refresh tier:** api_policy (90d)
+
 GAQL fields, compatibility rules, date constants, and API versions change. Treat
 this file as query-design guidance, not a current field catalog. Field names in
-the keyword section must be verified against the active Google Ads API resource
-definitions and `google-ads-api-shared-sets-official`. Before executing
-a query, record the customer ID, API version, query resource, selected fields,
-date window, and the current Google Ads API field/reference source ID. A runtime
-`INVALID_ARGUMENT` or `UNRECOGNIZED_FIELD` is `needs_input` for query repair; it
-must not be silently converted into an empty dataset.
+the keyword section must be verified against the active Google Ads API (`v26` /
+`v26.2`) resource definitions and `google-ads-api-shared-sets-official`. Before
+executing a query, record the customer ID, API version, query resource, selected
+fields, date window, and the current Google Ads API field/reference source ID. A
+runtime `INVALID_ARGUMENT` or `UNRECOGNIZED_FIELD` is `needs_input` for query
+repair; it must not be silently converted into an empty dataset.
 
 ## Compatibility discovery
 
 Use the current official Google Ads API documentation and field metadata for the
-selected version to validate:
+selected version (`v26` released 2026-10-14, `v26.1` 2026-10-28, `v26.2`
+2026-11-11; optional `v26.3` projected December 2026 and `v27` January 2027;
+`v21` and `v22` sunset; `v23` sunsets February 2027, treat 2027-02-01 as the
+earliest day; `v24` sunsets May 2027) to validate:
 
 - whether each selected and filtered field is selectable with the primary resource;
 - whether segments change row grain or conflict with metrics;
@@ -23,6 +29,87 @@ selected version to validate:
   behavior.
 
 Do not carry a query forward solely because it worked with a prior API version.
+
+## API `v26` / `v26.2` diagnostic queries
+
+### Enhanced Conversions (`v26` breaking change, `G43`)
+
+Google Ads API `v26` removes `enhanced_conversions_for_leads_enabled`. Query the
+MCC-aware enablement fields instead (`ON` / `OFF`):
+
+```sql
+SELECT customer.id,
+       customer.descriptive_name,
+       customer.conversion_tracking_setting.conversion_tracking_status,
+       customer.enablement_setting,
+       customer.effective_enablement_setting
+FROM customer
+```
+
+Verify exact nested field paths against the active `v26` `Customer` schema
+before execution; if a field name differs by minor version, return `needs_input`
+rather than assuming Enhanced Conversions is disabled.
+
+### Performance Max channel and search-term insights (`G07`, `G-PM5`, `G-PM6`)
+
+Use `segments.ad_network_type` to separate PMax delivery by channel (Search,
+Shopping, YouTube, Display, Discover, Gmail) alongside product-feed and video
+indicators (`ad_using_product_data`, `ad_using_video`):
+
+```sql
+SELECT campaign.id,
+       campaign.name,
+       segments.ad_network_type,
+       metrics.impressions,
+       metrics.clicks,
+       metrics.cost_micros,
+       metrics.conversions,
+       metrics.conversions_value
+FROM campaign
+WHERE campaign.advertising_channel_type = 'PERFORMANCE_MAX'
+  AND campaign.status = 'ENABLED'
+```
+
+Inspect PMax query themes via `campaign_search_term_insight`, and inspect PMax
+negative keywords via `campaign_criterion` (`campaign_criterion.negative = TRUE`,
+up to 10,000 campaign-level negatives) and `campaign_shared_set` (shared lists
+apply to Search and Shopping inventory only).
+
+### AI Max for Search and DSA cutover diagnostics (`G-AI1`, `G95`)
+
+Before the DSA cutover (Google's posts conflict: the June 2026 post says new-DSA
+creation ends January 2027 with automatic AI Max upgrades from February 2027; the
+August 2026 post gives a February 1 to 28, 2027 automigration window), inspect AI Max enablement, text guidelines, and search-term match
+sources:
+
+```sql
+SELECT campaign.id,
+       campaign.name,
+       campaign.status,
+       campaign.ai_max_setting.enable_ai_max,
+       campaign.text_guidelines
+FROM campaign
+WHERE campaign.advertising_channel_type = 'SEARCH'
+  AND campaign.status != 'REMOVED'
+```
+
+For AI Max search-term and landing/ad combination review, query
+`segments.search_term_match_source` and `ai_max_search_term_ad_combination_view`
+after verifying field selectability on the pinned `v26` minor version.
+
+### Demand Gen and compliance checks (`G-DG1`, `G54`)
+
+- From the week of 2026-12-01, `campaign.network_settings.target_content_network`
+  on Demand Gen campaigns is `true` and cannot be set to `false`
+  (`OPERATION_NOT_PERMITTED_FOR_CONTEXT`). Audit Display through
+  `ad_group.demand_gen_ad_group_settings.channel_controls` (verify field
+  selectability on the pinned version) and look for Display-only ad groups set to
+  `PAUSED` by the backfill. Also check Demand Gen `v26` `OPTED_IN` video defaults
+  and `v26.2` `OVERLAY_TEXT_ON_VIDEOS`.
+- Check `campaign.contains_eu_political_advertising` (enforced since 2026-04-01;
+  streamlined in `v26`).
+- Check active `CALL_AD` rows (`ad_group_ad.ad.type = 'CALL_AD'`) ahead of the
+  February 2027 impression hard stop (`G54`).
 
 ## Keyword Deduplication
 

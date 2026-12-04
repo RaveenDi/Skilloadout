@@ -2,7 +2,7 @@
 
 - **Item:** Replicate Paper (`replicate-paper`)
 - **Original source:** https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/tree/main/skills/28-maxwell2732-paper-replicate-agent-demo/dot-claude/skills/replicate-paper
-- **Repository:** https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills @ `e0f6130670da`
+- **Repository:** https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills @ `1d4d759267b8`
 - **License:** CC-BY-SA-4.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

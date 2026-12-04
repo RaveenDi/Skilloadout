@@ -78,21 +78,22 @@ coverage remains above 80%.
 
 ## Platform categories
 
-The following are initial product reference profiles. They are not inferred from
-platform behavior and do not become executable merely by appearing in this file:
+The Tier-1 executable profiles below match `control-plane/manifests/scoring-profiles.json`;
+Tier-2 and Tier-3 reference profiles below are product planning shapes and do not
+become executable merely by appearing in this file:
 
-- Google: measurement 25, waste 20, structure 15, keywords 15, creative 15, settings 10.
-- Meta: measurement 25, creative 25, structure 20, audiences 15, delivery 10, policy 5.
-- YouTube: measurement 25, creative 25, structure 20, audiences 15, delivery 10, policy 5.
-- LinkedIn: measurement 25, audiences 20, creative 20, structure 15, delivery 15, policy 5.
-- TikTok: measurement 25, creative 25, delivery 15, structure 15, audiences 15, policy 5.
-- Microsoft: measurement 25, structure 20, delivery 15, creative 15, audiences 15, policy 10.
-- Apple: measurement 25, structure 20, keywords 20, creative 15, delivery 15, policy 5.
-- Amazon: measurement 20, retail 20, targeting 20, structure 15, creative 10, delivery 10, policy 5.
-- Reddit: measurement 25, structure 20, creative 20, audiences 15, delivery 10, policy 10.
-- Pinterest: measurement 25, retail 20, creative 20, structure 15, audiences 10, policy 10.
-- Snapchat: measurement 25, creative 20, structure 20, audiences 15, delivery 10, policy 10.
-- X: measurement 25, structure 20, creative 20, audiences 15, delivery 10, policy 10.
+- Google (`google-health-v1`, **enabled**, 10 controls): measurement 40, keywords-and-queries 25, bidding-and-budgets 25, extensions-and-assets 10.
+- Meta (`meta-health-v1`, **enabled**, 7 controls): measurement 55, delivery-and-learning 20, attribution 25.
+- YouTube (disabled): measurement 25, creative 25, structure 20, audiences 15, delivery 10, policy 5.
+- LinkedIn (disabled): measurement 25, audiences 20, creative 20, structure 15, delivery 15, policy 5.
+- TikTok (disabled): measurement 25, creative 25, delivery 15, structure 15, audiences 15, policy 5.
+- Microsoft (disabled): measurement 25, structure 20, delivery 15, creative 15, audiences 15, policy 10.
+- Apple (disabled): measurement 25, structure 20, keywords 20, creative 15, delivery 15, policy 5.
+- Amazon (disabled): measurement 20, retail 20, targeting 20, structure 15, creative 10, delivery 10, policy 5.
+- Reddit (disabled): measurement 25, structure 20, creative 20, audiences 15, delivery 10, policy 10.
+- Pinterest (disabled): measurement 25, retail 20, creative 20, structure 15, audiences 10, policy 10.
+- Snapchat (disabled): measurement 25, creative 20, structure 20, audiences 15, delivery 10, policy 10.
+- X (disabled): measurement 25, structure 20, creative 20, audiences 15, delivery 10, policy 10.
 
 Before operational use, bind the selected profile to the run manifest and verify
 that its category names match the applicable controls. Change profiles only through
@@ -100,11 +101,15 @@ a versioned product decision and regression analysis.
 
 The executable state lives in
 `control-plane/manifests/control-registry.json` and
-`control-plane/manifests/scoring-profiles.json`. The current v1 profiles are
-explicitly disabled: catalog rows remain typed informational watchlists or
-source-refresh discovery items. A disabled profile yields no account health and
-zero approved evidence coverage. Do not copy the reference weights above into a
-run or assign severity in a prompt.
+`control-plane/manifests/scoring-profiles.json`. Tier-1 **Google Ads**
+(`google-health-v1`, 10 active controls: `G42`, `G43`, `G45`, `G-CT1`, `G14`,
+`G16`, `G-KW1`, `G37`, `G39`, `G54`) and **Meta Ads** (`meta-health-v1`, 7
+active controls: `M01`, `M02`, `M03`, `M04`, `M05`, `M13`, `M35`) profiles are
+enabled with a `60%` minimum evidence-coverage gate (`>=80%` graded, `60-79.99%`
+provisional, `<60%` `insufficient_evidence`). The ten Tier-2/3 platform profiles
+remain explicitly disabled: their catalog rows stay typed discovery items and
+yield no account health and zero approved evidence coverage. Do not copy
+disabled reference weights into a run or assign severity in a prompt.
 
 ## Portfolio health
 

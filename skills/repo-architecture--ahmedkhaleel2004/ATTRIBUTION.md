@@ -2,7 +2,7 @@
 
 - **Item:** Repo Architecture (`repo-architecture`)
 - **Original source:** https://github.com/ahmedkhaleel2004/gitdiagram/tree/main/plugins/gitdiagram/skills/repo-architecture
-- **Repository:** https://github.com/ahmedkhaleel2004/gitdiagram @ `dae121cd2e52`
+- **Repository:** https://github.com/ahmedkhaleel2004/gitdiagram @ `e7616e85a1b8`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

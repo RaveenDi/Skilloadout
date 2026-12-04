@@ -1,17 +1,20 @@
 # Meta Ads Ranking Architecture
 
-**Verified:** 2026-10-07
-**Refresh due:** 2026-11-06
+**Verified:** 2026-11-27
+**Refresh tier:** foundation (365d)
+**Refresh due:** 2027-11-27
 **Evidence status:** first-party architecture awareness; not an optimization threshold
 
 This reference retains only architecture that Meta has described in current
 first-party material. It does not infer hidden auction behavior or turn
-vendor-reported uplifts into expected account results.
+vendor-reported uplifts into expected account results. Marketing API version
+changes (including `v27.0` released 2026-11-04) are tracked separately in
+`meta-audit.md` (`CLM-0221`).
 
 ## Current sources
 
-- `meta-andromeda-engineering-official` — [Meta Andromeda engineering article](https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/), published 2024-12-02.
-- `meta-ai-ads-ranking-official` — [Meta: 2026 AI Drives Performance](https://about.fb.com/news/2026/01/2026-ai-drives-performance/), published 2026-01-28.
+- `meta-andromeda-engineering-official`: [Meta Andromeda engineering article](https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/), published 2024-12-02.
+- `meta-ai-ads-ranking-official`: [Meta: 2026 AI Drives Performance](https://about.fb.com/news/2026/01/2026-ai-drives-performance/), published 2026-01-28.
 - `meta-gem-training-official`: [Meta GEM training and architecture](https://engineering.fb.com/2026/08/03/ml-applications/training-gem-at-llm-scale-meta-ads-recommendation-foundation-model/), published 2026-08-03.
 - `meta-sequence-ranking-official`: [Meta multi-stage sequence architecture](https://engineering.fb.com/2026/08/05/ml-applications/from-user-sequences-to-scaling-laws-a-multi-stage-architecture-for-metas-ads-ranking/), published 2026-08-05.
 
@@ -62,13 +65,13 @@ architecture does not prove a universal account configuration.
 
 ## Unsupported or demoted concepts
 
-The prior reference described an “ARM” layer, an exact four-layer linear pipeline,
+The prior reference described an "ARM" layer, an exact four-layer linear pipeline,
 fixed candidate counts, and numerous 2026 performance thresholds using
 practitioner recaps. Those claims are omitted because current first-party support
 was not established for this source pack. Reintroduce one only with a direct,
 dated first-party source, clear scope, and a non-prescriptive audit use.
 
-Likewise, terms such as “creative-similarity suppression,” guaranteed rewards for
+Likewise, terms such as "creative-similarity suppression," guaranteed rewards for
 broad targeting, or a minimum creative count are hypotheses until demonstrated
 by account evidence or current official documentation.
 

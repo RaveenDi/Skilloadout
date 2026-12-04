@@ -1,6 +1,9 @@
 # X Ads control reference
 
-Catalog reviewed: 2026-10-07. Use the per-source and per-claim verification
+**Verified:** 2026-11-27
+**Refresh tier:** api_policy (90d)
+
+Catalog reviewed: 2026-11-27. Use the per-source and per-claim verification
 dates in the control-plane ledgers. This date does not verify every control.
 
 ## Category model
@@ -47,6 +50,17 @@ reduce evidence coverage; unavailable, beta, premium, or ineligible features are
 unscored opportunities.
 
 ## Registered official evidence
+
+Checked 2026-11-27 (`CLM-0018`):
+
+- **Ads API `v12` and CAPI `twclid` deduplication:** Current X Ads API
+  integrations target `v12` (`ads-api.x.com/12/`). Website conversion tracking
+  supports X Pixel and Conversions API with `twclid` click-ID attribution and
+  event deduplication when both browser and server paths fire.
+- **Manual browser verification required for `help.x.com`:** Automated fetches
+  to `help.x.com` return `HTTP 403`. When verifying policy or conversion help
+  rules, open the official `help.x.com` page manually in a browser and record
+  the retrieval date.
 
 - `x-conversion-tracking`: [X website conversion tracking](https://help.x.com/en/business-and-advertising/about-conversion-tracking)
 

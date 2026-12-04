@@ -1,5 +1,8 @@
 # TikTok Ads creative generation contract
 
+**Verified:** 2026-11-27
+**Refresh tier:** api_policy (90d)
+
 TikTok is not universally vertical-only, and upload acceptance, aspect ratios,
 audio, duration, copy fields, safe zones, and automation vary by ad format,
 placement, market, device, and account. Resolve the exact requirements from current

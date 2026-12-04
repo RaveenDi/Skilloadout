@@ -2,7 +2,7 @@
 
 - **Item:** Editorial Hairstylist (`editorial-hairstylist`)
 - **Original source:** https://github.com/anbeime/skill/tree/main/skills/handraw-style/handraw-style/skills/couple-photo-orchestrator/skills/hairstyle
-- **Repository:** https://github.com/anbeime/skill @ `7b17014fc607`
+- **Repository:** https://github.com/anbeime/skill @ `38a9390eb9e5`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

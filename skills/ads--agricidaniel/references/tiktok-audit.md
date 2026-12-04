@@ -1,5 +1,8 @@
 # TikTok Ads audit control catalog
 
+**Verified:** 2026-12-01
+**Refresh tier:** cliff (30d) | api_policy (90d)
+
 <!-- Catalog IDs preserved from the legacy runtime; current platform facts require dated source or account evidence. -->
 
 ## Runtime evaluation contract
@@ -28,63 +31,81 @@ The registered sources below cover only the measurement, API, and import foundat
 ## Official evidence
 
 - `tiktok-business-api-official`: [TikTok API for Business](https://business-api.tiktok.com/portal)
-- `tiktok-events-api-official`: [TikTok Events API](https://ads.tiktok.com/help/article/events-api)
-- `tiktok-pixel-official`: [TikTok Pixel](https://ads.tiktok.com/help/article/tiktok-pixel)
-
+- `tiktok-smart-plus-api-official`: [TikTok API for Business Create a campaign (v1.3) with Legacy Manual Flow banner](https://business-api.tiktok.com/portal/docs/create-a-campaign/v1.3)
+- `tiktok-events-api-official`: [TikTok Events API](https://ads.tiktok.com/resources/help/article/events-api)
+- `tiktok-pixel-official`: [TikTok Pixel](https://ads.tiktok.com/resources/help/article/tiktok-pixel)
 - `tiktok-integrated-reporting-official`: [TikTok API for Business v1.3 basic reporting documentation](https://business-api.tiktok.com/portal/docs/basic-reports/v1.3)
 - `tiktok-basic-report-dimensions-v13-official`: [TikTok v1.3 basic-report supported dimensions](https://business-api.tiktok.com/portal/docs/basic-reports-supported-dimensions/v1.3)
 - `tiktok-basic-report-metrics-v13-official`: [TikTok v1.3 basic-report supported metrics](https://business-api.tiktok.com/portal/docs/basic-reports-supported-metrics/v1.3)
 
+## API migration cliff verified 2026-12-01
+
+- **2027-01-01 Legacy Manual Flow cutoff (`cliff`, `CLM-0230`):** A banner on
+  TikTok API for Business schedules a **2027-01-01** Legacy Manual Flow cutoff
+  for creating **non-Search** campaigns through `/campaign/create/`,
+  `/campaign/copy/task/create/`, `/adgroup/create/`, `/ad/create/`, and
+  `/ad/aco/create/`, directing integrations to the **Upgraded Smart+ APIs**. The
+  banner does not mention **GMV Max**; verify TikTok Shop routing separately
+  before advising on it.
+- Flag any API automation or campaign-creation workflow still calling those
+  Legacy Manual Flow endpoints for non-Search campaigns ahead of 2027-01-01. Active `v1.3` BASIC reporting (`CLM-0204`) remains separate and
+  supports `ad_id_v2` across Manual Ads, Smart+, and Upgraded Smart+ campaigns.
+
 ## Control registry
+
+Disposition legend:
+- `tier1-scored`: active scored health control in `scoring-profiles.json`; evaluate from current account evidence, otherwise return `unknown` or `not_applicable` (none active on Tier-2 TikTok).
+- `conditional`: conditional evidence control; establish applicability and evaluate from current account evidence, otherwise return `unknown` or `not_applicable`.
+- `discovery`: unscored source-refresh discovery watchlist; verify current official availability, account eligibility, and governance need (non-adoption is never a failure).
 
 | ID | Audit intent | Runtime disposition |
 |---|---|---|
-| T05 | Creative test capacity | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T06 | Vertical video format | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T07 | Native-looking content | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T08 | Hook strategy | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T09 | Creative fatigue | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T10 | Spark Ads applicability | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T20 | TikTok Shop integration | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T21 | Video Shopping Ads | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T22 | Caption SEO | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T23 | Sound/music usage | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T24 | CTA button | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T25 | Safe zone compliance | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T01 | TikTok Pixel installed | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T02 | Events API + ttclid | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T11 | Bid strategy | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T12 | Budget sufficiency | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T13 | Learning evidence | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T03 | Campaign structure | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T04 | Smart+ applicability | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T14 | Search Ads applicability | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T15 | Placement selection | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T16 | Dayparting | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T17 | CTR benchmark | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T18 | CPA target | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T19 | Video completion rate | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T-SR1 | Search Ads alongside In-Feed | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T-GM1 | GMV Max for Shop campaigns | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T-EA1 | Events API Gateway setup | Conditional evidence control: establish applicability and evaluate from current account evidence; otherwise return `unknown` or `not_applicable`. |
-| T29 | TikTok Ads MCP Server | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| T30 | TikTok Ads Skills | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| T31 | Smart+ One Buying Experience module control | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| T32 | Smart+ Music Autofix | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| T33 | Smart+ creative reporting + multi-URL | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| T34 | Smart+ for app objectives | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| T35 | TopReach + Creative Sequencing | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| T36 | Branded Buzz | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| T37 | Search Hubs | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| T38 | Symphony AI creative stack | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| T39 | TikTok GO booking integration | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| T40 | Mini Series & Mini Games | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| T41 | Collage Carousel availability | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| T42 | One Asset Manager | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| T43 | View+ for Pulse Core Max | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| T44 | TikTok Market Scope | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| T45 | TikTok Real + UK Ad-Free Subscription | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
-| T46 | GMV Max market expansion | Unscored source-refresh discovery: verify current official availability, account eligibility, and governance need; non-adoption is never a failure. |
+| T05 | Creative test capacity | `conditional` |
+| T06 | Vertical video format | `conditional` |
+| T07 | Native-looking content | `conditional` |
+| T08 | Hook strategy | `conditional` |
+| T09 | Creative fatigue | `conditional` |
+| T10 | Spark Ads applicability | `conditional` |
+| T20 | TikTok Shop integration | `conditional` |
+| T21 | Video Shopping Ads | `conditional` |
+| T22 | Caption SEO | `conditional` |
+| T23 | Sound/music usage | `conditional` |
+| T24 | CTA button | `conditional` |
+| T25 | Safe zone compliance | `conditional` |
+| T01 | TikTok Pixel installed | `conditional` |
+| T02 | Events API + ttclid | `conditional` |
+| T11 | Bid strategy | `conditional` |
+| T12 | Budget sufficiency | `conditional` |
+| T13 | Learning evidence | `conditional` |
+| T03 | Campaign structure | `conditional` |
+| T04 | Smart+ applicability | `conditional` |
+| T14 | Search Ads applicability | `conditional` |
+| T15 | Placement selection | `conditional` |
+| T16 | Dayparting | `conditional` |
+| T17 | CTR benchmark | `conditional` |
+| T18 | CPA target | `conditional` |
+| T19 | Video completion rate | `conditional` |
+| T-SR1 | Search Ads alongside In-Feed | `conditional` |
+| T-GM1 | GMV Max for Shop campaigns | `conditional` |
+| T-EA1 | Events API Gateway setup | `conditional` |
+| T29 | TikTok Ads MCP Server | `discovery` |
+| T30 | TikTok Ads Skills | `discovery` |
+| T31 | Smart+ One Buying Experience module control | `discovery` |
+| T32 | Smart+ Music Autofix | `discovery` |
+| T33 | Smart+ creative reporting + multi-URL | `discovery` |
+| T34 | Smart+ for app objectives | `discovery` |
+| T35 | TopReach + Creative Sequencing | `discovery` |
+| T36 | Branded Buzz | `discovery` |
+| T37 | Search Hubs | `discovery` |
+| T38 | Symphony AI creative stack | `discovery` |
+| T39 | TikTok GO booking integration | `discovery` |
+| T40 | Mini Series & Mini Games | `discovery` |
+| T41 | Collage Carousel availability | `discovery` |
+| T42 | One Asset Manager | `discovery` |
+| T43 | View+ for Pulse Core Max | `discovery` |
+| T44 | TikTok Market Scope | `discovery` |
+| T45 | TikTok Real + UK Ad-Free Subscription | `discovery` |
+| T46 | GMV Max market expansion | `discovery` |
 
 ## Recommendation boundary
 

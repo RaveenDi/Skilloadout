@@ -79,12 +79,46 @@ def get_market_cap_tier(market_cap: float | None) -> str:
         return "Small"
 
 
+_PLAN_MARKERS = (
+    "subscription",
+    "legacy endpoint",
+    "restricted endpoint",
+    "premium query",
+    "not available under your current",
+)
+
+
+def _is_plan_restriction(error: str | None) -> bool:
+    """HTTP 402, or a 403 whose body carries an entitlement marker (not a bad key or WAF)."""
+    text = (error or "").lower()
+    if text.startswith("http 402"):
+        return True
+    return text.startswith("http 403") and any(m in text for m in _PLAN_MARKERS)
+
+
 def fetch_stock_list(
     api_key: str, sector: str | None = None, *, client: FMPClient | None = None
 ) -> list[dict]:
     """Fetch the unchanged stock universe through the generated stable transport."""
     with client_scope(api_key, client) as transport:
         rows = transport.fetch_downtrend_screener(sector)
+        transport_error = getattr(transport, "_last_error", None) if rows is None else None
+    if rows is None and str(transport_error or "").startswith("HTTP 403"):
+        if not _is_plan_restriction(transport_error):
+            print(
+                "Error fetching stock list: FMP refused the company screener request "
+                "(HTTP 403). Check the API key and that the plan includes the screener.",
+                file=sys.stderr,
+            )
+            return []
+    if rows is None and _is_plan_restriction(transport_error):
+        print(
+            "Error fetching stock list: FMP plan does not include the company screener "
+            "endpoint (HTTP 402/403). Switch to an FMP plan that includes it. "
+            "See docs/en/getting-started.md#fmp-plans.",
+            file=sys.stderr,
+        )
+        return []
     if rows is None or any(
         not isinstance(row.get("symbol"), str) or not row["symbol"].strip() for row in rows
     ):
@@ -230,6 +264,8 @@ def find_downtrends(
 
     for peak_idx in peaks:
         peak_price = closes[peak_idx]
+        if peak_price <= 0:
+            continue
         peak_date = dates[peak_idx]
 
         # Find the next trough after this peak
@@ -237,9 +273,13 @@ def find_downtrends(
         if not subsequent_troughs:
             continue
 
-        # Find the lowest trough before the next peak
+        # Stop searching at the next detected peak or the first higher close after peak_idx
         next_peaks = [p for p in peaks if p > peak_idx]
-        end_idx = next_peaks[0] if next_peaks else len(closes)
+        end_idx = min(next_peaks) if next_peaks else len(closes)
+        for idx in range(peak_idx + 1, end_idx):
+            if closes[idx] > peak_price:
+                end_idx = idx
+                break
 
         valid_troughs = [t for t in subsequent_troughs if t < end_idx]
         if not valid_troughs:
@@ -250,12 +290,16 @@ def find_downtrends(
         trough_price = closes[trough_idx]
         trough_date = dates[trough_idx]
 
+        # Require an actual decline from peak to trough
+        if trough_price >= peak_price:
+            continue
+
         # Calculate depth and duration
         depth_pct = ((trough_price - peak_price) / peak_price) * 100
         duration_days = int(trough_idx - peak_idx)
 
-        # Apply filters
-        if abs(depth_pct) < min_depth_pct:
+        # Apply filters (depth_pct is negative for a decline)
+        if depth_pct > -min_depth_pct:
             continue
         if duration_days < min_duration_days:
             continue
@@ -269,7 +313,7 @@ def find_downtrends(
                 "peak_price": float(peak_price),
                 "trough_price": float(trough_price),
                 "duration_days": duration_days,
-                "depth_pct": round(depth_pct, 2),
+                "depth_pct": round(float(depth_pct), 2),
             }
         )
 

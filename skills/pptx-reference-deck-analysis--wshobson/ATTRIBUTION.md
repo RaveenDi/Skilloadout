@@ -2,7 +2,7 @@
 
 - **Item:** Pptx Reference Deck Analysis (`pptx-reference-deck-analysis`)
 - **Original source:** https://github.com/wshobson/agents/tree/main/plugins/pptx-deck-creation/skills/pptx-reference-deck-analysis
-- **Repository:** https://github.com/wshobson/agents @ `c96b5f6552db`
+- **Repository:** https://github.com/wshobson/agents @ `e66c24f24d47`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

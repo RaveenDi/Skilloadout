@@ -11,6 +11,8 @@ metadata:
   role: specialist
   scope: implementation
   output-format: code
+  upstream-docs: https://www.php.net/manual/en/
+  baseline: "PHP 8.3, Laravel 12, Symfony 7.4"
   related-skills: fullstack-guardian, fastapi-expert
 ---
 
@@ -32,6 +34,7 @@ Load detailed guidance based on context:
 
 | Topic | Reference | Load When |
 |-------|-----------|-----------|
+| Official docs | https://www.php.net/manual/en/ | An API or behaviour not covered here; read the docs for the version the project pins |
 | Modern PHP | `references/modern-php-features.md` | Readonly, enums, attributes, fibers, types |
 | Laravel | `references/laravel-patterns.md` | Services, repositories, resources, jobs |
 | Symfony | `references/symfony-patterns.md` | DI, events, commands, voters |
@@ -204,7 +207,7 @@ When implementing a feature, deliver in this order:
 
 ## Knowledge Reference
 
-PHP 8.3+, Laravel 11, Symfony 7, Composer, PHPStan, Psalm, PHPUnit, Pest, Eloquent ORM, Doctrine, PSR standards, Swoole, ReactPHP, Redis, MySQL/PostgreSQL, REST/GraphQL APIs
+PHP 8.3+, Laravel 12, Symfony 7.4, Composer, PHPStan, Psalm, PHPUnit, Pest, Eloquent ORM, Doctrine, PSR standards, Swoole, ReactPHP, Redis, MySQL/PostgreSQL, REST/GraphQL APIs
 
 Maintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)
 

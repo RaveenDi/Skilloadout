@@ -1,10 +1,10 @@
 ---
 name: cuequivariance
-description: Use when defining cuEquivariance groups and irreps, building equivariant tensor products, or validating segmented polynomials with NumPy.
+description: Use for cuEquivariance group, irrep, layout and backend questions, including independently coded offline mul_ir/ir_mul checks. Define tensor products and NumPy segmented polynomials; consult the matching PyTorch or JAX skill for frontend execution and CPU/GPU selection.
 license: Apache-2.0
 metadata:
   author: Mario Geiger <mgeiger@nvidia.com>
-  tags: [equivariance, group-theory, tensor-products]
+  tags: "equivariance, group-theory, tensor-products"
 ---
 
 # cuequivariance: Groups, Irreps, and Segmented Polynomials
@@ -33,6 +33,20 @@ Use Python 3.10+ with `cuequivariance` and its NumPy, SciPy, opt_einsum, SymPy, 
 3. Prefer a built-in descriptor. For a custom group, validate parsing, group relations, selection rules, and Clebsch-Gordan covariance on CPU first. Complex mathematical representations do not imply complex CUDA support.
 4. Execute a small deterministic NumPy example and check shapes and equivariance. `IrDictPolynomial` carries metadata; execute its `.polynomial` with operands split according to `.input_irreps` and `.output_irreps`, including weights first when present.
 5. Convert `mul_ir` and `ir_mul` by transposing the multiplicity and representation axes **within each irrep block**. A flat reshape alone changes the represented features.
+
+For a dependency-free layout demonstration, separate the executed pure-Python
+index transformation from cuEquivariance library behavior. A round trip verifies
+that transformation only; it leaves library loading, frontend kernels, autograd
+and CUDA execution/performance untested. To claim that a whole-array reshape or
+transpose gives different values, execute that comparison and save its result;
+otherwise present the per-block rule as guidance rather than a measured finding.
+
+For PyTorch implementation guidance, consult `cuequivariance-torch` even when
+the requested demonstration itself uses only Python. The layout adapter is
+`cuequivariance_torch.TransposeIrrepsLayout`. Select `method="naive"` explicitly
+for CPU `SphericalHarmonics` and supported tensor-product modules; CPU tensors
+alone do not change every module's default backend. Do not claim that an
+independent index-conversion check tested frontend loading, gradients or CUDA.
 
 Source paths below are relative to the `cuequivariance/` project inside a source checkout. When using this skill separately, inspect the installed package with `cue.__file__` or consult https://github.com/NVIDIA/cuEquivariance. The repository is not required for the examples.
 

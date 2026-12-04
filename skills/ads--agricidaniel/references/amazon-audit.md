@@ -1,6 +1,9 @@
 # Amazon Ads control reference
 
-Catalog reviewed: 2026-10-07. Use the per-source and per-claim verification
+**Verified:** 2026-11-27
+**Refresh tier:** api_policy (90d)
+
+Catalog reviewed: 2026-11-27. Use the per-source and per-claim verification
 dates in the control-plane ledgers. This date does not verify every control.
 
 ## Category model
@@ -49,11 +52,17 @@ are unscored opportunities.
 
 ## Registered official evidence
 
-The October 7, 2026 review verified the API overview and MCP open-beta
-announcement. The exact creative-acceptance page exposed no reviewable policy
-text, so its prior verification date was retained. Obtain directly readable,
-placement-specific official policy before enforcing a creative limit. Amazon
-native report normalization remains disabled pending an exact report contract.
+Checked 2026-11-27 (`CLM-0014`):
+
+- **Unified Reporting (Ads API `v1`) adapter and Reporting API `v3` shutoff:**
+  Amazon Ads documents Unified Reporting under **Ads API `v1`** alongside a
+  scheduled **2027-06-30** shutoff for **Reporting API `v3`**. Paid Ads
+  `v3.0.0` now ships a fixture-verified **Amazon Unified Reporting `v1`** native
+  export adapter so operators can normalize Ads API `v1` Unified Reporting
+  exports directly rather than building new dependencies on Reporting API `v3`.
+- **Creative boundary:** The general creative requirements page exposes general
+  requirements only (no placement-specific size table); obtain
+  placement-specific official policy before enforcing a creative limit.
 
 - `amazon-ads-api-official`: [Amazon Ads API overview](https://advertising.amazon.com/about-api/)
 

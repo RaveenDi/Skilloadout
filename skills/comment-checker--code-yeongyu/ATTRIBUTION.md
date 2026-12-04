@@ -2,7 +2,7 @@
 
 - **Item:** Comment Checker (`comment-checker`)
 - **Original source:** https://github.com/code-yeongyu/oh-my-openagent/tree/dev/packages/omo-codex/plugin/components/comment-checker/skills/comment-checker
-- **Repository:** https://github.com/code-yeongyu/oh-my-openagent @ `89dd534497ce`
+- **Repository:** https://github.com/code-yeongyu/oh-my-openagent @ `3db98e49f0a7`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

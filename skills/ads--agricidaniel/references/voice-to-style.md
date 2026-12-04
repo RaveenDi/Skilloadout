@@ -1,7 +1,7 @@
 # Brand Voice to Visual Style Mapping
 
 > Updated: 2026-04-01
-> Source: Used by creative-strategist and visual-designer agents
+> Source: Used by ads-dna and ads-create skills
 
 ## Purpose
 

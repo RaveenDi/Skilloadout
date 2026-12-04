@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
 """Run hosted MSA search with bounded retries and save actual A3M results.
 
 Requires requests>=2.28 and NGC_API_KEY (or NVIDIA_API_KEY). The two attempts

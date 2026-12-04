@@ -2,7 +2,7 @@
 
 - **Item:** Career Ops Plugin Apify (`career-ops-plugin-apify`)
 - **Original source:** https://github.com/career-ops-hq/career-ops/tree/main/plugins/apify
-- **Repository:** https://github.com/career-ops-hq/career-ops @ `c3e9170d6060`
+- **Repository:** https://github.com/career-ops-hq/career-ops @ `17f3ee225d03`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

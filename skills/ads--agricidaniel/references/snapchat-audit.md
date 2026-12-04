@@ -1,6 +1,9 @@
 # Snapchat Ads control reference
 
-Catalog reviewed: 2026-10-07. Use the per-source and per-claim verification
+**Verified:** 2026-12-01
+**Refresh tier:** cliff (30d) | api_policy (90d)
+
+Catalog reviewed: 2026-11-27. Use the per-source and per-claim verification
 dates in the control-plane ledgers. This date does not verify every control.
 
 ## Category model
@@ -52,13 +55,22 @@ unscored opportunities.
 - `snap-capi-deduplication-official`: [Conversions API deduplication](https://developers.snap.com/marketing-api/Conversions-API/Deduplication)
 - `snap-advertising-policies-official`: [Advertising policies](https://values.snap.com/policy/advertising-policies?lang=en-US)
 
-Checked October 7, 2026 (CLM-0219): the October 6 changelog documents Unified
-Attribution, App ID and TARGET_COST eligibility endpoints and an AI
-self-declaration field. Obtain account-specific eligibility rather than
-assuming access. September changes include asynchronous HOUR reporting and
-age-bucket changes. Retain timezone and finalization timestamps when comparing
-reports. Old wording that CAPI v2 would deprecate in early 2025 does not prove
-its current removal; verify the selected version separately.
+Checked 2026-12-01 (`CLM-0219`):
+
+- **November 2 and November 12, 2026 changelog updates (`cliff`):** The
+  November 12 entry says two interstitial placements are being merged into one;
+  Snap publishes no effective date, so do not cite one. Snap also documents
+  Automated Rules support alongside October 6 additions (Unified Attribution,
+  account-specific App ID and `TARGET_COST` eligibility endpoints, and AI
+  self-declaration). Obtain account-specific eligibility rather than assuming
+  access.
+- **Conversions API v3 active:** Snap Conversions API `v3` is active; audit
+  server-side implementations against CAPI `v3` and `event_id` /
+  `client_dedup_id` deduplication (`snap-capi-deduplication-official`).
+- **Measurement timing:** September changes include asynchronous `HOUR`
+  reporting and age-bucket changes. Retain ad-account timezone and finalization
+  timestamps (`finalized_data_end_time`, `conversion_data_processed_end_time`)
+  when comparing reports.
 
 - `snap-marketing-api`: [Snap Marketing API](https://developers.snap.com/marketing-api/home)
 

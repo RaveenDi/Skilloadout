@@ -1,7 +1,8 @@
 # Bidding Strategy Decisions
 
-**Verified:** 2026-10-07 (ledger entries for the two sources below)
-**Refresh due:** 2026-11-06
+**Verified:** 2026-11-27
+**Refresh tier:** api_policy (90d)
+**Refresh due:** 2027-02-25
 **Primary source:** `google-smart-bidding-official`: [Google Ads Help: About Smart Bidding](https://support.google.com/google-ads/answer/7065882)
 **Supporting source:** `google-target-roas-official`: [Google Ads Help: About Target ROAS](https://support.google.com/google-ads/answer/6268637)
 
@@ -12,8 +13,9 @@ delivery constraint, and measurement quality shown in the current account UI.
 Google describes Target CPA, Target ROAS, Maximize conversions, and Maximize
 conversion value as Smart Bidding strategies that optimize at auction time.
 Google also documents a June 2026 label transition that does not change the
-underlying bidding behavior. Availability and labels can change by campaign
-type, so verify them at run time.
+underlying bidding behavior, plus Smart Bidding Exploration on Shopping and
+Performance Max campaigns with product feeds (`CLM-0102`). Availability and
+labels can change by campaign type, so verify them at run time.
 
 ## Decision inputs
 
@@ -43,14 +45,28 @@ The exact platform label is an observed capability, not a cross-platform
 translation. Do not assume that similarly named strategies have identical
 auction behavior.
 
-## Setting a target
+## Setting a target and post-August 17, 2026 Smart Bidding behavior
 
 Derive targets from accepted economics and mature account history. For Google
-Target ROAS, official guidance recommends using business goals and historical
-ROAS and evaluating over conversion cycles; the same page warns that an overly
-high target can restrict traffic. The page also carries an August 2026 bidding
-system update, so the active campaign state remains controlling evidence. This
-is platform guidance, not a guaranteed outcome.
+Target ROAS and Target CPA, official guidance recommends using business goals
+and historical performance and evaluating over conversion cycles; the same page
+warns that an overly high ROAS target (or overly low CPA target) can restrict
+traffic (`CLM-0103`).
+
+**Post-August 17, 2026 functional shift for "Limited by budget" campaigns:**
+Following Google's August 17, 2026 Smart Bidding update, Target CPA and Target
+ROAS campaigns flagged as "Limited by budget" bid strictly to achieve the
+configured target rather than loosening targets to spend remaining budget
+(ending legacy loose-target over-delivery). When auditing `G37` and `G39`:
+
+- Do not assume a "Limited by budget" label on a tCPA/tROAS campaign guarantees
+  full budget utilization if the target itself is tighter than current marginal
+  auction clearing costs.
+- Distinguish target-constrained under-delivery from genuine budget exhaustion
+  before recommending a budget increase or target relaxation.
+- For Shopping and Performance Max campaigns with product feeds, record Smart
+  Bidding Exploration eligibility as unscored discovery (`G86`) rather than an
+  automatic pass/fail rule.
 
 Do not apply fixed target multipliers, fixed minimum conversion counts, or a
 fixed adjustment cadence across accounts. Record the source window, lag maturity,
@@ -74,8 +90,8 @@ campaign, not as a universal freeze period.
 
 ## Diagnostic questions
 
-- Is under-delivery caused by target strictness, budget, eligibility, inventory,
-  creative, audience, policy, or tracking?
+- Is under-delivery caused by strict target bidding (post-August 17, 2026),
+  budget exhaustion, eligibility, inventory, creative, audience, policy, or tracking?
 - Is apparent efficiency an attribution or mix shift rather than incremental value?
 - Are values net of cancellations, low-quality leads, and repeat-customer rules?
 - Is a portfolio strategy grouping campaigns with genuinely compatible goals?
@@ -83,8 +99,8 @@ campaign, not as a universal freeze period.
 
 ## Unsafe recommendations
 
-- “Use manual bidding below N conversions” without platform/account evidence.
-- “Change the target by N% every N days” as a universal rule.
+- "Use manual bidding below N conversions" without platform/account evidence.
+- "Change the target by N% every N days" as a universal rule.
 - Broad match, negative keywords, placement expansion, or automation adoption
   prescribed solely from the bid strategy name.
 - Vendor-reported lift used as a forecast.

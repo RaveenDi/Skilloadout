@@ -1,5 +1,8 @@
 # Microsoft Advertising creative generation contract
 
+**Verified:** 2026-11-27
+**Refresh tier:** api_policy (90d)
+
 Use this reference for Microsoft Advertising creative planning. Microsoft formats,
 Copilot or partner inventory, import mappings, copy limits, dimensions, extensions,
 and account availability change. Verify them from dated official sources and live

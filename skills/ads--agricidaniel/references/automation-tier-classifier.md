@@ -1,7 +1,8 @@
 # Automation Delegation Classifier
 
-**Verified:** 2026-07-11
-**Refresh:** foundational review by 2027-01-07; platform modules at run time
+**Verified:** 2026-11-27
+**Refresh tier:** foundation (365d)
+**Refresh:** foundational review by 2027-11-27; platform modules at run time
 **Scope:** oversight and mutation risk, not an account-health score
 
 Classify what authority has been delegated, not whether a campaign carries an

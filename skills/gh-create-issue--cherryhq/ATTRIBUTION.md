@@ -2,7 +2,7 @@
 
 - **Item:** Gh Create Issue (`gh-create-issue`)
 - **Original source:** https://github.com/CherryHQ/cherry-studio/tree/main/.agents/skills/gh-create-issue
-- **Repository:** https://github.com/CherryHQ/cherry-studio @ `c763f89ba673`
+- **Repository:** https://github.com/CherryHQ/cherry-studio @ `cd4598303297`
 - **License:** AGPL-3.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.
