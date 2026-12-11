@@ -2,7 +2,7 @@
 
 - **Item:** Html Ppt Zhangzara Pink Script (`html-ppt-zhangzara-pink-script`)
 - **Original source:** https://github.com/nexu-io/open-design/tree/main/design-templates/html-ppt-zhangzara-pink-script
-- **Repository:** https://github.com/nexu-io/open-design @ `de4359c6ee6b`
+- **Repository:** https://github.com/nexu-io/open-design @ `5898d2fe6b4f`
 - **License:** MIT (resolved via skill)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

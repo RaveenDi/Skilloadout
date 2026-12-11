@@ -2,7 +2,7 @@
 
 - **Item:** I Have Adhd (`i-have-adhd`)
 - **Original source:** https://github.com/ayghri/i-have-adhd/tree/main/skills/i-have-adhd
-- **Repository:** https://github.com/ayghri/i-have-adhd @ `08ef2113990e`
+- **Repository:** https://github.com/ayghri/i-have-adhd @ `658a9d0ff51e`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

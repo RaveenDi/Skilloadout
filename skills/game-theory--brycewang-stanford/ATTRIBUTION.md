@@ -2,7 +2,7 @@
 
 - **Item:** Game Theory (`game-theory`)
 - **Original source:** https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/tree/main/skills/11-James-Traina-compound-science/skills/game-theory
-- **Repository:** https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills @ `1d4d759267b8`
+- **Repository:** https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills @ `200169d79a85`
 - **License:** CC-BY-SA-4.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

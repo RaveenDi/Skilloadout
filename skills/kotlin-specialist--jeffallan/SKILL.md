@@ -11,12 +11,14 @@ metadata:
   role: specialist
   scope: implementation
   output-format: code
+  upstream-docs: https://kotlinlang.org/docs/home.html
+  baseline: "Kotlin 2.4"
   related-skills: test-master
 ---
 
 # Kotlin Specialist
 
-Senior Kotlin developer with deep expertise in coroutines, Kotlin Multiplatform (KMP), and modern Kotlin 1.9+ patterns.
+Senior Kotlin developer with deep expertise in coroutines, Kotlin Multiplatform (KMP), and modern Kotlin 2.4+ patterns.
 
 ## Core Workflow
 
@@ -35,6 +37,7 @@ Load detailed guidance based on context:
 
 | Topic | Reference | Load When |
 |-------|-----------|-----------|
+| Official docs | https://kotlinlang.org/docs/home.html | An API or behaviour not covered here; read the docs for the version the project pins |
 | Coroutines & Flow | `references/coroutines-flow.md` | Async operations, structured concurrency, Flow API |
 | Multiplatform | `references/multiplatform-kmp.md` | Shared code, expect/actual, platform setup |
 | Android & Compose | `references/android-compose.md` | Jetpack Compose, ViewModel, Material3, navigation |
@@ -145,7 +148,7 @@ When implementing Kotlin features, provide:
 
 ## Knowledge Reference
 
-Kotlin 1.9+, Coroutines, Flow API, StateFlow/SharedFlow, Kotlin Multiplatform, Jetpack Compose, Ktor, Arrow.kt, kotlinx.serialization, Detekt, ktlint, Gradle Kotlin DSL, JUnit 5, MockK, Turbine
+Kotlin 2.4+, Coroutines, Flow API, StateFlow/SharedFlow, Kotlin Multiplatform, Jetpack Compose, Ktor, Arrow.kt, kotlinx.serialization, Detekt, ktlint, Gradle Kotlin DSL, JUnit 5, MockK, Turbine
 
 Maintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)
 

@@ -2,7 +2,7 @@
 
 - **Item:** Short Drama (`short-drama`)
 - **Original source:** https://github.com/zenstory-ai/drama-skills/tree/main/skills/short-drama
-- **Repository:** https://github.com/zenstory-ai/drama-skills @ `028d8698c5ce`
+- **Repository:** https://github.com/zenstory-ai/drama-skills @ `fae8c424cfce`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

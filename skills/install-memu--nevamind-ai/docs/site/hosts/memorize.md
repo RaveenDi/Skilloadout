@@ -1,0 +1,74 @@
+# Memorization and extraction
+
+Background memorization turns recent host conversations into durable files through the shared `prepare -> self-evolve -> commit` pipeline. The host runs the extraction pass using its own model and tools while `MemoryService` itself stays embedding-only.
+
+## What gets memorized {#tracks}
+
+Each bridging cycle writes across up to three tracks:
+
+- **`memory/` (user memory)**: durable, user-specific facts that generalize across sessions—engineering architecture decisions, recurring debugging traps, creative and cultural tastes (literature, film, music), personal background or habits, communication preferences, and explicit user corrections.
+- **`skill/` (reusable workflows)**: multi-step procedures and troubleshooting patterns mined from full transcripts (including tool calls).
+- **`resources` (workspace files)**: paths and one-line summaries of files created or modified during a session, logged during skill jobs and verified before commit. Cloud does not yet persist or retrieve workspace resources.
+
+## What is skipped {#noop}
+
+Extraction applies a strict **no-op gate** so transient chatter does not pollute future retrieval:
+
+- Brief 1–2 turn objective lookups (factual Q&A, syntax/API checks, plot or background trivia) and routine execution with no personal stance, pushback, premise correction, personal experience, or reusable constraint are skipped—even when the conversation mentions an entity already in memory.
+- Missing files on disk do not delete stored memories. Clearing an existing memory requires keeping its frontmatter `name`/`description`, setting `empty: true`, and leaving the body blank; `commit` removes the stale empty marker and cleared mirror.
+
+## Index, naming, and splitting {#organization}
+
+During `prepare`, memory jobs receive a compact snapshot index (`path | name | chars | [updated_at |] description`, capped at 200 entries) from the shared read mirror instead of preloading every file body or writing an extra index file into `memory/`:
+
+- **Routing cues, not proof**: filenames and one-line descriptions only narrow down candidates. If a related file is under ~1,200 characters, the extractor reads its full body before deciding to patch or skip; if a file is already `>= 1,200` characters or covers a different subject/work/module, it opens a sibling file instead of bloating the existing one past ~1,500 characters.
+- **Domain-prefixed naming**: files use lowercase ASCII kebab-case prefixed by `<domain>-<topic>-<anchor>` (for example, `proj-<project>-<area>`, `ops-<tool>-<issue>`, `lit-<work>-<focus>`, `music-<topic>`, `profile-<area>`) rather than catch-all names like `misc` or `notes`.
+- **Multi-branch long sessions**: when a single long conversation covers `>= 2` independently retrievable sub-topics, works, or distinct corrections, extraction splits them into 2–4 focused sibling files sharing the `<domain>-<topic>` prefix so earlier details are not compressed away.
+- **Explicit stances and scope limits**: user preferences, binary choices, scope bounds (`applies ONLY to X, NOT Y`), and factual corrections (`<wrong claim> -> <corrected fact>`) are written as concrete verdicts rather than neutral `"compared A and B"` summaries.
+- **Language parity**: `name` stays lowercase ASCII kebab-case, while `description` and memory lines use the conversation's primary natural language (prose or single-line facts, not Markdown tables).
+
+## Read/write workspace layout {#workspace}
+
+Host memorization and retrieval organize `~/.memu/` like temporary per-run worktrees checked out alongside one shared read-only mirror:
+
+```text
+~/.memu/
+├── memory/                             # [Shared read mirror] Refreshed from store; read-only for agents
+├── skill/                              # [Shared read mirror] Skill files from store; read-only for agents
+├── runs/
+│   └── run-<id>/                       # [Per-run staging workspace] Isolated write dir; removed after clean commit
+│       ├── .run.json
+│       ├── .memory_manifest.json       # Pre-commit hash baseline for this run
+│       ├── .resource.tmp / resources.md
+│       ├── sessions/                   # Sliced transcripts for this batch
+│       ├── jobs/                       # Generated instructions pointing read={mirror}, write=run-<id>
+│       ├── memory/                     # Writable memory edits for this run only
+│       └── skill/                      # Writable skill edits for this run only
+└── hosts/
+    └── <host>/                         # [Per-host state] Cursors, self-sessions, active-run pointer, lock, logs
+```
+
+- **Shared read-only mirror (`~/.memu/memory/`, `~/.memu/skill/`)**: cached from the store with three distinct update scopes (and frontmatter `updated_at` preserved whenever returned):
+  - **`prepare`**: full store sync across every page, atomically writing current files and pruning stale/deleted markdown files once the sweep finishes.
+  - **`retrieve`**: incremental update of only the matched hit files returned for that query (without scanning or pruning unrelated files).
+  - **`commit`**: once `commit_results` succeeds, incrementally writes newly committed files back to the mirror and immediately deletes any `memory` file cleared via `empty: true`. Extraction jobs read existing files from here without modifying them.
+- **Isolated per-run staging (`~/.memu/runs/run-<id>/`)**: each `prepare` allocates a dedicated `run-<id>` workspace holding `sessions/`, `jobs/`, `.memory_manifest.json`, `.resource.tmp`, `resources.md`, and staging `memory/` / `skill/` write directories. Concurrent `retrieve` calls or subsequent `prepare` runs never overwrite uncommitted edits here. `verify-resources --run-id <id>` and `commit --run-id <id>` target a specific run, and `commit` verifies pre-commit SHA-256 digests after the backend responds so mid-commit edits on disk are never cleared or swallowed. Clean completed run directories are removed automatically.
+- **Per-host state (`~/.memu/hosts/<host>/`)**: host-scoped session cursors (`.session_manifest.<host>.json`), self-session filters, active-run pointer (`.bridging_active_run.<host>.json`), lock, cooldown, and hook logs remain isolated per host.
+
+Override the shared mirror or runs root with `MEMU_MIRROR_DIR` and `MEMU_RUNS_DIR` (see [Configuration](../reference/configuration.md#environment)).
+
+## Trigger timing and latency {#timing}
+
+Memorization runs asynchronously and independently of [Retrieval and injection](retrieval.md):
+
+- **Codex, Claude Code, pi, and Hermes**: native hooks launch detached background workers guarded by a per-host workspace lock and a 30-minute startup cooldown.
+- **Cursor, OpenClaw, and WorkBuddy**: configured schedules or explicit `prepare` / `commit` runs mine completed sessions.
+
+Worker sessions record their own IDs and are excluded from future `prepare` scans so memorization never mines itself. Because processing happens out of band, a message from the current turn is not guaranteed to be searchable immediately.
+
+## Benchmarks {#benchmark}
+
+We test these extraction rules on [`XnneHangLab/memory-bench`](https://github.com/XnneHangLab/memory-bench) across mixed coding, music, and story conversations:
+
+- Adding the snapshot index, strict no-op gate, and topic splitting raised positive recall from 71.8 to 84–88, while cutting accidental writes from casual chatter down from 32.7 to around 7.
+- Splitting multi-topic long sessions into sibling files and writing explicit preference verdicts raised long-conversation recall from 53.1% to 87.5% (see [memory-bench#71](https://github.com/XnneHangLab/memory-bench/pull/71)).

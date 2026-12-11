@@ -33,7 +33,7 @@ uv run scripts/find_lerobot_dataset.py <query> --robot-type <robot> --want 5
   `LeRobotReader` reads a single episode out of either version once the files are local.
 
 **How camera frames are stored decides the size**, and it varies by two orders of magnitude.
-The `frames` and `MB/ep` columns report it:
+The `frames` and `MiB/ep` columns report it:
 
 - `mp4`: a `video`-dtype feature, one file per episode beside the parquet.
 - `inline`: an `image`-dtype feature, raw frames inside the episode parquet, which is far larger for the same footage.
@@ -91,7 +91,8 @@ Each episode arrives as its own recording, with `recording_id` `episode_0`, `epi
 
 ## Step 2: one RRD per episode
 
-Catalog segments are one-recording-per-file, and `recording_id` becomes the segment id on registration, unless `register(…, segment_id=[…])` names another one.
+Use one recording per file; its ID becomes the segment ID unless a write or registration specifies another.
+Registering a file that holds several recordings takes only the first one (Rerun DB Local older than 0.45 takes all of them), unless `register(…, store=[…])` names another one (needs the 0.46 SDK, and Rerun DB Local 0.45 or Rerun DB 0.21).
 
 `LeRobotReader` goes straight there, without building the combined RRD of Step 1 first:
 
@@ -141,7 +142,7 @@ Two non-obvious moves:
 
 If episodes need cleanup (drop topics, fix data, add derived components), run the store through lenses between read and write: `reader.stream(store=entry).drop(...).lenses(...)` then `collect().write_rrd(..., recording_id=episode_id)` (see `rerun-chunk-processing`).
 
-Computed layers and per-episode properties then follow the standard patterns in `rerun-data-model` (the layer registers under the episode segment id: its `recording_id`, or `register(…, segment_id=[…])`).
+Computed layers and per-episode properties then follow the standard patterns in `rerun-data-model`.
 
 ## Step 3: add the robot model (URDF)
 

@@ -1,6 +1,6 @@
 ---
 name: text-and-bitmaptext
-description: "Display text in Phaser 4: the Canvas-drawn Text object (this.add.text, TextStyle, fontFamily, fontSize, color, stroke, shadow, wordWrap, align, padding, fixedWidth, lineSpacing, letterSpacing, resolution, rtl), web fonts loaded with this.load.font, BitmapText and DynamicBitmapText (this.add.bitmapText, this.load.bitmapFont, setMaxWidth, setCharacterTint, setDropShadow, setDisplayCallback) and RetroFont. Use when showing a score, HUD, timer, damage numbers, dialogue box, title, menu label, button text or a custom font. Corrects old habits: Phaser can load web fonts itself, the font shorthand only takes one-word family names, setStyle merges rather than replaces, resolution 0 means 1. Triggers on: Text, BitmapText, this.add.text, font, web font, word wrap, text style, RetroFont."
+description: "Display text in Phaser 4: the Canvas-drawn Text object (this.add.text, TextStyle, fontFamily, fontSize, color, stroke, shadow, wordWrap, align, padding, fixedWidth, lineSpacing, letterSpacing, resolution, rtl), web fonts loaded with this.load.font, BitmapText and DynamicBitmapText (this.add.bitmapText, this.load.bitmapFont, setMaxWidth, setCharacterTint, setDropShadow, setDisplayCallback) and RetroFont. Use when showing a score, HUD, timer, damage numbers, dialogue box, title, menu label, button text or a custom font. Corrects old habits: Phaser can load web fonts itself, a font shorthand without a size sets only the family, setStyle merges rather than replaces, resolution 0 means 1. Triggers on: Text, BitmapText, this.add.text, font, web font, word wrap, text style, RetroFont."
 metadata:
   phaser-version: "4.3.0"
 ---
@@ -78,8 +78,8 @@ Defaults: `fontFamily: 'Courier'`, `fontSize: '16px'`, `color: '#fff'`, `strokeT
 
 Setters, all chainable: `setText`, `appendText(text, addCR = true)`, `setFontFamily`, `setFontSize`, `setFontStyle`, `setColor` / `setFill`, `setStroke(color, thickness)`, `setShadow(x, y, color, blur, stroke, fill)`, `setBackgroundColor`, `setAlign`, `setWordWrapWidth(width, useAdvancedWrap)`, `setWordWrapCallback(fn, scope)`, `setFixedSize(w, h)`, `setPadding(...)`, `setMaxLines`, `setLineSpacing`, `setLetterSpacing`, `setResolution`, `setRTL`. `getWrappedText()` returns the wrapped lines.
 
-- **`font` shorthand.** `font: '[style] size family'`, split on spaces, so the family must be one word: `font: 'bold 24px Arial'`. A family with spaces or quotes (`'"Press Start 2P"'`) breaks it; use `fontFamily`. For the same reason use `setFontFamily(name)`, not `setFont(name)`.
-- **`setStyle(style)` merges** into the current style. It ignores `padding`, `lineSpacing` and `letterSpacing`; use their setters.
+- **`font` shorthand.** `font: '[style] size family'`, as in CSS: the parts before the size are the style and everything after it is the family, so `'bold 24px Times New Roman'` and `'24px "Press Start 2P", monospace'` both work. A string without a size, such as `setFont('Arial')`, sets only the family.
+- **`setStyle(style)` merges** into the current style. Before 4.3 it ignored `padding`, `lineSpacing` and `letterSpacing`; use their setters there.
 - **Changing several things:** each setter redraws. Pass them together to `setStyle({ ... })` for one redraw. Don't assign font properties on `text.style` directly: `updateText()` alone doesn't rebuild the font string or metrics.
 - **`letterSpacing` is slow.** Any non-zero value draws one character at a time.
 - **Resolution.** `resolution: 0` is treated as 1. Raise it (for example `window.devicePixelRatio` or 2) only when the text is scaled up or the Camera zooms in; it costs texture memory.

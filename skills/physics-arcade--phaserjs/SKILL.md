@@ -141,7 +141,7 @@ this.bullets.children.forEach((b) => {
 
 - Physics group config keys (`allowGravity`, `velocityX`, `bounceY`, `collideWorldBounds`, `immovable`, `frictionX` and so on, in `typedefs/PhysicsGroupConfig.js`) are applied to each member when it's added, overwriting anything set on its body before. Set per-object body values after adding it.
 - Group defaults include `frictionX: 0`, so a moving platform made in a physics group doesn't carry riders. Pass `frictionX: 1`.
-- Removing a member from a physics group disables its body.
+- Removing a member from a physics group doesn't disable its body. It keeps moving, and colliding in any collider that names it directly. Call `member.disableBody(true, true)` too, or `group.remove(member, true, true)` to destroy it.
 - `group.setVelocityX` and friends set every current member.
 - Since 4.3, the dynamic tree only holds enabled bodies, so large pools of disabled bodies cost little.
 
@@ -198,7 +198,7 @@ world.setFPS(120);                               // physics steps per second (de
 - Bounds default to the game size. A body only collides with them if `setCollideWorldBounds(true)`. `body.setBoundsRectangle(rect)` gives one body its own bounds.
 - `wrap(object, padding, paddingY)`: `padding` is added to the left and right, and `paddingY` (new in 4.3) to the top and bottom. Pass half the object's width and half its height to wrap a non-square object once it's fully off screen.
 - With `fixedStep: true` (the default) the World steps at `fps`, using the frame delta. Since 4.3 the delta is correct with an `fps.limit` set in the game config; before, game time ran fast. On a display faster than `fps`, bodies move on some frames and not others: raise `fps`, or set `fixedStep: false` to step once per frame.
-- `customUpdate: true` stops the automatic update: call `world.update(time, delta)` and `world.postUpdate()` yourself.
+- `customUpdate: true` stops the automatic update: call `world.update(time, delta)` yourself, such as in the Scene's `update`. `world.postUpdate()` still runs on the Scene's `POST_UPDATE` event, so don't call it too.
 - Debug drawing: `debug: true` in the config. To turn it on at runtime, call `world.createDebugGraphic()`. Setting `world.drawDebug = true` without a debug graphic throws.
 - Config keys and defaults: `src/physics/arcade/typedefs/ArcadeWorldConfig.js`. `width` and `height` default to the game size.
 

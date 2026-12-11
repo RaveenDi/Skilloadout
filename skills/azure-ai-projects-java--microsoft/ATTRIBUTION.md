@@ -2,7 +2,7 @@
 
 - **Item:** Azure Ai Projects Java (`azure-ai-projects-java`)
 - **Original source:** https://github.com/microsoft/skills/tree/main/.github/plugins/azure-sdk-java/skills/azure-ai-projects-java
-- **Repository:** https://github.com/microsoft/skills @ `47eb3888eb42`
+- **Repository:** https://github.com/microsoft/skills @ `97ff865966d6`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

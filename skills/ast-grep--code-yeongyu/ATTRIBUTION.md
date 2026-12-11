@@ -2,7 +2,7 @@
 
 - **Item:** Ast Grep (`ast-grep`)
 - **Original source:** https://github.com/code-yeongyu/oh-my-openagent/tree/dev/packages/shared-skills/skills/ast-grep
-- **Repository:** https://github.com/code-yeongyu/oh-my-openagent @ `3db98e49f0a7`
+- **Repository:** https://github.com/code-yeongyu/oh-my-openagent @ `bf731f7fbc2c`
 - **License:** MIT (resolved via skill)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

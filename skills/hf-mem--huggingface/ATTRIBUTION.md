@@ -2,7 +2,7 @@
 
 - **Item:** Hf Mem (`hf-mem`)
 - **Original source:** https://github.com/huggingface/skills/tree/main/skills/hf-mem
-- **Repository:** https://github.com/huggingface/skills @ `b76dfd959d2b`
+- **Repository:** https://github.com/huggingface/skills @ `b6c2970abe68`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

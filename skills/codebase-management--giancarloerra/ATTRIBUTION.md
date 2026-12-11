@@ -2,7 +2,7 @@
 
 - **Item:** Codebase Management (`codebase-management`)
 - **Original source:** https://github.com/giancarloerra/SocratiCode/tree/main/skills/codebase-management
-- **Repository:** https://github.com/giancarloerra/SocratiCode @ `9809e8de977c`
+- **Repository:** https://github.com/giancarloerra/SocratiCode @ `09797716c863`
 - **License:** AGPL-3.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

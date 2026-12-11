@@ -2,7 +2,7 @@
 
 - **Item:** Ouroboros Help (`ouroboros-help`)
 - **Original source:** https://github.com/Q00/ouroboros/tree/main/skills/help
-- **Repository:** https://github.com/Q00/ouroboros @ `179cf493c015`
+- **Repository:** https://github.com/Q00/ouroboros @ `0a73acfb9643`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

@@ -2,7 +2,7 @@
 
 - **Item:** Expert Prompt Migrator (`expert-prompt-migrator`)
 - **Original source:** https://github.com/anbeime/skill/tree/main/skills/expert-prompt-migrator
-- **Repository:** https://github.com/anbeime/skill @ `38a9390eb9e5`
+- **Repository:** https://github.com/anbeime/skill @ `baceffe2e20f`
 - **License:** Apache-2.0 (resolved via skill)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

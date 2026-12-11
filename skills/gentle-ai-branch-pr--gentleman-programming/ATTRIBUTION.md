@@ -2,7 +2,7 @@
 
 - **Item:** Gentle Ai Branch Pr (`gentle-ai-branch-pr`)
 - **Original source:** https://github.com/Gentleman-Programming/gentle-ai/tree/main/skills/branch-pr
-- **Repository:** https://github.com/Gentleman-Programming/gentle-ai @ `baab3d66f93b`
+- **Repository:** https://github.com/Gentleman-Programming/gentle-ai @ `aac9afdf5211`
 - **License:** Apache-2.0 (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

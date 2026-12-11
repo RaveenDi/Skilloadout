@@ -2,7 +2,7 @@
 
 - **Item:** K8s Security Policies (`k8s-security-policies`)
 - **Original source:** https://github.com/wshobson/agents/tree/main/plugins/kubernetes-operations/skills/k8s-security-policies
-- **Repository:** https://github.com/wshobson/agents @ `e66c24f24d47`
+- **Repository:** https://github.com/wshobson/agents @ `31c8c6b062bf`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

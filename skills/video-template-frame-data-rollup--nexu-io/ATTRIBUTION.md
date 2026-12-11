@@ -2,7 +2,7 @@
 
 - **Item:** Video Template Frame Data Rollup (`video-template-frame-data-rollup`)
 - **Original source:** https://github.com/nexu-io/open-design/tree/main/plugins/_official/video-templates/frame-data-rollup
-- **Repository:** https://github.com/nexu-io/open-design @ `de4359c6ee6b`
+- **Repository:** https://github.com/nexu-io/open-design @ `5898d2fe6b4f`
 - **License:** Apache-2.0 (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

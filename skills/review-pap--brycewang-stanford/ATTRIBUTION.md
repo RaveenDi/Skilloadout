@@ -2,7 +2,7 @@
 
 - **Item:** Review Pap (`review-pap`)
 - **Original source:** https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/tree/main/skills/21-claesbackman-AI-research-feedback/Skills/review-pap
-- **Repository:** https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills @ `1d4d759267b8`
+- **Repository:** https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills @ `200169d79a85`
 - **License:** CC-BY-SA-4.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

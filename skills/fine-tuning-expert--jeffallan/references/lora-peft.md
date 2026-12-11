@@ -148,18 +148,18 @@ training_args = TrainingArguments(
     gradient_accumulation_steps=4,      # Effective batch size = 16
     learning_rate=2e-4,                  # Higher LR for LoRA than full FT
     lr_scheduler_type="cosine",
-    warmup_ratio=0.03,
+    warmup_steps=0.03,
     logging_steps=10,
     save_strategy="steps",
     save_steps=100,
-    evaluation_strategy="steps",
+    eval_strategy="steps",
     eval_steps=100,
     bf16=True,
     gradient_checkpointing=True,
     gradient_checkpointing_kwargs={"use_reentrant": False},
     optim="paged_adamw_8bit",            # Memory-efficient optimizer
     max_grad_norm=0.3,
-    group_by_length=True,                # Group similar length sequences
+    train_sampling_strategy="group_by_length",  # Group similar length sequences
     report_to="wandb"
 )
 
@@ -288,18 +288,18 @@ for name, param in model.named_parameters():
     if param.requires_grad:
         print(f"Training: {name}")
 
-# Check 2: Increase rank or alpha
-config = LoraConfig(r=32, lora_alpha=64, ...)
+# Check 2: Increase rank or alpha (keep your other LoraConfig arguments; full config under LoRA Configuration)
+config = LoraConfig(r=32, lora_alpha=64)
 
-# Check 3: Reduce learning rate
-training_args = TrainingArguments(learning_rate=1e-4, ...)
+# Check 3: Reduce learning rate (keep your other TrainingArguments)
+training_args = TrainingArguments(learning_rate=1e-4)
 ```
 
 ### Issue: Out of Memory
 
 ```python
-# Solution 1: Use QLoRA
-bnb_config = BitsAndBytesConfig(load_in_4bit=True, ...)
+# Solution 1: Use QLoRA (full quantization config under QLoRA Configuration)
+bnb_config = BitsAndBytesConfig(load_in_4bit=True)
 
 # Solution 2: Enable gradient checkpointing
 model.gradient_checkpointing_enable()

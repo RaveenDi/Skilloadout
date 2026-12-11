@@ -2,7 +2,7 @@
 
 - **Item:** Revops (`revops`)
 - **Original source:** https://github.com/coreyhaines31/marketingskills/tree/main/skills/revops
-- **Repository:** https://github.com/coreyhaines31/marketingskills @ `68882ca594fc`
+- **Repository:** https://github.com/coreyhaines31/marketingskills @ `0e8a5183e8c9`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

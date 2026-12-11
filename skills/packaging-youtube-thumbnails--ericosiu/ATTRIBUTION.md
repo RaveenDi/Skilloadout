@@ -2,7 +2,7 @@
 
 - **Item:** Packaging Youtube Thumbnails (`packaging-youtube-thumbnails`)
 - **Original source:** https://github.com/ericosiu/ai-marketing-skills/tree/main/packaging-youtube-thumbnails
-- **Repository:** https://github.com/ericosiu/ai-marketing-skills @ `02492de89111`
+- **Repository:** https://github.com/ericosiu/ai-marketing-skills @ `c83544c73483`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

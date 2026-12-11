@@ -62,7 +62,7 @@ The camera naturally lowers a little as he walks further along the path beside t
 
 ## E3 · A small rooster leaves giant tracks on wet concrete
 
-- Seedance 2.5 · creator: @Ambani_Wessley · heat: 87
+- Seedance 2.5 · creator: @Ambani_Wessley · heat: 86
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-a-small-rooster-walks-on-wet-concrete-leaving-giant-chicken-tracks-25b16f13a3fb) · [finished media](https://media.goodcase.ai/cases/4f0fa1f89cf3.mp4) · [poster](https://media.goodcase.ai/cases/6f8b5d0e802a.jpg) · [original source](https://x.com/Ambani_Wessley/status/2120560736804245591)
 - Summary: A rooster walked across my fresh cement and left the biggest chicken tracks I've ever seen 💀 Made this with Pika" "Seedance 2.5 4K. Look at the cement texture …
 
@@ -185,7 +185,7 @@ Abso
 
 ## E5 · Cats Chasing via Red Mini Motorcycle
 
-- Seedance 2.0 · creator: @Just_sharon7 · heat: 78 · stability: 89
+- Seedance 2.0 · creator: @Just_sharon7 · heat: 77 · stability: 89
 - Evidence: [GoodCase](https://goodcase.ai/cases/cats-chasing-via-red-mini-motorcycle) · [finished media](https://media.goodcase.ai/cases/4131aa7f425e.mp4) · [poster](https://media.goodcase.ai/cases/80df57bc40f6.jpg) · [original source](https://x.com/Just_sharon7/status/2084901309988425731)
 - Summary: A humorous and absurd cinematic prompt of two cats riding a red motorcycle on a suburban road, chasing their owner for food.
 
@@ -195,7 +195,7 @@ A highly realistic cinematic shot filmed from inside a moving car looking out th
 
 ## E6 · Underwater Animal Orchestra
 
-- Seedance 2.5 · creator: @thisismariaa25 · heat: 73 · stability: 80
+- Seedance 2.5 · creator: @thisismariaa25 · heat: 72 · stability: 80
 - Evidence: [GoodCase](https://goodcase.ai/cases/underwater-animal-orchestra) · [finished media](https://media.goodcase.ai/media/video/underwater-animal-orchestra.mp4) · [poster](https://media.goodcase.ai/cases/650742381d92.jpg) · [original source](https://x.com/thisismariaa25/status/2087112692809060493)
 - Summary: A creative cinematic prompt for Seedance 2.5 depicting an orchestra of sea animals like octopuses and dolphins performing deep underwater.
 
@@ -205,7 +205,7 @@ An orchestra, but 3,000 feet underwater. Octopuses on piano, squid on strings, d
 
 ## E7 · A Husky Meets Two Rabbits in Snowy Mountains at Sunset
 
-- Seedance 2.5 · creator: @RizwanAly07 · heat: 70
+- Seedance 2.5 · creator: @RizwanAly07 · heat: 69
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-the-most-unexpected-friendship-in-the-snow-fc70546ac916) · [finished media](https://media.goodcase.ai/cases/cbe8aa2d79b8.mp4) · [poster](https://media.goodcase.ai/cases/0d95cc091f2c.jpg) · [original source](https://x.com/RizwanAly07/status/2110654938472952253)
 - Summary: The Most Unexpected Friendship in the Snow! ❄️🐺🐰 Seedance 2.5 PROMPT ⬇️ Create an ultra-realistic cinematic video of a beautiful black-and-white Siberian Husk…
 
@@ -255,7 +255,7 @@ Maintain consistent animal appearances throughout the entire video.
 
 ## E8 · Woman rescues a rain-soaked kitten, then they share spaghetti
 
-- Seedance 2.5 · creator: @Aiwithmaha · heat: 69
+- Seedance 2.5 · creator: @Aiwithmaha · heat: 68
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-create-a-30-second-ultra-realistic-cinematic-emotional-short-film-in-vertical-9-020b16110b31) · [finished media](https://media.goodcase.ai/cases/184bd993e72a.mp4) · [poster](https://media.goodcase.ai/cases/9568bce8bc64.jpg) · [original source](https://x.com/Aiwithmaha/status/2118903281280020855)
 - Summary: A little kindness can turn a rainy day into a beautiful story. Sometimes, saving a tiny life means everything! Made using Seedance 2.5 on @CuddlerAI #CuddlerHal…
 

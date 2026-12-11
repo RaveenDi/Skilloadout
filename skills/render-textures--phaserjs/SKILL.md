@@ -91,7 +91,7 @@ rt.render();
 - An object you only want in the texture shouldn't be on the display list: `this.make.image({ key: 'brush', add: false })`.
 - An external Mask filter's mask object, or an internal one on a Graphics, Shape, Layer or unsized Container, is placed in world space, so it doesn't follow the draw offset. Move the mask object by the same amount before `render()` and back after. See [masks-and-stencils](../masks-and-stencils/SKILL.md).
 - A DynamicTexture skips itself. Don't draw a RenderTexture into its own texture.
-- `capture` config: `x`, `y`, `alpha`, `tint`, `angle` (a non-zero angle beats `rotation`), `rotation`, `scale`, `scaleX`, `scaleY`, `originX`, `originY`, `blendMode`, `camera` (render through another Camera), and `transform`. Pass `transform: 'world'` to include the transform of the object's parent Container; leave it out, or pass `'local'`, to use the object's own. It can also be a `TransformMatrix`.
+- `capture` config: `x`, `y`, `alpha`, `tint`, `angle` (a non-zero angle beats `rotation`), `rotation`, `scale`, `scaleX`, `scaleY`, `originX`, `originY`, `blendMode`, `camera` (render through another Camera), and `transform`. `transform` defaults to `'world'`, which includes the transform of the object's parent Container; pass `'local'` to use the object's own. It can also be a `TransformMatrix`.
 
 ## The texture's camera
 
@@ -162,6 +162,7 @@ dt.render();
 - `rt.resize(width, height, forceEven = true)` / `dt.setSize(...)` recreate the framebuffer and erase the contents. `rt.setSize` only changes the Game Object's size, not the texture.
 - Sizes are rounded up to even numbers unless `forceEven` is `false`, the last argument of `addDynamicTexture`, `resize` and `dt.setSize`. The `this.add.renderTexture` factory doesn't take it, so call `rt.resize(w, h, false)` for an odd size.
 - Destroying a RenderTexture destroys its texture, unless `saveTexture` was called. A saved texture lives on: remove it with `this.textures.remove(key)` when done.
+- `saveTexture` with a key another texture has destroys that texture (since 4.3: before, it was left in memory) and takes the key, so anything still showing the old one breaks. That includes the texture saved by the last run of a restarted Scene. `saveTexture(key, false)` keeps the old texture instead, and logs a warning.
 - Mipmaps: framebuffers don't use them unless `render: { mipmapFilter: 'LINEAR_MIPMAP_LINEAR', mipmapRegeneration: true }` (4.1). They are regenerated after every `render()`, which costs time.
 - WebGL context loss wipes the contents. Redraw them when the renderer is restored:
 

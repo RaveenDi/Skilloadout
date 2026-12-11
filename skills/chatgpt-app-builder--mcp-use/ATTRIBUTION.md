@@ -2,7 +2,7 @@
 
 - **Item:** Chatgpt App Builder (`chatgpt-app-builder`)
 - **Original source:** https://github.com/mcp-use/mcp-use/tree/main/skills/chatgpt-app-builder
-- **Repository:** https://github.com/mcp-use/mcp-use @ `76cf4c237f04`
+- **Repository:** https://github.com/mcp-use/mcp-use @ `f1b982a14ea1`
 - **License:** Apache-2.0 (resolved via skill)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

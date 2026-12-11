@@ -2,7 +2,7 @@
 
 - **Item:** Product Story (`product-story`)
 - **Original source:** https://github.com/nexu-io/openmotion/tree/main/packages/motion-package/examples/product-story
-- **Repository:** https://github.com/nexu-io/openmotion @ `c6e3feca2e6c`
+- **Repository:** https://github.com/nexu-io/openmotion @ `e71c2b6c21e9`
 - **License:** Apache-2.0 (resolved via skill)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

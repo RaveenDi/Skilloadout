@@ -1,87 +1,75 @@
 ## Description: <br>
-Agent runbook for evaluating an existing PDB directory through the separately installed first-party Proteina-Complexa CLI to refold or score designs, compute interface pAE, i_pLDDT, scRMSD, motif RMSD, or designability, run complexa analysis, or assess third-party BindCraft, AlphaProteo, or RFdiffusion outputs. <br>
+Evaluates an existing directory of PDB files with Proteina-Complexa — selecting the correct `evaluate_*.yaml` config and folding backend, running the `complexa analysis` evaluate-then-analyze chain, parsing the result CSV, reporting pass rates against `result_type` thresholds, and emitting a replayable `eval_manifest.json`. <br>
 
-This skill is for research and development only. <br>
+This skill is ready for commercial/non-commercial use. <br>
 
 ## Owner
 NVIDIA <br>
 
 ### License/Terms of Use: <br>
+This repository contains multiple components under different licenses; see the [`LICENSE`](https://github.com/NVIDIA-BioNeMo/Proteina-Complexa/blob/HEAD/LICENSE) in the source repository. <br>
+
 ## Use Case: <br>
-Developers and computational biologists use this skill to score a directory of pre-existing PDB files against the same metrics Proteina-Complexa uses internally — selecting the correct evaluate/analyze configuration, running a GPU refold (AF2, RF3, ESMFold, or Boltz2), computing interface and monomer metrics, applying result-type thresholds, and summarizing per-design success and diversity results with a replayable run manifest. <br>
+Protein designers scoring binder candidates that already exist as structures — refolding designs, computing interface pAE, i_pLDDT, scRMSD, and motif RMSD, and assessing designability. Works on Proteina-Complexa output and equally on third-party outputs (BindCraft, AlphaProteo, RFdiffusion, hand-curated decoys), so it serves as a common yardstick across design methods. <br>
+
+### Requirements/Dependencies: <br>
+Requires API Key or External Credential: No <br>
+Credential Type(s): None <br>
+
+* `complexa` CLI installed (`pip install -e .`) <br>
+* CUDA GPU <br>
+* A folding backend: `AF2_DIR` (ColabDesign) or `RF3_CKPT_PATH` + `RF3_EXEC_PATH` (rf3_latest) <br>
+* ESMFold weights for monomer evaluation paths <br>
+* A directory of input PDB files <br>
+
+Do not include secrets in prompts/logs/output; use least-privilege credentials; rotate keys as appropriate. <br>
 
 ### Deployment Geography for Use: <br>
 Global <br>
 
-## Requirements / Dependencies: <br>
-**Requires API Key or External Credential:** [Not Specified] <br>
-**Credential Type(s):** [None identified] <br>
-
-Do not include secrets in prompts/logs/output; use least-privilege credentials; rotate keys as appropriate. <br>
-
 ## Known Risks and Mitigations: <br>
-Risk: Review before execution as proposals could introduce incorrect or misleading guidance into skills. <br>
-Mitigation: Review and scan skill before deployment. <br>
+Risk: Pass rates are only meaningful relative to the thresholds of the selected `result_type`; comparing numbers produced under different configs or folding backends is misleading. <br>
+Mitigation: The skill emits a replayable `eval_manifest.json` recording the config, backend, and thresholds used, so comparisons can be checked for like-for-like. <br>
+
+Risk: Evaluating designs with the same model family that generated them inflates apparent quality. <br>
+Mitigation: The skill supports independent folding backends (AF2/ColabDesign, RF3, ESMFold) and is documented for use as an independent check; users should choose a backend distinct from the generator. <br>
+
+Risk: Refolding a large PDB directory is GPU-intensive and can run far longer than a user expects from a single instruction. <br>
+Mitigation: The skill selects the appropriate config up front and reports the input set size before running. <br>
+
+Risk: Malformed or non-standard PDB inputs — particularly third-party outputs with unusual chain or numbering conventions — can be silently skipped or misparsed. <br>
+Mitigation: The skill parses the result CSV and reports counts, so a shortfall between inputs and scored designs is visible. <br>
 
 ## Reference(s): <br>
-- [Evaluate Config Matrix](references/eval_configs.md) <br>
-- [Evaluation Metrics Guide](references/EVALUATION_METRICS.md) <br>
-- [Pipeline Configuration Guide](references/CONFIGURATION_GUIDE.md) <br>
-- [Inference and Search Guide](references/INFERENCE.md) <br>
-- [Search Metadata Tags](references/SEARCH_METADATA.md) <br>
-- [Sweep System](references/SWEEP.md) <br>
-- [Hardware Reference](references/hardware.md) <br>
-
+- [Proteina-Complexa repository](https://github.com/NVIDIA-BioNeMo/Proteina-Complexa) <br>
+- [ColabDesign / AlphaFold2](https://github.com/sokrypton/ColabDesign), RF3, and [ESMFold](https://github.com/facebookresearch/esm) — supported folding backends <br>
+- Related skills: `complexa-setup`, `complexa-design`, `complexa-sweep` <br>
 
 ## Skill Output: <br>
-**Output Type(s):** [Shell commands, Configuration instructions, Files, Analysis] <br>
-**Output Format:** [Markdown with inline bash code blocks, plus a JSON run manifest and result CSV summaries] <br>
-**Output Parameters:** [1D] <br>
-**Other Properties Related to Output:** [Writes a replayable JSON run manifest and summarizes per-PDB metrics, pass-rate, and diversity CSVs produced by the CLI run] <br>
+**Output Type(s):** [Analysis, Files] <br>
+**Output Format:** [Result CSV of per-design metrics; `eval_manifest.json`; Markdown pass-rate report] <br>
+**Output Parameters:** [2D — one row per evaluated design, columns for interface pAE, i_pLDDT, scRMSD, motif RMSD; 1D for aggregate pass rates] <br>
+**Other Properties Related to Output:** [Metrics are model-reported in-silico estimates, not measurements, and are not calibrated probabilities of experimental binding.] <br>
 
 ## Evaluation Agents Used: <br>
-- Claude Code (`aws/anthropic/bedrock-claude-opus-4-8`) <br>
-- Codex (`openai/openai/gpt-5.5`) <br>
-
-
+Target agents: `claude-code`, `codex`. NVSkills-Eval has not yet been run against this skill — see Evaluation Results. <br>
 
 ## Evaluation Tasks: <br>
-4 evaluation tasks (3 positive, 1 negative), one attempt per task, each run in an isolated k8s-sandbox pod. <br>
+Not yet present on this branch. A co-located `evals/evals.json` with 4 tasks — covering config selection, backend wiring, evaluation execution, and pass-rate reporting with manifest emission — is introduced by [PR #57](https://github.com/NVIDIA-BioNeMo/Proteina-Complexa/pull/57) (branch `aggregator-compat`) and lands on `dev` when that merges. <br>
 
 ## Evaluation Metrics Used: <br>
-Reported benchmark dimensions: <br>
-- Security: Is the skill safe to use? Checks for unsafe operations, secret leakage, and unauthorized access. <br>
-- Correctness: Is the final answer correct against the reference answer? <br>
-- Discoverability: Was the expected skill selected and activated when needed while decoys were avoided? <br>
-- Effectiveness: Did the skill help complete the task? Equal-weight mean of goal completion and expected workflow adherence. <br>
-- Efficiency: Did the run avoid wasted tool calls and token usage? <br>
-
-Underlying evaluation signals used in this run: <br>
-- `security`: Flags unsafe operations, secret leakage, and unauthorized access. <br>
-- `accuracy`: Final-answer correctness against the reference answer. <br>
-- `skill_execution`: Whether the expected skill was selected, decoys were avoided, and the workflow executed. <br>
-- `goal_accuracy`: Whether the user's goal was achieved. <br>
-- `behavior_check`: Whether the expected workflow behavior was followed. <br>
-- `skill_efficiency`: Tool-call productivity (legacy wire id; routing is scored under Discoverability). <br>
-- `token_efficiency`: Actual uncached prompt plus completion token usage. <br>
-
-
+Planned NVSkills-Eval dimensions: Security, Correctness, Discoverability, Effectiveness, Efficiency. <br>
 
 ## Evaluation Results: <br>
-| Measure | Claude Code (Baseline → Skill Uplift) | Codex (Baseline → Skill Uplift) |
-|---|---:|---:|
-| Overall | 87.7% — baseline ran, but no comparable score was available; uplift unavailable | 82.4% — baseline ran, but no comparable score was available; uplift unavailable |
-| Security | 100.0% → 100.0% (±0.0 points) | 75.0% → 100.0% (+25.0 points) |
-| Correctness | 25.0% → 100.0% (+75.0 points) | 40.0% → 100.0% (+60.0 points) |
-| Discoverability | 90.0% — baseline ran, but no comparable score was available; uplift unavailable | 88.3% — baseline ran, but no comparable score was available; uplift unavailable |
-| Effectiveness | 27.1% → 61.3% (+34.2 points) | 36.3% → 46.3% (+10.0 points) |
-| Efficiency | 87.0% — baseline ran, but no comparable score was available; uplift unavailable | 77.5% — baseline ran, but no comparable score was available; uplift unavailable |
+Pending. NVSkills-Eval has not been run for this skill; results and a `BENCHMARK.md` will be published when the evaluation pipeline runs. <br>
 
 ## Skill Version(s): <br>
-1.1.0 (source: pyproject.toml) <br>
+5391310 (source: git SHA, committed 2026-07-16) <br>
 
 ## Ethical Considerations: <br>
 NVIDIA believes Trustworthy AI is a shared responsibility and we have established policies and practices to enable development for a wide array of AI applications. When downloaded or used in accordance with our terms of service, developers should work with their internal team to ensure this skill meets requirements for the relevant industry and use case and addresses unforeseen product misuse. <br>
 
+Evaluation results are computational hypotheses. A high in-silico pass rate is not evidence of experimental binding, and must not be used for clinical decision-making, diagnosis, or treatment selection. <br>
+
 (For Release on NVIDIA Platforms Only) <br>
-Please report quality, risk, security vulnerabilities or NVIDIA AI Concerns [here](https://app.intigriti.com/programs/nvidia/nvidiavdp/detail). <br>
+Please report quality, risk, security vulnerabilities or NVIDIA AI Concerns [here](https://www.nvidia.com/en-us/support/submit-security-vulnerability/). <br>

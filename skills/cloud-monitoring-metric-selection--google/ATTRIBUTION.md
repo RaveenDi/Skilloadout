@@ -2,7 +2,7 @@
 
 - **Item:** Cloud Monitoring Metric Selection (`cloud-monitoring-metric-selection`)
 - **Original source:** https://github.com/google/skills/tree/main/skills/cloud/cloud-monitoring-metric-selection
-- **Repository:** https://github.com/google/skills @ `033136feccd7`
+- **Repository:** https://github.com/google/skills @ `7717eaa4ab17`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

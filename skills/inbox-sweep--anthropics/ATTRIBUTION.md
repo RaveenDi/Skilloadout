@@ -2,7 +2,7 @@
 
 - **Item:** Inbox Sweep (`inbox-sweep`)
 - **Original source:** https://github.com/anthropics/knowledge-work-plugins/tree/main/sales/skills/inbox-sweep
-- **Repository:** https://github.com/anthropics/knowledge-work-plugins @ `93a4bd1e3f6d`
+- **Repository:** https://github.com/anthropics/knowledge-work-plugins @ `ac1fedc80c31`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

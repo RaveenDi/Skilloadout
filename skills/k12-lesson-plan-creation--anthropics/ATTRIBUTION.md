@@ -2,7 +2,7 @@
 
 - **Item:** K12 Lesson Plan Creation (`k12-lesson-plan-creation`)
 - **Original source:** https://github.com/anthropics/k12-teacher-skills/tree/main/plugin/skills/k12-lesson-plan-creation
-- **Repository:** https://github.com/anthropics/k12-teacher-skills @ `09c5416dd7e2`
+- **Repository:** https://github.com/anthropics/k12-teacher-skills @ `48a3b672c2a5`
 - **License:** Apache-2.0 (resolved via skill)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

@@ -164,7 +164,7 @@
     {
       "name": "call-prep--anthropics",
       "source": "./skills/call-prep--anthropics",
-      "description": "Prepare for a customer or prospect call using Common Room signals. Triggers on 'prep me for my call with [company]', 'prepare for a meeting with [company]', 'what should I know before talking to [company]', or any call preparation request."
+      "description": "Prepare for a customer or prospect call using Common Room signals, and log what came out of it afterwards. Triggers on 'prep me for my call with [company]', 'prepare for a meeting with [company]', 'what should I know before talking to [company]', 'log my call with [company]', 'what came out of my ca"
     },
     {
       "name": "camera-flythrough-paths",

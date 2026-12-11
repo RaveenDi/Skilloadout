@@ -2,7 +2,7 @@
 
 - **Item:** Custom Connector (`custom-connector`)
 - **Original source:** https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-for-manufacturing/skills/custom-connector
-- **Repository:** https://github.com/anthropics/claude-plugins-official @ `e599fbcef8b3`
+- **Repository:** https://github.com/anthropics/claude-plugins-official @ `60e6c443233d`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

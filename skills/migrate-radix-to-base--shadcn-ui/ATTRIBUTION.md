@@ -2,7 +2,7 @@
 
 - **Item:** Migrate Radix To Base (`migrate-radix-to-base`)
 - **Original source:** https://github.com/shadcn-ui/ui/tree/main/skills/migrate-radix-to-base
-- **Repository:** https://github.com/shadcn-ui/ui @ `a3ba5d44947e`
+- **Repository:** https://github.com/shadcn-ui/ui @ `c666d3cf934d`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

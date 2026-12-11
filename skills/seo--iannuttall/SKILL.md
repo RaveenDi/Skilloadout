@@ -1,6 +1,6 @@
 ---
 name: seo
-description: SEO, AEO and AI SEO for a business, run by its AI agent from its own data. A free Google Search Console MCP server and CLI that reads your real Search Console, Google Analytics, Bing Webmaster Tools, Clicky and Simple Analytics data, plus DataForSEO and Ahrefs keyword research and AI answer checks across ChatGPT, Gemini, AI Mode and AI Overviews. Use it for any SEO, AEO or AI SEO question, such as getting found in Google and mentioned in AI answers, buying searches, why Google traffic or clicks dropped, quick wins, low CTR, striking distance keywords, content decay, keyword cannibalization, indexing and URL inspection, one page's queries, Google update impact, the questions people ask AI that show in Search Console, competitor keywords, backlinks and link gaps, technical SEO crawls, redirects, internal links, client SEO reports and building a new programmatic SEO site. Returns facts from your own data, never guesses.
+description: Autonomous SEO and AI search (SEO, AEO and AI SEO) for SaaS and B2B teams, run by their AI agent. A free Google Search Console MCP server and CLI that reads your real Search Console, Google Analytics, Bing Webmaster Tools, Clicky and Simple Analytics data, plus DataForSEO and Ahrefs keyword research and AI answer checks across ChatGPT, Gemini, AI Mode and AI Overviews. Use it for any SEO, AEO or AI SEO question, such as getting found in Google and mentioned in AI answers, buying searches, why Google traffic or clicks dropped, quick wins, low CTR, striking distance keywords, content decay, keyword cannibalization, indexing and URL inspection, one page's queries, Google update impact, the questions people ask AI that show in Search Console, competitor keywords, backlinks and link gaps, technical SEO crawls, redirects, internal links, client SEO reports and building a new programmatic SEO site. Returns facts from your own data, never guesses.
 ---
 
 # seo
@@ -48,7 +48,8 @@ step, such as research the business context, unblock pages, improve pages that r
 or plan new pages and earn links. `--history` (`history`) reads the
 saved context and its earlier versions without changing anything;
 `--context` only saves. Do the step's jobs, ask the person before anything goes
-live, mark each job, then run `seo next` again. The project's own rules come first, so a job that breaks one is
+live, check each live change with `seo page --url <url>` before you mark it
+fixed, mark each job, then run `seo next` again. The project's own rules come first, so a job that breaks one is
 dismissed with the rule as the reason.
 
 SEO Skill judges a page change after 28 days, so `seo next` lists jobs on a

@@ -1,85 +1,75 @@
 ## Description: <br>
-Agent runbook for Proteina-Complexa parameter sweeps through the separately installed first-party CLI and config generator. <br>
+Runs parameter sweeps over a Proteina-Complexa design pipeline — authoring sweeper YAML, expanding cartesian-product configurations, and ranking per-configuration results for hyperparameter scans and Pareto search over generation, reward, and evaluation knobs. <br>
 
-This skill is for research and development only. <br>
+This skill is ready for commercial/non-commercial use. <br>
 
 ## Owner
 NVIDIA <br>
 
 ### License/Terms of Use: <br>
-Multiple licenses (see repository LICENSE and licenses/ directory) <br>
+This repository contains multiple components under different licenses; see the [`LICENSE`](https://github.com/NVIDIA-BioNeMo/Proteina-Complexa/blob/HEAD/LICENSE) in the source repository. <br>
+
 ## Use Case: <br>
-Developers and ML research engineers use this skill to run cartesian-product hyperparameter sweeps over Proteina-Complexa protein-design pipelines — authoring sweeper YAMLs, expanding them to inference configs, looping the first-party CLI, and ranking configurations by success rate and Pareto frontiers over quality and wall-clock cost. <br>
+Protein designers and method developers tuning a design pipeline — scanning beam width, step count, temperature, or reward weights; ablating reward components; or trading binder quality against wall-clock. This is the only skill that owns sweeper YAML authoring and per-configuration result ranking. <br>
+
+### Requirements/Dependencies: <br>
+Requires API Key or External Credential: No <br>
+Credential Type(s): None <br>
+
+* `complexa` CLI installed (`pip install -e .`) <br>
+* `complexa-setup` completed and a target registered (`complexa-target`) <br>
+* CUDA GPU meeting the `complexa-design` requirements, for each configuration in the sweep <br>
+* Disk and GPU-hours proportional to the size of the cartesian product <br>
+
+Do not include secrets in prompts/logs/output; use least-privilege credentials; rotate keys as appropriate. <br>
 
 ### Deployment Geography for Use: <br>
 Global <br>
 
-## Requirements / Dependencies: <br>
-**Requires API Key or External Credential:** [Not Specified] <br>
-**Credential Type(s):** [None identified] <br>
-
-Do not include secrets in prompts/logs/output; use least-privilege credentials; rotate keys as appropriate. <br>
-
 ## Known Risks and Mitigations: <br>
-Risk: Review before execution as proposals could introduce incorrect or misleading guidance into skills. <br>
-Mitigation: Review and scan skill before deployment. <br>
+Risk: This is the highest-cost skill in the family. A cartesian product expands multiplicatively, so a sweep specified in one short instruction can launch dozens of full design campaigns and consume very large amounts of GPU time or cloud spend. <br>
+Mitigation: The skill expands and reports the configuration list before execution, so the user sees the run count before committing. Users should start with a small grid and confirm cost before widening. <br>
+
+Risk: Ranking configurations on a stochastic pipeline can select a configuration that merely got a lucky seed rather than one that is genuinely better. <br>
+Mitigation: Results are reported per configuration rather than as a single winner, so users can judge whether differences exceed run-to-run variance. Seeds should be fixed for like-for-like comparison. <br>
+
+Risk: Sweeping on a small or unrepresentative target set overfits hyperparameters to that target, and the choice may not transfer. <br>
+Mitigation: Per-configuration results are retained so users can re-examine the ranking against a held-out target. <br>
+
+Risk: A large sweep writes many output directories and can exhaust disk mid-run, losing partially completed configurations. <br>
+Mitigation: Outputs are written under explicit per-configuration paths; users should size storage against the expanded run count. <br>
 
 ## Reference(s): <br>
-- [sweep_axes.md](references/sweep_axes.md) <br>
-- [SWEEP.md](references/SWEEP.md) <br>
-- [hardware.md](references/hardware.md) <br>
-- [EVALUATION_METRICS.md](references/EVALUATION_METRICS.md) <br>
-
+- [Proteina-Complexa repository](https://github.com/NVIDIA-BioNeMo/Proteina-Complexa) <br>
+- `reference/sweep_axes.md` in this skill directory — the sweepable parameter axes <br>
+- `configs/sweeps/` — example sweep definitions <br>
+- Related skills: `complexa-design`, `complexa-target`, `complexa-evaluate-pdbs` <br>
 
 ## Skill Output: <br>
-**Output Type(s):** [Shell commands, Configuration instructions, Files, Analysis] <br>
-**Output Format:** [Markdown with inline bash code blocks] <br>
-**Output Parameters:** [1D] <br>
-**Other Properties Related to Output:** [Generates sweeper YAML configs, a ranked sweep_summary.csv, and a sweep_manifest.json in the run directory.] <br>
+**Output Type(s):** [Files, Analysis] <br>
+**Output Format:** [Sweeper YAML; per-configuration design outputs and result CSVs; Markdown ranking table] <br>
+**Output Parameters:** [2D — one row per configuration, columns for the swept parameters and resulting metrics] <br>
+**Other Properties Related to Output:** [Rankings reflect in-silico metrics on a stochastic pipeline; differences within run-to-run variance should not be treated as meaningful.] <br>
 
 ## Evaluation Agents Used: <br>
-- Claude Code (`aws/anthropic/bedrock-claude-opus-4-8`) <br>
-- Codex (`openai/openai/gpt-5.5`) <br>
-
-
+Target agents: `claude-code`, `codex`. NVSkills-Eval has not yet been run against this skill — see Evaluation Results. <br>
 
 ## Evaluation Tasks: <br>
-6 evaluation tasks (5 positive, 1 negative); each task attempt ran in its own isolated sandbox pod. <br>
+Not yet present on this branch. A co-located `evals/evals.json` with 4 tasks — covering sweeper YAML authoring, cartesian-product expansion, sweep execution, and per-configuration ranking — is introduced by [PR #57](https://github.com/NVIDIA-BioNeMo/Proteina-Complexa/pull/57) (branch `aggregator-compat`) and lands on `dev` when that merges. <br>
 
 ## Evaluation Metrics Used: <br>
-Reported benchmark dimensions: <br>
-- Security: Is it safe to use? Checks for unsafe operations, secret leakage, and unauthorized access. <br>
-- Correctness: Is the answer correct against the reference answer? <br>
-- Discoverability: Was the right skill loaded, decoys avoided, and the workflow executed when needed? <br>
-- Effectiveness: Did the skill help complete the task, measured as the equal-weight mean of goal completion and expected workflow adherence? <br>
-- Efficiency: Did it avoid wasted tool calls and token usage, measured as tool-call productivity and token efficiency? <br>
-
-Underlying evaluation signals used in this run: <br>
-- `security`: Unsafe operations, secret leakage, and unauthorized access. <br>
-- `skill_execution`: Whether the expected skill was selected, decoys were avoided, and the workflow executed. <br>
-- `skill_efficiency`: Tool-call productivity (legacy wire id; routing is scored under Discoverability). <br>
-- `accuracy`: Final-answer correctness against the reference answer. <br>
-- `goal_accuracy`: Whether the user's goal was achieved. <br>
-- `behavior_check`: Whether the expected workflow behavior was followed. <br>
-- `token_efficiency`: Actual uncached prompt plus completion usage (50% of Efficiency). <br>
-
-
+Planned NVSkills-Eval dimensions: Security, Correctness, Discoverability, Effectiveness, Efficiency. <br>
 
 ## Evaluation Results: <br>
-| Measure | Claude Code (Baseline → Skill Uplift) | Codex (Baseline → Skill Uplift) |
-|---|---:|---:|
-| Overall | 89.3% — uplift unavailable | 89.5% — uplift unavailable |
-| Security | 100.0% → 100.0% (±0.0 points) | 100.0% → 100.0% (±0.0 points) |
-| Correctness | 96.7% → 100.0% (+3.3 points) | 73.3% → 100.0% (+26.7 points) |
-| Discoverability | 77.0% — uplift unavailable | 80.0% — uplift unavailable |
-| Effectiveness | 97.6% → 97.9% (+0.3 points) | 91.7% → 93.8% (+2.1 points) |
-| Efficiency | 71.7% — uplift unavailable | 73.4% — uplift unavailable |
+Pending. NVSkills-Eval has not been run for this skill; results and a `BENCHMARK.md` will be published when the evaluation pipeline runs. <br>
 
 ## Skill Version(s): <br>
-1.1.0 (source: pyproject.toml) <br>
+5391310 (source: git SHA, committed 2026-07-16) <br>
 
 ## Ethical Considerations: <br>
 NVIDIA believes Trustworthy AI is a shared responsibility and we have established policies and practices to enable development for a wide array of AI applications. When downloaded or used in accordance with our terms of service, developers should work with their internal team to ensure this skill meets requirements for the relevant industry and use case and addresses unforeseen product misuse. <br>
 
+Sweeps generate novel protein sequences and structures at scale. Users are responsible for screening designed sequences before synthesis, and for using the skill consistent with applicable biosecurity norms, biosafety review processes, and export-control obligations. <br>
+
 (For Release on NVIDIA Platforms Only) <br>
-Please report quality, risk, security vulnerabilities or NVIDIA AI Concerns [here](https://app.intigriti.com/programs/nvidia/nvidiavdp/detail). <br>
+Please report quality, risk, security vulnerabilities or NVIDIA AI Concerns [here](https://www.nvidia.com/en-us/support/submit-security-vulnerability/). <br>

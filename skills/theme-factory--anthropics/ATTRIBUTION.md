@@ -2,7 +2,7 @@
 
 - **Item:** Theme Factory (`theme-factory`)
 - **Original source:** https://github.com/anthropics/skills/tree/main/skills/theme-factory
-- **Repository:** https://github.com/anthropics/skills @ `6e83444fface`
+- **Repository:** https://github.com/anthropics/skills @ `c82f95bc9d46`
 - **License:** Apache-2.0 (resolved via skill)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

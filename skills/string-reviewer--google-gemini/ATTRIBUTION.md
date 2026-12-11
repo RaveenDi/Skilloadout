@@ -2,7 +2,7 @@
 
 - **Item:** String Reviewer (`string-reviewer`)
 - **Original source:** https://github.com/google-gemini/gemini-cli/tree/main/.gemini/skills/string-reviewer
-- **Repository:** https://github.com/google-gemini/gemini-cli @ `d2d10b90a321`
+- **Repository:** https://github.com/google-gemini/gemini-cli @ `3b93d2adadb0`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.
