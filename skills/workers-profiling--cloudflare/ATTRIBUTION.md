@@ -2,7 +2,7 @@
 
 - **Item:** Workers Profiling (`workers-profiling`)
 - **Original source:** https://github.com/cloudflare/skills/tree/main/skills/workers-profiling
-- **Repository:** https://github.com/cloudflare/skills @ `a1a43d22585a`
+- **Repository:** https://github.com/cloudflare/skills @ `632f781b4a1f`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

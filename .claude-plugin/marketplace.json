@@ -412,11 +412,6 @@
       "description": "Records decisions and documentation, and detects when documentation has drifted from the code it describes. Use when you need to document an architecture decision (ADR) or the reasoning behind a design choice, when changing public APIs, shipping features, when docs may be stale or out of sync with t"
     },
     {
-      "name": "docx--anthropics",
-      "source": "./skills/docx--anthropics",
-      "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', '.dotx', or requests to produce professional documents with formatting like tables of conte"
-    },
-    {
       "name": "draft-outreach--anthropics",
       "source": "./skills/draft-outreach--anthropics",
       "description": "Draft a personalized outreach email or multi-touch sequence to a prospect, create it as an email draft for review, and add the contact to a sequence in your sales engagement tool when asked. Use when the user asks to \"draft outreach to [person/company]\", \"write a cold email to [prospect]\", \"re-engag"
@@ -794,7 +789,7 @@
     {
       "name": "neon-postgres--neondatabase",
       "source": "./skills/neon-postgres--neondatabase",
-      "description": "Guides and best practices for working with Lakebase Postgres on Neon: connections, pooled vs direct, schema migrations, branching (including schema-only, reset-from-parent, and branch-per-PR workflows), autoscaling, scale-to-zero, instant restore, read replicas, IP allow lists, logical replication, "
+      "description": "Lakebase Postgres on Neon: connections, pooled vs direct, schema migrations, branching (reset-from-parent), autoscaling, scale-to-zero, instant restore, read replicas, IP allow lists, logical replication, egress optimization, Postgres roles, and Lakebase Search. Use when the work is an existing DATA"
     },
     {
       "name": "nextflow-development--anthropics",
@@ -865,11 +860,6 @@
       "name": "portfolio-manager--tradermonty",
       "source": "./skills/portfolio-manager--tradermonty",
       "description": "Comprehensive portfolio analysis using Alpaca MCP Server integration to fetch holdings and positions, then analyze asset allocation, risk metrics, individual stock positions, diversification, and generate rebalancing recommendations. Use when user requests portfolio review, position analysis, risk a"
-    },
-    {
-      "name": "pptx--anthropics",
-      "source": "./skills/pptx--anthropics",
-      "description": "Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from any .pptx or .potx file (even if the extracted content will be used elsewhere, like in an em"
     },
     {
       "name": "pr-writer--getsentry",
@@ -1159,7 +1149,7 @@
     {
       "name": "suno-engineer--bitwize-music-studio",
       "source": "./skills/suno-engineer--bitwize-music-studio",
-      "description": "Constructs technical Suno style prompts for the current model family (v6, v6-wild, v6-mini), selects models and generation settings, and optimizes prompts. Use when creating or refining Suno prompts for track generation."
+      "description": "Constructs technical Suno style prompts for the current models (v6.1, v6.1-wild, v6, v6-wild, v6-mini), selects models and generation settings, and optimizes prompts. Use when creating or refining Suno prompts for track generation."
     },
     {
       "name": "supabase-postgres-best-practices--supabase",
@@ -1282,19 +1272,19 @@
       "description": "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Se"
     },
     {
-      "name": "understand--egonex-ai",
-      "source": "./skills/understand--egonex-ai",
+      "name": "understand--knowifylab",
+      "source": "./skills/understand--knowifylab",
       "description": "Analyze a codebase to produce an interactive knowledge graph for understanding architecture, components, and relationships"
     },
     {
-      "name": "understand-explain--egonex-ai",
-      "source": "./skills/understand-explain--egonex-ai",
-      "description": "Use when you need a deep-dive explanation of a specific file, function, or module in the codebase"
+      "name": "understand-explain--knowifylab",
+      "source": "./skills/understand-explain--knowifylab",
+      "description": "Use when you need a deep-dive explanation of a file, function, module, business flow, knowledge article, or design component"
     },
     {
       "name": "unity-skills--besty0728",
       "source": "./skills/unity-skills--besty0728",
-      "description": "Operate the Unity Editor through a local REST API — create, edit and batch-edit GameObjects, components, scripts, scenes, prefabs, assets and materials, run tests — and answer Unity design questions (architecture, script design, patterns) from bundled advisory docs. Use for any Unity Editor task or "
+      "description": "Operate the Unity Editor via local REST API — create, edit and batch-edit GameObjects, components, scripts, scenes, prefabs, assets and materials, run tests — and answer Unity architecture/design questions in any language."
     },
     {
       "name": "upgrading-react-native--callstackincubator",

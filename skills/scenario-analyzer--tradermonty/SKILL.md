@@ -1,66 +1,71 @@
 ---
 name: scenario-analyzer
 description: |
-  Skill that analyzes 18-month scenarios from a news headline.
-  Runs the primary analysis with the scenario-analyst agent and obtains a
-  second opinion with the strategy-reviewer agent.
-  Generates a comprehensive English report covering 1st/2nd/3rd-order
-  impacts, recommended stocks, and a critical review.
-  Example: /scenario-analyzer "Fed raises rates by 50bp"
-  Triggers: news analysis, scenario analysis, 18-month outlook,
-  medium-to-long-term investment strategy
+  Builds 18-month scenarios from a news headline: base, bull and bear cases
+  with probabilities, 1st/2nd/3rd-order sector impacts, the US-listed companies
+  most exposed in each direction, and a second pass that challenges the first.
+  Produces general research, not personalized investment advice.
+  Example: "Fed raises rates by 50bp — what are the 18-month scenarios?"
+  Triggers: headline scenario analysis, 18-month outlook, sector impact of
+  a news event, medium-to-long-term market scenarios
 ---
 
 # Scenario Analyzer
 
 ## Overview
 
-This skill analyzes medium-to-long-term (18-month) investment scenarios
-starting from a news headline. It invokes two specialized agents in sequence
-(`scenario-analyst` and `strategy-reviewer`) and integrates multi-angle
-analysis with a critical review into a comprehensive report.
+This skill analyzes the medium-to-long-term (18-month) market scenarios that
+start from a news headline. It runs two passes in sequence: a primary scenario
+analysis, then a critical review pass that challenges the first from the standpoint
+of a skeptical second analyst. Both passes run in the same conversation, so the
+review is a structured self-critique, not an independent opinion; the checklists in
+Pass B are there to make it do real work. The final report integrates both.
+
+The output is general research. It lays out scenarios, probabilities with their
+rationale, sector impacts, the companies most exposed, risks and what to
+monitor. It never states a buy, sell or hold view, a target price, a position
+size or an allocation.
 
 ## When to Use This Skill
 
 Use this skill when:
 
-- You want to analyze the medium-to-long-term investment impact of a news headline
+- You want to analyze the medium-to-long-term market impact of a news headline
 - You want to construct multiple 18-month scenarios
-- You want sector/stock impacts organized into 1st/2nd/3rd-order effects
-- You need a comprehensive analysis that includes a second opinion
+- You want sector and company exposure organized into 1st/2nd/3rd-order effects
+- You need an analysis that is challenged by a critical review pass
 
 **Examples:**
-```
-/scenario-analyzer "Fed raises interest rates by 50bp, signals more hikes ahead"
-/scenario-analyzer "China announces new tariffs on US semiconductors"
-/scenario-analyzer "OPEC+ agrees to cut oil production by 2 million barrels per day"
-```
+- "Fed raises interest rates by 50bp, signals more hikes ahead" — build the 18-month scenarios
+- "China announces new tariffs on US semiconductors" — which sectors are most exposed?
+- "OPEC+ agrees to cut oil production by 2 million barrels per day" — scenario analysis
 
 ## Prerequisites
 
-- **API Keys**: None (uses only WebSearch/WebFetch)
+- **API Keys**: None (uses Claude's web search and web fetch only)
 - **MCP Servers**: None
-- **Dependencies**: The scenario-analyst and strategy-reviewer agents must be available via the Task tool
+- If web search is unavailable, say so. Ask the user to paste the relevant articles, or
+  mark the news section as unavailable and base the analysis on the references. Never
+  invent sources, dates or figures.
+- The same rule applies to past analogous events: cite a source for any figure, such
+  as a past price move, or describe the precedent qualitatively.
 
 ## Architecture
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                    Skill (orchestrator)                              │
-│                                                                      │
-│  Phase 1: Preparation                                                │
-│  ├─ Headline parsing                                                 │
-│  ├─ Event type classification                                        │
-│  └─ Reference loading                                                │
-│                                                                      │
-│  Phase 2: Agent invocation                                           │
-│  ├─ scenario-analyst (primary analysis)                              │
-│  └─ strategy-reviewer (second opinion)                               │
-│                                                                      │
-│  Phase 3: Integration & report generation                            │
-│  └─ reports/scenario_analysis_<topic>_YYYYMMDD.md                   │
-└─────────────────────────────────────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │                    Skill workflow                                    │
+    │                                                                      │
+    │  Phase 1: Preparation                                                │
+    │  ├─ Headline parsing                                                 │
+    │  ├─ Event type classification                                        │
+    │  └─ Reference loading                                                │
+    │                                                                      │
+    │  Phase 2: Two analysis passes                                        │
+    │  ├─ Pass A: primary scenario analysis                                │
+    │  └─ Pass B: critical review that challenges Pass A                   │
+    │                                                                      │
+    │  Phase 3: Integration & report                                       │
+    └─────────────────────────────────────────────────────────────────────┘
 
 ## Workflow
 
@@ -71,7 +76,7 @@ Use this skill when:
 Parse the headline provided by the user.
 
 1. **Headline check**
-   - Confirm a headline was passed as an argument
+   - Confirm a headline was provided
    - If not provided, ask the user for input
 
 2. **Keyword extraction**
@@ -96,11 +101,9 @@ Classify the headline into one of the following categories:
 
 Based on the event type, load the relevant references:
 
-```
-Read references/headline_event_patterns.md
-Read references/sector_sensitivity_matrix.md
-Read references/scenario_playbooks.md
-```
+- Read references/headline_event_patterns.md
+- Read references/sector_sensitivity_matrix.md
+- Read references/scenario_playbooks.md
 
 **Reference contents:**
 - `headline_event_patterns.md`: Historical event patterns and market reactions
@@ -109,97 +112,112 @@ Read references/scenario_playbooks.md
 
 ---
 
-### Phase 2: Agent Invocation
+### Phase 2: Two Analysis Passes
 
-#### Step 2.1: Invoke scenario-analyst
+Run the passes in order. Finish Pass A completely before starting Pass B, and
+in Pass B take the stance of a separate reviewer: do not defend Pass A.
 
-Use the Agent tool to invoke the primary analysis agent.
+#### Pass A: Primary Scenario Analysis
 
-```
-Agent tool:
-- subagent_type: "scenario-analyst"
-- prompt: |
-    Perform an 18-month scenario analysis for the following headline.
+Work as a medium-to-long-term market analyst.
 
-    ## Target Headline
-    [the input headline]
+1. **Collect news.** Use web search to collect related news from the past 2 weeks:
+   the headline event itself, policy and official statements, expert and analyst
+   commentary, and sector-specific news. Prefer Tier 1 sources (The Wall Street
+   Journal, Financial Times, Bloomberg, Reuters). Record the headline, source and date,
+   key figures, and the initial market reaction if any. Check that enough news was
+   collected before moving on.
+2. **Build 3 scenarios** — Base/Bull/Bear, with probabilities that sum to 100%. Use the
+   templates in `references/scenario_playbooks.md`. For each scenario give:
+   - **Summary**: 1-2 sentences
+   - **Assumptions**: the premises under which it holds
+   - **Timeline**: 0-6 months, 6-12 months, 12-18 months
+   - **Impact on economic indicators**: GDP, inflation, interest rates
+   - **Rationale for the probability**, and the catalysts or signals that would make
+     it more or less likely
+3. **Analyze impacts in 3 levels**, stating the magnitude and not only the direction:
+   - 1st-order (direct): the sectors the headline directly affects and that react first
+   - 2nd-order (value chain / related industries): supply chains, customers, competitors,
+     with the transmission path from the 1st-order impact
+   - 3rd-order (macro / regulation / technology): broader structural change and its
+     long-term implication
+4. **Identify company exposure.** List 3-5 US-listed companies (ADRs included) with the
+   clearest positive exposure and 3-5 with the clearest negative exposure. For each give
+   the mechanism of the exposure and how the company fared during past analogous
+   events, when such a precedent exists. For negative exposure, note vulnerabilities
+   that amplify it, such as high debt or thin margins.
+5. **Stay objective.** Base every judgment on data and state the rationale. Write
+   everything in English.
 
-    ## Event Type
-    [classification result]
-
-    ## Reference Information
-    [summary of the loaded references]
-
-    ## Analysis Requirements
-    1. Use WebSearch to collect related news from the past 2 weeks
-    2. Construct 3 scenarios — Base/Bull/Bear (probabilities sum to 100%)
-    3. Analyze 1st/2nd/3rd-order impacts by sector
-    4. Select 3-5 positive- and 3-5 negative-impact stocks (US market only)
-    5. Output everything in English
-```
-
-**Expected output:**
+**Pass A output:**
 - List of related news articles
 - Details of the 3 scenarios (Base/Bull/Bear)
 - Sector impact analysis (1st/2nd/3rd-order)
-- Stock recommendation list
+- Company exposure lists (positive and negative), with the mechanism and past analogue
+  for each
 
-#### Step 2.2: Invoke strategy-reviewer
+#### Pass B: Critical Review
 
-Using the scenario-analyst's results, invoke the review agent.
+Work as a second analyst whose job is to find what Pass A got wrong. Go through every
+angle below; do not skip one because Pass A looks reasonable.
 
-```
-Agent tool:
-- subagent_type: "strategy-reviewer"
-- prompt: |
-    Review the following scenario analysis.
+1. **Blind spots.** Are all affected sectors covered? Check spillover beyond the US
+   (Europe, Asia, emerging markets), other asset classes (bonds, commodities, FX),
+   regulatory risk and tail risk. Typical misses: the upstream and downstream supply
+   chain, indirect effects on competitors, FX effects on earnings, the labor market and
+   consumer behavior. Name any company whose exposure Pass A missed.
+2. **Scenario probabilities.** Do they sum to 100%? Is the Base Case weight justified
+   (typically 50-65% absent special circumstances)? Watch for status-quo bias (too much
+   on the Base Case), an under-weighted Bear Case, and a lazily symmetric Bull/Bear split.
+3. **Logic of the impact chain.** Is the transmission from 1st to 2nd to 3rd order clear?
+   Are immediate and delayed effects separated, and feedback loops considered? Flag
+   causation confused with correlation, skipped intermediate steps, and impacts stated
+   without a magnitude.
+4. **Bias.** Optimism bias (risks downplayed, the worst case excluded), pessimism bias
+   (recovery and adaptation downplayed, positive catalysts ignored) and confirmation
+   bias (only interpretations that fit the headline, opposing data ignored).
+5. **Alternative scenarios.** Consider a policy response (government or central bank
+   intervention), a technology shift, an unexpected geopolitical change and a black
+   swan. For each that matters, give a probability, catalysts and impact.
+6. **Timeline realism.** Can the assumed changes happen within 18 months? Are the phase
+   boundaries right? Is the pace consistent with historical precedent? Are delays such
+   as regulatory approval or capex lead times considered?
 
-    ## Target Headline
-    [the input headline]
+Give constructive and specific feedback in English. Disagree where the evidence
+supports it; do not simply restate Pass A.
 
-    ## Analysis Result
-    [the full scenario-analyst output]
-
-    ## Review Requirements
-    Review from the following angles:
-    1. Overlooked sectors/stocks
-    2. Validity of the scenario probability allocation
-    3. Logical consistency of the impact analysis
-    4. Detection of optimism/pessimism bias
-    5. Proposal of alternative scenarios
-    6. Realism of the timeline
-
-    Output constructive and specific feedback in English.
-```
-
-**Expected output:**
-- Pointing out blind spots
-- Opinion on the scenario probabilities
-- Pointing out bias
-- Proposal of alternative scenarios
-- Final recommendations
+**Pass B output:**
+- Overall assessment, including what Pass A did well
+- Blind spots, with any additional exposed companies
+- Probability revisions written as old% → new% with the reason
+- Logic gaps in the impact chain
+- Bias found
+- Alternative scenarios
+- Timeline: proposed revisions to the phases or the pace
+- The points the final report must change, in priority order, and areas that need
+  further research
 
 ---
 
-### Phase 3: Integration & Report Generation
+### Phase 3: Integration & Report
 
-#### Step 3.1: Integrate Results
+#### Step 3.1: Integrate the Passes
 
-Integrate the output of both agents to produce the final investment judgment.
+Integrate both passes into the final assessment.
 
 **Integration points:**
 1. Fill in the blind spots raised in the review
-2. Adjust the probability allocation (if needed)
-3. Make the final judgment accounting for bias
-4. Formulate a concrete action plan
+2. Adjust the probability allocation if the review justifies it, and say why
+3. Note where the review changed the picture and where it did not
+4. State what to monitor and which signals would move the outlook toward the bull or
+   the bear scenario
 
-#### Step 3.2: Generate Report
+#### Step 3.2: Write the Report
 
-Generate the final report in the following format and save it to a file.
+Write the final report in the following format.
 
-**Save location:** `reports/scenario_analysis_<topic>_YYYYMMDD.md`
+Template begins on the next line and ends at the line "End of template".
 
-```markdown
 # Headline Scenario Analysis Report
 
 **Analyzed at**: YYYY-MM-DD HH:MM
@@ -209,79 +227,76 @@ Generate the final report in the following format and save it to a file.
 ---
 
 ## 1. Related News Articles
-[news list collected by scenario-analyst]
+[news list from Pass A, with source and date]
 
 ## 2. Scenario Overview (through 18 months out)
 
 ### Base Case (XX% probability)
-[scenario details]
+[summary, assumptions, 0-6 / 6-12 / 12-18-month timeline, impact on GDP, inflation
+and rates, rationale for the probability]
 
 ### Bull Case (XX% probability)
-[scenario details]
+[same fields]
 
 ### Bear Case (XX% probability)
-[scenario details]
+[same fields]
 
 ## 3. Sector / Industry Impact
 
 ### 1st-Order Impact (direct)
-[impact table]
+| Sector | Impact (direction and magnitude) | Reason |
 
 ### 2nd-Order Impact (value chain / related industries)
-[impact table]
+| Sector | Impact | Transmission path |
 
 ### 3rd-Order Impact (macro / regulation / technology)
-[impact table]
+| Area | Impact | Long-term implication |
 
-## 4. Stocks Expected to Benefit (3-5 tickers)
-[stock table]
+## 4. Companies with Positive Exposure (3-5 tickers)
+| Ticker | Company | Exposure mechanism | Scenario it depends on | Past analogous events |
 
-## 5. Stocks Expected to Be Hurt (3-5 tickers)
-[stock table]
+## 5. Companies with Negative Exposure (3-5 tickers)
+| Ticker | Company | Exposure mechanism | Scenario it depends on | Past analogous events |
 
-## 6. Second Opinion / Review
-[strategy-reviewer output]
+## 6. Critical Review
+[Pass B output]
 
-## 7. Final Investment Judgment & Implications
+## 7. Synthesis
 
-### Recommended Actions
-[concrete actions informed by the review]
+### What Changed After the Review
+[adjustments made in response to Pass B]
 
-### Risk Factors
+### Key Risks
 [list of key risks]
 
-### Monitoring Points
-[indicators / events to follow]
+### What to Monitor
+[indicators and events, and the signals that would favor the bull or the bear case]
 
 ---
-**Generated by**: scenario-analyzer skill
-**Agents**: scenario-analyst, strategy-reviewer
-```
+**Generated by**: scenario-analyzer skill. This report is AI-generated general research,
+not personalized investment advice. The companies listed show exposure to the event;
+they are not recommendations.
 
-#### Step 3.3: Save the Report
+End of template
 
-1. Create the `reports/` directory if it does not exist
-2. Save as `scenario_analysis_<topic>_YYYYMMDD.md` (e.g., `scenario_analysis_venezuela_20260104.md`)
-3. Notify the user that the save completed
-4. **Do not save directly to the project root**
+#### Step 3.3: Deliver the Report
+
+1. Present the report in the conversation
+2. If the user works in a project folder and asks for a file, save it as
+   `reports/scenario_analysis_<topic>_YYYYMMDD.md` (create `reports/` if needed)
+3. Do not save into the project root
 
 ---
 
 ## Output
 
-This skill generates the following file:
-
-| File | Format | Description |
-|------|--------|-------------|
-| `reports/scenario_analysis_<topic>_YYYYMMDD.md` | Markdown | Comprehensive scenario analysis report |
-
 **Output contents:**
 - List of related news articles
 - 3 scenarios — Base/Bull/Bear (with probability allocation)
 - Sector impact analysis (1st/2nd/3rd-order)
-- Positive/negative stock recommendations
-- Second opinion / review
-- Final investment judgment & implications
+- Companies with positive and negative exposure, with mechanisms
+- Critical review pass
+- Synthesis: changes after review, key risks and what to monitor
 
 ## Resources
 
@@ -289,10 +304,6 @@ This skill generates the following file:
 - `references/headline_event_patterns.md` - Event patterns and market reactions
 - `references/sector_sensitivity_matrix.md` - Sector sensitivity matrix
 - `references/scenario_playbooks.md` - Scenario-construction templates
-
-### Agents
-- `scenario-analyst` - Primary scenario analysis
-- `strategy-reviewer` - Second opinion / review
 
 ---
 
@@ -303,7 +314,7 @@ This skill generates the following file:
 - Stock tickers remain in their standard (English) symbols
 
 ### Target Market
-- Stock selection is **US-listed equities only**
+- Company exposure lists cover **US-listed equities only**
 - ADRs included
 
 ### Time Horizon
@@ -314,16 +325,14 @@ This skill generates the following file:
 - Base + Bull + Bear = **100%**
 - Each scenario's probability is described with its rationale
 
-### Second Opinion
-- **Mandatory** (always invoke strategy-reviewer)
-- Review results are reflected in the final judgment
+### Critical Review
+- **Mandatory** (always run Pass B, through every angle)
+- Review results are reflected in the synthesis
 
-### Output Location (Important)
-- **Always** save under the `reports/` directory
-- Path: `reports/scenario_analysis_<topic>_YYYYMMDD.md`
-- Example: `reports/scenario_analysis_fed_rate_hike_20260104.md`
-- Create the `reports/` directory if it does not exist
-- **Must not save directly to the project root**
+### Research, Not Advice
+- Exposure lists describe how a company is affected by the event; they are not
+  picks, rankings or recommendations
+- Do not give a buy, sell or hold view, a target price, a position size or an allocation
 
 ---
 
@@ -335,7 +344,9 @@ Confirm the following before finalizing the report:
 - [ ] Is the event type classification appropriate?
 - [ ] Do the 3 scenario probabilities sum to 100%?
 - [ ] Are the 1st/2nd/3rd-order impacts logically connected?
-- [ ] Is the stock selection backed by concrete rationale?
-- [ ] Is the strategy-reviewer review included?
-- [ ] Is the final judgment reflecting the review documented?
-- [ ] Is the report saved to the correct path?
+- [ ] Was enough news collected, with sources, and nothing invented?
+- [ ] Does every past-analogue figure have a source?
+- [ ] Is each company exposure backed by a concrete mechanism?
+- [ ] Is the Pass B review included, and does it challenge Pass A?
+- [ ] Does the synthesis say what changed after the review?
+- [ ] Does the report avoid buy/sell/hold views, target prices, sizes and allocations?

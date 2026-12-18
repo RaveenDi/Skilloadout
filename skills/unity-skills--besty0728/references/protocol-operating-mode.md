@@ -6,17 +6,18 @@ Operating mode is a **server-side permission gate**, configured in the Unity pan
 
 > The root `SKILL.md` "Target the right Editor" is the condensed version of this section. Details below.
 
-`GET /health` is answered off the main thread, never checks an expected instance (below) and has no side effects. Probe it once at the start of a session, in the same shell command as your first request so it costs no extra round trip, adding no other call to that command; when that request is a change `auto` asks you to confirm first (≥5-object batches, prefab apply, scene-level, asset-overwriting or irreversible changes), probe alone before it. Probe again only after a failure: a refused write, 409 `INSTANCE_MISMATCH`, a 503 or refused connection, or mode behaviour that surprises you. It reports:
+`GET /health` serves the latest published snapshot independently of the Unity main thread once available. It ignores expected-instance checks and has no side effects. Use `?summary=1` for routine boot handshakes, `?live=1` for a queued main-thread read (which can time out while the Editor is busy), or full `GET /health` for detailed diagnostics (queue/tick counters, package paths, background keep-alive). Probe once at the start of a session, in the same shell command as your first request to avoid another tool invocation. In `auto`, probe separately and ask the user before changes involving ≥5 objects, prefab apply, scene-level edits, asset overwrites or irreversible changes. Probe again only after a failure: a refused write, 409 `INSTANCE_MISMATCH`, a 503 or refused connection, or mode behaviour that surprises you. Both full and `?summary=1` responses report:
 
 - `currentMode` — `"approval"` / `"auto"` / `"bypass"`
 - `panelApprovalRequired` — only meaningful under Approval; selects the grant channel
-- `pendingCount` — outstanding grant requests
+- `pendingCount` / `allowlistCount` — outstanding grant requests and allowlist entries (omitted from `?summary=1` when `0`)
 - `surfaceProfile` — `full` / `guide` / `noSceneAuthoring`, see "Surface profile" below; `surfaceProfileHint` carries text only when the profile is not `full`, else null
 - `dryRunPolicy` — `off` / `highRisk` / `allWrites`, see "dryRun policy" below
-- `instanceId`, `projectName`, `port` — who is serving, see "Which Editor answered?" below
-- `mainThreadIdleMs` — milliseconds since Unity's main thread last ran the request loop. `/health` is answered off the main thread, so a fast reply with a **large** `mainThreadIdleMs` means *"the server is alive but Unity is busy"* (a long skill, an import, or a modal dialog) — not *"the server is down"*. Single/double digits is a healthy idle editor; seconds means keep waiting rather than restart. `-1` means the loop has not ticked yet. Add `?live=1` to force the request through the main-thread queue when you need strictly live values instead of a snapshot up to ~1s old.
+- `instanceId`, `projectName`, `port`, `editorFocused` — who is serving and whether the Editor window is focused, see "Which Editor answered?" below
+- `mainThreadIdleMs` — milliseconds since Unity's main thread last ran the request loop; `-1` means the loop has not ticked yet. A successful snapshot read indicates listener availability. Check this age (and full `/health` tick counters when diagnosing stalls) for main-thread progress.
 - `workflowRecoveryMode` — `true` when workflow history failed to load this session: rollback data is degraded and file-store cleanup is suspended until the history is cleared.
 - `summaryAutoTruncate`, `summaryPageSize`, `tokenLevel` — the current token-saving settings; see "Token Level" below.
+- Conditional active signals (included in `?summary=1` whenever active): `activeDesignDocs` (when detected), `unityCli` (when bound), and `domainReload` (when `restartRecommended` is `true`).
 
 ### Which Editor answered? (multi-instance)
 
@@ -59,7 +60,7 @@ Calling a hidden skill returns `SURFACE_EXCLUDED`, and the response names the do
 
 ## dryRun policy
 
-`dryRunPolicy` (on `/health`, `/permission/status` and `unity_diagnose`) says which writes must be previewed first. Only the user sets it, per project, in the UnitySkills panel; no REST call changes it.
+`dryRunPolicy` (on `/health`, `/permission/status` and `debug:diagnose`) says which writes must be previewed first. Only the user sets it, per project, in the UnitySkills panel; no REST call changes it.
 
 | Policy | Gated skills |
 |---|---|
@@ -67,7 +68,7 @@ Calling a hidden skill returns `SURFACE_EXCLUDED`, and the response names the do
 | `highRisk` | the never-in-semi writes: `Operation.Delete`, `mayTriggerReload`, `mayEnterPlayMode`, `riskLevel` high |
 | `allWrites` | every skill that is not `readOnly` |
 
-Never gated: `supportsDryRun:false` skills, skills with their own `confirmToken` step (`batch_execute`, `cleaner_delete_assets`), and, while `RequireConfirmation` is on, the high-risk skills its `CONFIRMATION_REQUIRED` challenge already covers (that challenge carries the preview). The Allowlist, the operating mode and the surface profile do not change the gated set.
+Never gated: `supportsDryRun:false` skills, skills with their own `confirmToken` step (`batch_job:execute`, `project_validate:delete_assets`), and, while `RequireConfirmation` is on, the high-risk skills its `CONFIRMATION_REQUIRED` challenge already covers (that challenge carries the preview). The Allowlist, the operating mode and the surface profile do not change the gated set.
 
 - **Token.** A valid `POST /skill/<name>?mode=dryRun` of a gated call carries `dryRunToken` right after `valid`. Execute with the same body plus `?dryRunToken=<token>`: single use, 300 s, bound to the skill and the body. Key order and whitespace do not matter; `verbose`, the paging keys and `_confirm` are ignored unless the skill declares a parameter of that name.
 - **No usable token** → `DRYRUN_REQUIRED` (HTTP 200, nothing ran). `details.dryRun` is the v2 preview, `details.dryRunToken` a fresh token, `details.reason` one of `missingToken` / `tokenUnknownOrUsed` / `tokenExpired` / `argsChanged`, and `suggestedFixes[0]` the exact re-call. "dryRun first" and "execute, then resend" both take two calls. A domain reload clears tokens; the next rejection issues a new one.
@@ -88,7 +89,9 @@ Never gated: `supportsDryRun:false` skills, skills with their own `confirmToken`
 | `maximum` | `full` | `false` | (ignored — pagination is inactive while truncation is off) |
 | `custom` | any other combination of the three source values | | |
 
-What `summaryAutoTruncate` / `summaryPageSize` actually do: in brief mode (`verbose: false`, which the Python client sends by default; a REST body without `verbose` is never truncated automatically), if a skill's response contains an array (top-level, or nested under `items` / `assets` / `objects` / `groups` / `entries`) longer than `summaryPageSize`, the response is wrapped with `isTruncated: true`, `totalCount`, `showing`, and only the first `summaryPageSize` items. Page through the rest with `pageOffset` / `pageLimit` (or pass `verbose=true` without paging keys to get everything at once). Explicit paging keys (`pageOffset` / `pageLimit`, or `offset` / `limit` on a skill that declares no parameter of that name) always page the response, whatever `verbose` says and even when `summaryAutoTruncate` is `false`. They also page a list under any other name when it is the only top-level array the skill declares in its outputs (e.g. `prefab_find_instances`' `instances`); when there is no such single list, the result carries `pagingIgnored` saying why nothing was paged.
+What `summaryAutoTruncate` / `summaryPageSize` do: in brief mode (`verbose:false`; a raw REST body omitting `verbose` is never auto-truncated), a long response array is wrapped with `isTruncated`, `totalCount`, `showing`, `nextOffset` and a page. Use the returned `nextOffset` as `pageOffset`, with `pageLimit` to bound each page. Explicit paging keys (`pageOffset` / `pageLimit`, or `offset` / `limit` when not declared by the skill) page regardless of `verbose` or auto-truncate settings. They can page the sole top-level output array under any name; otherwise `pagingIgnored` explains why.
+
+Distinguish the skill's own `truncated` from the wrapper's `isTruncated`: `truncated` means the skill's query hit its own result limit, so continue with that skill's native cursor/limit and do not claim the underlying query is complete. `isTruncated` means only the returned array page is incomplete; use `showing`/`totalCount` and `nextOffset` to continue the wrapper page. A null/missing `nextOffset` ends that response array, but does not cancel a separate native `truncated:true` condition. Native `totalMatched` describes matches found by that skill; it is not interchangeable with wrapper `totalCount`.
 
 ## Three Modes (aligned with Claude Code permission modes)
 
@@ -137,6 +140,7 @@ The Allowlist is a **user-managed** permanent whitelist of skill names, configur
 - The list is **opaque to the AI**: allowlisted skills look like normal successful calls, never returning `MODE_RESTRICTED`
 - **The AI should not call `/permission/allowlist/add` on its own initiative.** Only call it when the user has explicitly authorized a session-scoped bulk add (e.g. "把这几个 skill 加白名单方便我后面批量调"); otherwise direct the user to add entries through the panel
 - Allowlist endpoints: `GET /permission/allowlist` / `POST /permission/allowlist/add` / `POST /permission/allowlist/remove` (body `{skill}` or `{all: true}`)
+- Upgrading from standalone skill names restores equivalent grants as exact `skill:action` keys. The old `asset_import` grant becomes `asset:import` for external files. `GET /permission/allowlist` reports inactive legacy entries in `needsReview` with `legacyName` and `suggestedPermissionKeys`. The user can review those actions before choosing which to allow. Remove an inactive entry by its `legacyName`.
 
 > The previous `GrantedSkills` semantics ("after one grant the skill is permanently auto-allowed") has been removed. Grants are now single-shot. Permanent allow == Allowlist; one-shot approval == grant.
 
@@ -171,5 +175,5 @@ The REST surface is partitioned by `[UnitySkill]` `Mode` and runtime metadata. U
 
 SemiAuto (read/query/analyze) skills are directly callable in every mode and span the modules below; use `GET /skills?category=<Category>` for the exact list (write skills in the same modules stay FullAuto):
 
-- **script** (`script_read` / `script_list` / `script_get_info` / `script_find_in_file` / `script_get_compile_feedback`) · **perception** (`scene_analyze` / `scene_context` / `scene_health_check` / `scene_find_hotspots` / `project_stack_detect` — the module is named perception but its skills carry the `scene_*` prefix) · **scene** (`scene_get_info` / `scene_get_hierarchy` / `scene_get_loaded` / `scene_find_objects`) · **editor** (`editor_get_context` / `editor_get_state` / `editor_get_selection` / `editor_get_tags` / `editor_get_layers`) · **asset** (`asset_find` / `asset_get_info`) · **workflow** (`workflow_list` / `workflow_session_*` / `workflow_plan` — prefer workflow & batch helpers for planning/preview/jobs/rollback) · **debug + console** (`debug_check_compilation` / `debug_get_errors` / `debug_get_system_info` / `debug_get_memory_info` / `debug_get_logs` / `console_get_logs`)
+- **script** (`script:read` / `script:list` / `script:info` / `script:analyze`) · **perception** (`scene_query:analyze` / `scene_query:context` / `scene_query:health_check` / `scene_query:hotspots` / `scene_query:stack_detect` / `scene_query:find`) · **scene** (`scene:get_info` / `scene:get_hierarchy` / `scene:list`) · **editor** (`editor:context` / `editor:get_state` / `editor:selection` / `editor:tags` / `editor:layers`) · **asset** (`asset:find` / `asset:get_info`) · **workflow** (`workflow:list` / `workflow:session_list` / `workflow:status` / `workflow:plan`) · **debug + console** (`debug:compile_check` / `console:get_errors` / `debug:system_info` / `profiler:system_memory` / `debug:get_logs` / `console:get_logs`)
 - plus most modules' own info / list / get / find skills. **Advisory**: `30` docs-only modules (design guides, `manual-*`, `unity-cli`; no REST skills) — see the module index in `skills/INDEX.md`.

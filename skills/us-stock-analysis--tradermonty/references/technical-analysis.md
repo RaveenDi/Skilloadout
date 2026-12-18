@@ -44,7 +44,7 @@
 **ATR (Average True Range)**
 - Measures volatility
 - Higher ATR = higher volatility
-- Used for stop-loss placement
+- Used to gauge typical price swings
 
 ### Volume Indicators
 
@@ -90,4 +90,4 @@
 5. **Look for divergences** (price vs indicators)
 6. **Assess volume** (confirms trend strength)
 7. **Identify chart patterns**
-8. **Determine risk/reward ratio**
+8. **Identify the levels that would invalidate the current trend and what to monitor**

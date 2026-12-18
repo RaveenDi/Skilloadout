@@ -1,13 +1,22 @@
 ---
 name: us-stock-analysis
-description: Comprehensive US stock analysis including fundamental analysis (financial metrics, business quality, valuation), technical analysis (indicators, chart patterns, support/resistance), stock comparisons, and investment report generation. Use when user requests analysis of US stock tickers (e.g., "analyze AAPL", "compare TSLA vs NVDA", "give me a report on Microsoft"), evaluation of financial metrics, technical chart analysis, or investment recommendations for American stocks.
+description: Comprehensive US stock research including fundamental analysis (financial metrics, business quality, valuation range), technical analysis (indicators, chart patterns, support/resistance), stock comparisons, and research report generation with bull, base and bear scenarios. Use when user requests analysis of US stock tickers (e.g., "analyze AAPL", "compare TSLA vs NVDA", "give me a report on Microsoft"), evaluation of financial metrics, or technical chart analysis for American stocks. Produces general research, not personalized investment advice.
 ---
 
 # US Stock Analysis
 
 ## Overview
 
-Perform comprehensive analysis of US stocks covering fundamental analysis (financials, business quality, valuation), technical analysis (indicators, trends, patterns), peer comparisons, and generate detailed investment reports. Fetch real-time market data via web search tools and apply structured analytical frameworks.
+Perform comprehensive research on US stocks covering fundamental analysis (financials, business quality, valuation), technical analysis (indicators, trends, patterns), peer comparisons, and detailed research reports. Fetch current market data via web search tools and apply structured analytical frameworks.
+
+The output is general research. It lays out scenarios, a valuation range with stated assumptions, risks and what to monitor. It never states a rating, a target price, a position size or an allocation.
+
+## Prerequisites
+
+- **API keys:** None required.
+- **Tools:** Web search tools must be available; the skill fetches current market data with them.
+- **Data:** The user provides the ticker or question, and may add their own data such as fundamentals or chart images.
+- **Python:** No executable scripts.
 
 ## Data Sources
 
@@ -17,7 +26,7 @@ Always use web search tools to gather current market data:
 1. **Current stock price and trading data** (price, volume, 52-week range)
 2. **Financial statements** (income statement, balance sheet, cash flow)
 3. **Key metrics** (P/E, EPS, revenue, margins, debt ratios)
-4. **Analyst ratings and price targets**
+4. **Published analyst ratings and price targets** (report them as third-party views with source and date; do not adopt them as your own view)
 5. **Recent news and developments**
 6. **Peer/competitor data** (for comparisons)
 7. **Technical data** (moving averages, RSI, MACD when available)
@@ -86,7 +95,7 @@ This skill supports four types of analysis. Determine which type(s) the user nee
    - Calculate key ratios (P/E, PEG, P/B, EV/EBITDA)
    - Compare to historical averages
    - Compare to peer group
-   - Estimate fair value range
+   - Estimate a valuation range and state the assumptions behind it
 
 6. **Identify risks:**
    - Company-specific risks
@@ -104,7 +113,7 @@ This skill supports four types of analysis. Determine which type(s) the user nee
 
 ### 3. Technical Analysis
 
-**When to Use:** User asks for technical analysis, chart patterns, or trading signals
+**When to Use:** User asks for technical analysis, chart patterns, or indicator signals
 
 **Steps:**
 1. **Gather technical data:**
@@ -137,18 +146,18 @@ This skill supports four types of analysis. Determine which type(s) the user nee
 7. **Generate technical outlook:**
    - Current trend assessment
    - Key levels to watch
-   - Risk/reward analysis
+   - Levels that would invalidate the current technical picture
    - Short and medium-term outlook
 
 **Interpretation Guidelines:**
 - Confirm signals with multiple indicators
 - Consider volume for validation
 - Note divergences between price and indicators
-- Always identify risk levels (stop-loss)
+- Always identify the levels where the technical picture would be invalidated
 
-### 4. Comprehensive Investment Report
+### 4. Comprehensive Research Report
 
-**When to Use:** User asks for detailed report, investment recommendation, or complete analysis
+**When to Use:** User asks for a detailed report or complete analysis
 
 **Steps:**
 1. **Perform data gathering** (as in Basic Info)
@@ -161,27 +170,26 @@ This skill supports four types of analysis. Determine which type(s) the user nee
 
 5. **Synthesize findings:**
    - Integrate fundamental and technical insights
-   - Develop bull and bear cases
-   - Assess risk/reward
+   - Develop bull, base and bear scenarios, each with its key drivers
+   - Compare the scenarios and note which evidence would favor each
 
-6. **Generate recommendation:**
-   - Buy/Hold/Sell rating
-   - Target price with timeframe
-   - Conviction level
-   - Entry strategy
+6. **Frame the outlook without a recommendation:**
+   - Valuation range with the assumptions behind it
+   - Key risks
+   - What to monitor, and the signals that would move the picture toward the bull or the bear scenario
 
 7. **Create formatted report** following template structure
 
 **Report Must Include:**
-- Executive summary with recommendation
+- Executive summary with the scenario overview
 - Company overview
-- Investment thesis (bull and bear cases)
+- Scenario analysis (bull, base and bear cases with key drivers)
 - Fundamental analysis section
 - Technical analysis section
 - Valuation analysis
 - Risk assessment
 - Catalysts and timeline
-- Conclusion
+- What to monitor and conclusion
 
 ## Stock Comparison Analysis
 
@@ -209,13 +217,13 @@ This skill supports four types of analysis. Determine which type(s) the user nee
 5. **Technical comparison:**
    - Relative strength
    - Momentum comparison
-   - Which is in better technical position
+   - How the technical positions differ
 
-6. **Generate recommendation:**
-   - Which stock is more attractive and why
-   - Consider both fundamental and technical factors
-   - Portfolio allocation suggestion
-   - Risk-adjusted return assessment
+6. **Summarize the trade-offs:**
+   - The dimensions on which each company screens stronger, with the data behind it
+   - How the bull, base and bear scenarios differ between the companies
+   - Risk comparison based on measured metrics
+   - Do not rank the stocks as buys and do not suggest an allocation
 
 **Output Format:** Follow "Comparison Report Structure" in references/report-template.md
 
@@ -226,7 +234,7 @@ This skill supports four types of analysis. Determine which type(s) the user nee
 - Bold key metrics and findings
 - Include data sources and dates
 - Quantify whenever possible
-- Present both bull and bear perspectives
+- Present bull, base and bear perspectives
 - Be clear about assumptions and uncertainties
 
 **Formatting:**
@@ -235,7 +243,7 @@ This skill supports four types of analysis. Determine which type(s) the user nee
 - **Bullet points** for lists, factors, risks
 - **Bold text** for key findings, important metrics
 - **Percentages** for growth rates, returns, margins
-- **Currency** formatted consistently ($B for billions, $M for millions)
+- **Currency** formatted consistently (for example USD 1.2B for billions, USD 350M for millions)
 
 **Tone:**
 - Objective and balanced
@@ -286,9 +294,9 @@ Load these references as needed during analysis:
 **Comprehensive:**
 - "Complete analysis of Microsoft"
 - "Give me a full report on AAPL"
-- "Should I invest in Tesla? Give me detailed analysis"
+- "What do Tesla's financials, valuation range and key risks look like? Give me a detailed analysis"
 
 **Comparison:**
 - "Compare AAPL vs MSFT"
-- "Tesla vs Nvidia - which is better?"
+- "Compare Tesla and Nvidia on growth, margins and valuation"
 - "Analyze Meta vs Google"

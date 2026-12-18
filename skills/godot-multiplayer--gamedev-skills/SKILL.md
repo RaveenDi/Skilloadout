@@ -1,7 +1,7 @@
 ---
 name: godot-multiplayer
 description: >
-  Godot 4.7 high-level multiplayer: ENet host and join, @rpc with rpc_id(), MultiplayerSpawner and
+  Godot 4 high-level multiplayer: ENet host and join, @rpc with rpc_id(), MultiplayerSpawner and
   MultiplayerSynchronizer, with a two-instance headless test. Use for online or LAN co-op in
   Godot, or a rejected RPC, spawned nodes missing on clients, or state that does not sync. Not for
   Roblox (`roblox-networking`), server exports (`godot-export`) or local split-screen
@@ -11,7 +11,7 @@ description: >
 # Godot Multiplayer (4.x high-level)
 
 Connect peers, call functions remotely with `@rpc`, assign authority, and replicate state
-with `MultiplayerSpawner`/`MultiplayerSynchronizer`. Targets **Godot 4.7** with ENet (see
+with `MultiplayerSpawner`/`MultiplayerSynchronizer`. Targets **Godot 4.8** with ENet (see
 Version notes). Treat all client input as untrusted; keep the server authoritative.
 
 ## When to use
@@ -58,10 +58,10 @@ work (`PacketPeer`); HTTP requests; Roblox → `roblox-networking`; persistence 
    ```
 
    Pass means both logs show the handshake prints and no error lines (RPC "not allowed",
-   checksum and "Node not found" errors all print as `ERROR:`). With no Godot binary
-   (`godot`, `godot4` or `$GODOT_BIN`), ask the user to run these lines and paste both
-   logs. Gameplay feel still needs a human: ask the user to start two or more windows
-   (editor menu Debug > Customize Run Instances...) and report what desyncs.
+   checksum and "Node not found" errors all print as `ERROR:`). Exercise a replicated
+   action and compare the object ID and last acknowledged state in both logs. Try
+   a late join. Debug > Customize Run Instances can show a visual desync. Distinguish
+   static checks, a handshake and synchronized play in the report.
 
 ## Patterns
 
@@ -218,14 +218,17 @@ func _ready() -> void:
 
 ## Version notes
 
-Last verified: 2026-11-30 against Godot 4.7.2-stable (released 2026-08-18).
+Last verified: 2026-12-16 against Godot 4.8-stable: the notes below match the 4.8 class
+reference and `multiplayer_spawner.cpp`, and its GDScript snippets were compile-checked on a 4.8 headless binary,
+with errors only for names your project supplies (API cheat sheets were checked name by name
+against the 4.8 class reference).
 
 - `SceneReplicationConfig.property_set_sync`/`property_set_watch` are deprecated; use
   `property_set_replication_mode()`.
 - `MultiplayerSynchronizer.public_visibility` defaults to `true`; `MultiplayerSpawner.spawn()`
   errors without a `spawn_function`.
 
-Sources: [SceneReplicationConfig @ 4.7.2-stable](https://github.com/godotengine/godot/blob/4.7.2-stable/modules/multiplayer/doc_classes/SceneReplicationConfig.xml),
-[ENetMultiplayerPeer @ 4.7.2-stable](https://github.com/godotengine/godot/blob/4.7.2-stable/modules/enet/doc_classes/ENetMultiplayerPeer.xml),
-[OS.get_cmdline_user_args @ 4.7.2-stable](https://github.com/godotengine/godot/blob/4.7.2-stable/doc/classes/OS.xml),
+Sources: [SceneReplicationConfig @ 4.8-stable](https://github.com/godotengine/godot/blob/4.8-stable/modules/multiplayer/doc_classes/SceneReplicationConfig.xml),
+[ENetMultiplayerPeer @ 4.8-stable](https://github.com/godotengine/godot/blob/4.8-stable/modules/enet/doc_classes/ENetMultiplayerPeer.xml),
+[OS.get_cmdline_user_args @ 4.8-stable](https://github.com/godotengine/godot/blob/4.8-stable/doc/classes/OS.xml),
 [High-level multiplayer](https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html).

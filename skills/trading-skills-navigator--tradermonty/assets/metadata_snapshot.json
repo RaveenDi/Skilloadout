@@ -41,6 +41,36 @@
       "timeframe": "daily"
     },
     {
+      "category": "market-regime",
+      "difficulty": "advanced",
+      "display_name": "Breakout Breadth Analyzer",
+      "id": "breakout-breadth-analyzer",
+      "integrations": [
+        {
+          "id": "csv_input",
+          "requirement": "optional",
+          "type": "local_file"
+        },
+        {
+          "id": "local_calculation",
+          "requirement": "not_required",
+          "type": "calculation"
+        },
+        {
+          "id": "fmp",
+          "requirement": "optional",
+          "type": "market_data"
+        }
+      ],
+      "operational_role": {
+        "rationale": "Computes a market-wide breakout success-rate reading on demand from supplied events, daily bars, or a fetched universe.",
+        "type": "standalone"
+      },
+      "status": "experimental",
+      "summary": "Measure how often recent US-stock 63-session high breakouts kept a gain after costs five sessions later, pooled over 20 sessions, with point-in-time data checks.",
+      "timeframe": "daily"
+    },
+    {
       "category": "swing-opportunity",
       "difficulty": "intermediate",
       "display_name": "Breakout Trade Planner",
@@ -117,6 +147,25 @@
       "timeframe": "weekly"
     },
     {
+      "category": "strategy-research",
+      "difficulty": "advanced",
+      "display_name": "Cross-Sectional Edge Miner",
+      "id": "cross-sectional-edge-miner",
+      "integrations": [
+        {
+          "id": "csv_input",
+          "requirement": "required",
+          "type": "local_file"
+        }
+      ],
+      "operational_role": {
+        "type": "research_only"
+      },
+      "status": "experimental",
+      "summary": "Compare three equity signals with momentum on matched historical cohorts using rank IC, quintiles, next-open returns, costs and overlap-aware intervals.",
+      "timeframe": "research"
+    },
+    {
       "category": "market-regime",
       "difficulty": "intermediate",
       "display_name": "Crypto Regime Analyzer",
@@ -163,7 +212,7 @@
         "type": "standalone"
       },
       "status": "production",
-      "summary": "Validate data quality in market analysis documents and blog articles before publication.",
+      "summary": "Validate data quality in market analysis documents and blog articles before publication, and check point-in-time equity research panels offline before edge mining.",
       "timeframe": "event-driven"
     },
     {
@@ -471,6 +520,25 @@
       "timeframe": "research"
     },
     {
+      "category": "strategy-research",
+      "difficulty": "advanced",
+      "display_name": "Event Edge Miner",
+      "id": "event-edge-miner",
+      "integrations": [
+        {
+          "id": "csv_input",
+          "requirement": "required",
+          "type": "local_file"
+        }
+      ],
+      "operational_role": {
+        "type": "research_only"
+      },
+      "status": "experimental",
+      "summary": "Compare earnings surprises and initial price reactions with industry peers across four horizons using pre-release consensus, busy-day splits and delayed entries.",
+      "timeframe": "research"
+    },
+    {
       "category": "trade-planning",
       "difficulty": "intermediate",
       "display_name": "Exit Manager",
@@ -508,6 +576,30 @@
       "status": "production",
       "summary": "Generate a one-page Market Posture summary with net exposure ceiling, growth-vs-value bias, participation breadth, and new-entry-allowed vs cash-priority recommendation by integrating signals from breadth, regime, and flow analysis skills.",
       "timeframe": "daily"
+    },
+    {
+      "category": "advanced-satellite",
+      "difficulty": "advanced",
+      "display_name": "Failed Rally Screener",
+      "id": "failed-rally-screener",
+      "integrations": [
+        {
+          "id": "csv_input",
+          "requirement": "optional",
+          "type": "local_file"
+        },
+        {
+          "id": "fmp",
+          "requirement": "optional",
+          "type": "market_data"
+        }
+      ],
+      "operational_role": {
+        "type": "research_only"
+      },
+      "status": "experimental",
+      "summary": "Track US stocks and ETFs after a heated weekly run-up and correction, flag failed rebounds, and record daily and weekly 20-period SMA breakdowns on completed bars.",
+      "timeframe": "weekly"
     },
     {
       "category": "swing-opportunity",
@@ -1011,6 +1103,54 @@
     {
       "category": "strategy-research",
       "difficulty": "advanced",
+      "display_name": "Quant Method Selector",
+      "id": "quant-method-selector",
+      "integrations": [],
+      "operational_role": {
+        "type": "research_only"
+      },
+      "status": "experimental",
+      "summary": "Select statistical, feature-analysis, machine-learning, and validation methods for trading research, with explicit baselines and implementation handoffs.",
+      "timeframe": "research"
+    },
+    {
+      "category": "swing-opportunity",
+      "difficulty": "intermediate",
+      "display_name": "Relative Strength Ranker",
+      "id": "relative-strength-ranker",
+      "integrations": [
+        {
+          "id": "snapshot_json",
+          "requirement": "required",
+          "type": "local_file"
+        },
+        {
+          "id": "local_calculation",
+          "requirement": "not_required",
+          "type": "calculation"
+        },
+        {
+          "id": "fmp",
+          "requirement": "optional",
+          "type": "market_data"
+        },
+        {
+          "id": "fmp_mcp",
+          "requirement": "optional",
+          "type": "mcp"
+        }
+      ],
+      "operational_role": {
+        "rationale": "Ranks an explicitly dated complete universe on demand before optional setup screening.",
+        "type": "standalone"
+      },
+      "status": "beta",
+      "summary": "Rank a declared US-stock universe using dated adjusted prices, actual cross-sectional percentiles, and auditable coverage.",
+      "timeframe": "research"
+    },
+    {
+      "category": "strategy-research",
+      "difficulty": "advanced",
       "display_name": "Residual Edge Analyzer",
       "id": "residual-edge-analyzer",
       "integrations": [
@@ -1468,6 +1608,30 @@
       },
       "status": "production",
       "summary": "Recommend the right workflow, skillset, API profile, and setup path from a natural-language trading goal.",
+      "timeframe": "research"
+    },
+    {
+      "category": "strategy-research",
+      "difficulty": "advanced",
+      "display_name": "Trading Strategy Auditor",
+      "id": "trading-strategy-auditor",
+      "integrations": [
+        {
+          "id": "local_calculation",
+          "requirement": "not_required",
+          "type": "calculation"
+        },
+        {
+          "id": "csv_input",
+          "requirement": "required",
+          "type": "local_file"
+        }
+      ],
+      "operational_role": {
+        "type": "research_only"
+      },
+      "status": "beta",
+      "summary": "Audit a completed backtest by binding evidence files to the run, recomputing metrics from dated series, and ending with one research disposition; never authorizes live trading.",
       "timeframe": "research"
     },
     {

@@ -2,7 +2,7 @@
 
 - **Item:** Media Use (`media-use`)
 - **Original source:** https://github.com/heygen-com/hyperframes/tree/main/skills/media-use
-- **Repository:** https://github.com/heygen-com/hyperframes @ `bf4ce935e624`
+- **Repository:** https://github.com/heygen-com/hyperframes @ `625d0f90390b`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

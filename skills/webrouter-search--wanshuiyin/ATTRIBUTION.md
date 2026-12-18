@@ -1,0 +1,9 @@
+# Attribution
+
+- **Item:** Webrouter Search (`webrouter-search`)
+- **Original source:** https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/main/skills/skills-codex/webrouter-search
+- **Repository:** https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep @ `cc50a8d9471d`
+- **License:** MIT (resolved via repo-file)
+
+Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.
+

@@ -2,7 +2,7 @@
 
 - **Item:** Add Whatsapp Cloud (`add-whatsapp-cloud`)
 - **Original source:** https://github.com/nanocoai/nanoclaw/tree/main/.claude/skills/add-whatsapp-cloud
-- **Repository:** https://github.com/nanocoai/nanoclaw @ `5867425df122`
+- **Repository:** https://github.com/nanocoai/nanoclaw @ `9acb292ed3e7`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

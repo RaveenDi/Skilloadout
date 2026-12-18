@@ -2,7 +2,7 @@
 
 - **Item:** Evolve (`evolve`)
 - **Original source:** https://github.com/Q00/ouroboros/tree/main/skills/evolve
-- **Repository:** https://github.com/Q00/ouroboros @ `0a73acfb9643`
+- **Repository:** https://github.com/Q00/ouroboros @ `962a8cc9c960`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

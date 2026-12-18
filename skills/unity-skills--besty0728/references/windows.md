@@ -1,6 +1,12 @@
-# Windows shells: PowerShell and Git Bash
+# Windows background operation, PowerShell and Git Bash
 
-The REST API is the same on every OS; only the client shell changes. This page gives the root doc's calls in PowerShell and lists the traps that silently break them.
+## Keeping Unity in the background
+
+Leave the Unity window restored. It can be unfocused or fully covered by other windows. When `/health?summary=1` reports `editorMinimized:true`, restore the window before capturing the Game View or a filmstrip. Windows can suspend the rendering surface while it is minimized to the taskbar. For offscreen rendering, use a camera with `source="camera"`. Window capture needs a live window surface.
+
+The server posts a Win32 `WM_NULL` message to wake the Editor without taking focus. With background keep-alive enabled in Settings, Windows 11 is asked to honor timer resolution requests even under occlusion and to disable execution-speed throttling. If the combined request fails, UnitySkills retries execution speed alone for Windows 10 (1709+). Older systems can still prevent idle sleep during active work. See [Microsoft's process power controls](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-setprocessinformation).
+
+External script edits silently set `pendingScriptChanges:true` without interrupting multi-file edits. Call `asset:refresh` once after all edits finish and poll its `waitUrl` (or, if a dependent skill returns `503 COMPILING`, poll `details.waitUrl` and retry on the same instance). If `assemblyReloadLocked` stays true, check for an Editor extension holding an assembly reload lock. See [compilation proof and recovery](protocol-observability.md#compilation-proof-and-recovery).
 
 ## Which shell you are in
 
@@ -33,21 +39,21 @@ Invoke-RestMethod "$u/health"   # currentMode, surfaceProfile, dryRunPolicy, ins
 One call, targeting by `name` (or the exact `path` / `entityId`):
 
 ```powershell
-Invoke-Skill "/skill/gameobject_set_transform$q" @{ name = 'Crate'; posX = 4; posY = 1.5; posZ = -2 }
+Invoke-Skill "/skill/gameobject$q" @{ action = 'set_transform'; name = 'Crate'; posX = 4; posY = 1.5; posZ = -2 }
 ```
 
-DryRun first (deletes: `operation` has `Delete`, i.e. any `*_delete*` / `*_remove*`, asset or folder cleanup; every `mayTriggerReload` skill except the script writes `script_create` / `script_append` / `script_replace`, which execute directly; non-transactional multi-step batches; approval mode or a `dryRunPolicy`; or when unsure; see the root doc):
+DryRun first (deletes: `operation` has `Delete`, including `gameobject:delete` / `component:remove`, asset or folder cleanup; every `mayTriggerReload` skill except the script writes `script:create` / `script:append` / `script:replace`, which execute directly; non-transactional multi-step writes; approval mode or a `dryRunPolicy`; or when unsure; see the root doc):
 
 ```powershell
-Invoke-Skill "/skill/gameobject_delete$q&mode=dryRun&wire=v2" @{ name = 'Crate' }
+Invoke-Skill "/skill/gameobject$q&mode=dryRun&wire=v2" @{ action = 'delete'; name = 'Crate' }
 ```
 
 Batch, up to 50 steps in one request; `@{ '$ref' = '$0.entityId' }` reads step 0's result. `-Depth` must cover `steps` > step > `args` (the default 2 silently flattens it):
 
 ```powershell
 $steps = @{ steps = @(
-    @{ skill = 'gameobject_create'; args = @{ name = 'Rig' } },
-    @{ skill = 'component_add'; args = @{ entityId = @{ '$ref' = '$0.entityId' }; componentType = 'Rigidbody' } }
+    @{ skill = 'gameobject'; args = @{ action = 'create'; name = 'Rig' } },
+    @{ skill = 'component'; args = @{ action = 'add'; entityId = @{ '$ref' = '$0.entityId' }; componentType = 'Rigidbody' } }
 ) }
 Invoke-Skill "/skills/batch$q" $steps
 ```
@@ -61,8 +67,8 @@ $source = @'
 using UnityEngine;
 public class Spin : MonoBehaviour { public float speed = 9f; void Update() { transform.Rotate(0, speed * Time.deltaTime, 0); } }
 '@
-$body = @{ scriptName = 'Spin'; content = $source }
-$r = Invoke-Skill "/skill/script_create$q" $body
+$body = @{ action = 'create'; scriptName = 'Spin'; content = $source }
+$r = Invoke-Skill "/skill/script$q" $body
 $wait = $r.result.waitUrl
 if ($wait) {
     for ($i = 0; $i -lt 30; $i++) {
@@ -73,15 +79,15 @@ if ($wait) {
 }
 ```
 
-For a `.cs` you wrote with your own file tools, run `Invoke-Skill "/skill/asset_refresh$q" '{}'` and wait on its `waitUrl` the same way when `compileTriggered` is true.
+After editing C# files via PowerShell, Git Bash or external file tools, call `Invoke-Skill "/skill/asset$q" @{ action = 'refresh' }` once (add `forceRecompile = $true` only when timestamps did not change) and follow its `waitUrl` as above so Unity compiles and reloads once in the background. Check `resultData.compilation` for the outcome.
 
 Responses are objects: read `$r.status`, `$r.errorCode`, `$r.suggestedFixes` directly instead of piping through `ConvertFrom-Json`.
 
 ## Python CLI with a parameter file
 
 ```powershell
-Set-Content -Path params.json -Value '{"name":"Crate","primitiveType":"Cube"}' -Encoding UTF8
-python unity_skills.py --params-file params.json gameobject_create
+Set-Content -Path params.json -Value '{"action":"create","name":"Crate","primitiveType":"Cube"}' -Encoding UTF8
+python unity_skills.py --params-file params.json gameobject
 ```
 
 `key=value` arguments after the skill name override keys from the file.

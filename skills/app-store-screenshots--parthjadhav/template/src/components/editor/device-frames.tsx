@@ -17,7 +17,7 @@ type FrameComponent = React.ComponentType<FrameProps>;
 function Phone({ src, style, hideEmpty }: FrameProps) {
   const resolved = img(src);
   return (
-    <div style={{ position: "relative", aspectRatio: FRAME_ASPECT.iphone, ...style }}>
+    <div data-export-frame="" style={{ position: "relative", aspectRatio: FRAME_ASPECT.iphone, ...style }}>
       {/* The screen layer covers the bezel's centre, so the exporter checks the
           whole mockup (its visible bezel) rather than its hidden middle. */}
       <img
@@ -51,6 +51,19 @@ function Phone({ src, style, hideEmpty }: FrameProps) {
           <EmptySlot />
         )}
       </div>
+    </div>
+  );
+}
+
+// Show spatial captures directly, without a hardware bezel.
+function Capture({ src, style, hideEmpty }: FrameProps) {
+  const resolved = img(src);
+  return (
+    <div style={{ ...style, overflow: "hidden", background: "#121214", borderRadius: "2.5% / 4%",
+      boxShadow: "0 18px 60px rgba(0,0,0,.22)" }}>
+      {resolved ? (
+        <img src={resolved} alt="" draggable={false} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+      ) : hideEmpty ? null : <EmptySlot />}
     </div>
   );
 }
@@ -100,7 +113,7 @@ function AndroidPhone({ src, style, hideEmpty }: FrameProps) {
             <img
               src={resolved}
               alt=""
-              style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+              style={{ display: "block", width: "100%", height: "100%", objectFit: "contain", objectPosition: "center" }}
               draggable={false}
             />
           ) : hideEmpty ? null : (
@@ -156,7 +169,7 @@ function AndroidTabletP({ src, style, hideEmpty }: FrameProps) {
             <img
               src={resolved}
               alt=""
-              style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+              style={{ display: "block", width: "100%", height: "100%", objectFit: "contain", objectPosition: "center" }}
               draggable={false}
             />
           ) : hideEmpty ? null : (
@@ -212,7 +225,7 @@ function AndroidTabletL({ src, style, hideEmpty }: FrameProps) {
             <img
               src={resolved}
               alt=""
-              style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+              style={{ display: "block", width: "100%", height: "100%", objectFit: "contain", objectPosition: "center" }}
               draggable={false}
             />
           ) : hideEmpty ? null : (
@@ -371,7 +384,7 @@ function BezelFrame({ device, src, style, hideEmpty }: FrameProps & { device: De
         justifyContent: "center",
       }}
     >
-      <div style={{ position: "relative", width: `min(100cqw, calc(100cqh * ${g.aspect}))`, aspectRatio: `${g.aspect}` }}>
+      <div data-export-frame={g.image ? "" : undefined} style={{ position: "relative", width: `min(100cqw, calc(100cqh * ${g.aspect}))`, aspectRatio: `${g.aspect}` }}>
         {!g.image && (
           <div
             style={{
@@ -484,6 +497,7 @@ const TABLET_FRAMES: Record<Orientation, FrameComponent> = { portrait: AndroidTa
 const BUILT_IN_FRAMES: Record<Exclude<Device, DuoDevice>, FrameComponent | Record<Orientation, FrameComponent>> = {
   iphone: Phone,
   ipad: IPad,
+  visionos: Capture,
   tvos: AppleTV,
   watchos: AppleWatch,
   carplay: CarPlayScreen,
@@ -532,7 +546,7 @@ function EmptySlot() {
           boxSizing: "border-box",
         }}
       >
-        Drop a screenshot here
+        Choose a screenshot in settings
       </div>
     </div>
   );

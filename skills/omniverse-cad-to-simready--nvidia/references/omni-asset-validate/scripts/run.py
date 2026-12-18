@@ -1,0 +1,317 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass, field
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from typing import Any, Sequence
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "shared"))
+
+from script_utils import (
+    ASSET_VALIDATOR_MISSING,
+    emit_json_report,
+    flatten_asset_validation_issues,
+    resolve_asset_validator_command,
+    subprocess_output,
+    tail_text,
+)
+
+from preflight_manifest import preflight_required, preflight_status_check
+
+
+SKILL = "omni-asset-validate"
+TOOL = "nvidia_usd_validate"
+NEXT_STEP = "omni-asset-validate-geometry"
+SEVERITIES = ("ERROR", "FAILURE", "WARNING", "INFO")
+
+
+@dataclass(frozen=True)
+class AssetValidatorIssue:
+    rule: str
+    severity: str
+    message: str
+    location: str | None = None
+    requirement: str | None = None
+    suggestion: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "rule": self.rule,
+            "severity": self.severity,
+            "message": self.message,
+            "location": self.location,
+            "requirement": self.requirement,
+            "suggestion": self.suggestion,
+        }
+
+
+@dataclass(frozen=True)
+class AssetValidatorReport:
+    asset_path: str
+    validator_skill: str
+    validator_tool: str
+    passed: bool
+    status: str
+    command: list[str]
+    categories: list[str]
+    rules: list[str]
+    issue_counts: dict[str, int]
+    issues: list[AssetValidatorIssue]
+    warnings: list[str] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
+    next_step: str = NEXT_STEP
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "asset_path": self.asset_path,
+            "validator_skill": self.validator_skill,
+            "validator_tool": self.validator_tool,
+            "passed": self.passed,
+            "status": self.status,
+            "command": self.command,
+            "categories": self.categories,
+            "rules": self.rules,
+            "issue_counts": self.issue_counts,
+            "issues": [issue.to_dict() for issue in self.issues],
+            "warnings": self.warnings,
+            "errors": self.errors,
+            "next_step": self.next_step,
+        }
+
+    def to_json(self) -> str:
+        return json.dumps(self.to_dict(), indent=2, sort_keys=True) + "\n"
+
+    def to_markdown(self) -> str:
+        lines = [
+            "# Asset Validator Report",
+            "",
+            f"- Asset: `{self.asset_path}`",
+            f"- Validator skill: `{self.validator_skill}`",
+            f"- Validator tool: `{self.validator_tool}`",
+            f"- Passed: `{self.passed}`",
+            f"- Status: `{self.status}`",
+            f"- Next step: `{self.next_step}`",
+            "",
+            "## Issue Counts",
+            "",
+        ]
+        for severity in SEVERITIES:
+            lines.append(f"- `{severity}`: {self.issue_counts.get(severity, 0)}")
+        lines.extend(["", "## Issues", ""])
+        for issue in self.issues:
+            lines.append(f"- `{issue.severity}` `{issue.rule}`: {issue.message}")
+        if not self.issues:
+            lines.append("- None")
+        lines.extend(["", "## Errors", ""])
+        lines.extend(f"- {error}" for error in self.errors)
+        if not self.errors:
+            lines.append("- None")
+        lines.extend(["", "## Warnings", ""])
+        lines.extend(f"- {warning}" for warning in self.warnings)
+        if not self.warnings:
+            lines.append("- None")
+        lines.append("")
+        return "\n".join(lines)
+
+
+def dependency_blocked_report(
+    asset_path: Path,
+    command: list[str],
+    categories: Sequence[str],
+    rules: Sequence[str],
+    next_step: str,
+) -> AssetValidatorReport:
+    error = ASSET_VALIDATOR_MISSING
+    return AssetValidatorReport(
+        asset_path=str(asset_path),
+        validator_skill=SKILL,
+        validator_tool=TOOL,
+        passed=False,
+        status="BLOCKED",
+        command=command,
+        categories=list(categories),
+        rules=list(rules),
+        issue_counts={severity: 0 for severity in SEVERITIES},
+        issues=[],
+        warnings=[],
+        errors=[error],
+        next_step=next_step,
+    )
+
+
+def flatten_issues(payload: dict[str, Any]) -> list[AssetValidatorIssue]:
+    return [AssetValidatorIssue(**issue) for issue in flatten_asset_validation_issues(payload)]
+
+
+def validate_with_asset_validator(
+    asset_path: Path,
+    *,
+    categories: Sequence[str] | None = None,
+    rules: Sequence[str] | None = None,
+    init_rules: bool = True,
+    variants: bool = True,
+    timeout: int = 120,
+    next_step: str = NEXT_STEP,
+) -> AssetValidatorReport:
+    asset_path = asset_path.resolve()
+    categories = list(categories or [])
+    rules = list(rules or [])
+    if preflight_required():
+        preflight_check = preflight_status_check(SKILL, "asset_validator")
+        if not preflight_check["passed"]:
+            return AssetValidatorReport(
+                asset_path=str(asset_path),
+                validator_skill=SKILL,
+                validator_tool=TOOL,
+                passed=False,
+                status="BLOCKED",
+                command=[TOOL],
+                categories=categories,
+                rules=rules,
+                issue_counts={severity: 0 for severity in SEVERITIES},
+                issues=[],
+                warnings=[],
+                errors=[preflight_check["message"]],
+                next_step=next_step,
+            )
+    command = [TOOL]
+    for category in categories:
+        command.extend(["--category", category])
+    for rule in rules:
+        command.extend(["--rule", rule])
+    if not init_rules:
+        command.append("--no-init-rules")
+    if not variants:
+        command.append("--no-variants")
+
+    command_base, fallback_warnings, validator_tool = resolve_asset_validator_command()
+    if command_base is None:
+        return dependency_blocked_report(asset_path, command, categories, rules, next_step)
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        output_path = Path(tmpdir) / "asset-validator-report.json"
+        run_command = [*command_base, *command[1:], "--json-output", str(output_path), str(asset_path)]
+        try:
+            completed = subprocess.run(run_command, capture_output=True, text=True, timeout=timeout, check=False)
+        except subprocess.TimeoutExpired as exc:
+            return AssetValidatorReport(
+                asset_path=str(asset_path),
+                validator_skill=SKILL,
+                validator_tool=validator_tool,
+                passed=False,
+                status="TIMEOUT",
+                command=run_command,
+                categories=categories,
+                rules=rules,
+                issue_counts={severity: 0 for severity in SEVERITIES},
+                issues=[],
+                warnings=fallback_warnings,
+                errors=[_timeout_error(validator_tool, timeout, exc)],
+                next_step=next_step,
+            )
+        try:
+            payload = json.loads(output_path.read_text(encoding="utf-8"))
+            if not isinstance(payload, dict):
+                raise ValueError("expected a JSON object")
+        except (OSError, ValueError, RecursionError) as exc:
+            return AssetValidatorReport(
+                asset_path=str(asset_path),
+                validator_skill=SKILL,
+                validator_tool=TOOL,
+                passed=False,
+                status="ERROR",
+                command=run_command,
+                categories=categories,
+                rules=rules,
+                issue_counts={severity: 0 for severity in SEVERITIES},
+                issues=[],
+                warnings=fallback_warnings,
+                errors=[f"{validator_tool} did not produce JSON output or returned invalid JSON: {exc}", *completed.stderr.strip().splitlines()[-1:]],
+                next_step=next_step,
+            )
+
+    issues = flatten_issues(payload)
+    issue_counts = {severity: 0 for severity in SEVERITIES}
+    for issue in issues:
+        issue_counts[issue.severity] = issue_counts.get(issue.severity, 0) + 1
+    errors = [f"{issue.rule}: {issue.message}" for issue in issues if issue.severity in {"ERROR", "FAILURE"}]
+    warnings = list(fallback_warnings)
+    warnings.extend(f"{issue.rule}: {issue.message}" for issue in issues if issue.severity == "WARNING")
+    status = str(payload.get("status", "UNKNOWN")).upper()
+    if completed.returncode != 0 and not issues:
+        errors.append(completed.stderr.strip() or completed.stdout.strip() or f"{TOOL} exited with {completed.returncode}")
+    passed = not errors
+    if passed:
+        status = "PASS"
+    elif status == "PASS":
+        status = "FAIL"
+
+    return AssetValidatorReport(
+        asset_path=str(asset_path),
+        validator_skill=SKILL,
+        validator_tool=validator_tool,
+        passed=passed,
+        status=status,
+        command=run_command,
+        categories=categories,
+        rules=rules,
+        issue_counts=issue_counts,
+        issues=issues,
+        warnings=warnings,
+        errors=errors,
+        next_step=next_step,
+    )
+
+
+def _timeout_error(validator_tool: str, timeout: int, exc: subprocess.TimeoutExpired) -> str:
+    detail = subprocess_output(getattr(exc, "stdout", ""), getattr(exc, "stderr", ""))
+    message = f"{validator_tool} timed out after {timeout}s. Increase --timeout for large USD assets."
+    return f"{message} Output: {tail_text(detail, 2000)}" if detail else message
+
+
+def emit_report(
+    report: AssetValidatorReport,
+    *,
+    report_path: Path | None = None,
+    markdown_report_path: Path | None = None,
+) -> bool:
+    payload = report.to_dict()
+    emit_json_report(payload, report_path, markdown_report_path, report.to_markdown())
+    return payload["passed"]
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Validate an OpenUSD asset with NVIDIA Asset Validator.")
+    parser.add_argument("asset_path", type=Path)
+    parser.add_argument("--category", action="append", default=[])
+    parser.add_argument("--rule", action="append", default=[])
+    parser.add_argument("--no-init-rules", action="store_true")
+    parser.add_argument("--no-variants", action="store_true")
+    parser.add_argument("--timeout", type=int, default=120, help="Seconds to wait for Asset Validator before returning a timeout report.")
+    parser.add_argument("--next-step", default=NEXT_STEP)
+    parser.add_argument("--report", type=Path, help="Write a JSON report to this path.")
+    parser.add_argument("--markdown-report", type=Path, help="Write a Markdown report to this path.")
+    args = parser.parse_args(argv)
+
+    report = validate_with_asset_validator(
+        args.asset_path,
+        categories=args.category,
+        rules=args.rule,
+        init_rules=not args.no_init_rules,
+        variants=not args.no_variants,
+        timeout=args.timeout,
+        next_step=args.next_step,
+    )
+    return 0 if emit_report(report, report_path=args.report, markdown_report_path=args.markdown_report) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

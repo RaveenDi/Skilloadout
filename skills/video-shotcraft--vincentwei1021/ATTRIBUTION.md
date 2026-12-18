@@ -2,7 +2,7 @@
 
 - **Item:** Video Shotcraft (`video-shotcraft`)
 - **Original source:** https://github.com/Vincentwei1021/video-shotcraft/tree/main
-- **Repository:** https://github.com/Vincentwei1021/video-shotcraft @ `24243efc76d8`
+- **Repository:** https://github.com/Vincentwei1021/video-shotcraft @ `94b137823f3e`
 - **License:** Apache-2.0 (resolved via skill)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

@@ -2,7 +2,7 @@
 
 - **Item:** Planning With Files De (`planning-with-files-de`)
 - **Original source:** https://github.com/OthmanAdi/planning-with-files/tree/master/skills/i18n/planning-with-files-de
-- **Repository:** https://github.com/OthmanAdi/planning-with-files @ `e400c9c974a2`
+- **Repository:** https://github.com/OthmanAdi/planning-with-files @ `5ccd672eb06a`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

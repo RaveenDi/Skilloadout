@@ -2,7 +2,7 @@
 
 - **Item:** Design (`design`)
 - **Original source:** https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/design
-- **Repository:** https://github.com/nextlevelbuilder/ui-ux-pro-max-skill @ `95b29e8302d4`
+- **Repository:** https://github.com/nextlevelbuilder/ui-ux-pro-max-skill @ `b8120d26abb9`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

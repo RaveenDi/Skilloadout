@@ -2,7 +2,7 @@
 
 - **Item:** Ctf Osint (`ctf-osint`)
 - **Original source:** https://github.com/ljagiello/ctf-skills/tree/main/ctf-osint
-- **Repository:** https://github.com/ljagiello/ctf-skills @ `dc851bc2769c`
+- **Repository:** https://github.com/ljagiello/ctf-skills @ `2454bf231ce4`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

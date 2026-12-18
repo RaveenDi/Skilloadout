@@ -2,7 +2,7 @@
 
 - **Item:** Trl Training (`trl-training`)
 - **Original source:** https://github.com/huggingface/skills/tree/main/skills/trl-training
-- **Repository:** https://github.com/huggingface/skills @ `b6c2970abe68`
+- **Repository:** https://github.com/huggingface/skills @ `a36995947892`
 - **License:** Apache-2.0 (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

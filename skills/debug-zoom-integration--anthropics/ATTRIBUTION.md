@@ -2,7 +2,7 @@
 
 - **Item:** Debug Zoom Integration (`debug-zoom-integration`)
 - **Original source:** https://github.com/anthropics/knowledge-work-plugins/tree/main/partner-built/zoom-plugin/skills/debug-zoom-integration
-- **Repository:** https://github.com/anthropics/knowledge-work-plugins @ `ac1fedc80c31`
+- **Repository:** https://github.com/anthropics/knowledge-work-plugins @ `8c4d3998a134`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

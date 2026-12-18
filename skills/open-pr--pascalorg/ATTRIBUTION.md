@@ -2,7 +2,7 @@
 
 - **Item:** Open Pr (`open-pr`)
 - **Original source:** https://github.com/pascalorg/editor/tree/main/.agents/skills/open-pr
-- **Repository:** https://github.com/pascalorg/editor @ `39a4ba5bb413`
+- **Repository:** https://github.com/pascalorg/editor @ `9faf9330b4e7`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

@@ -2,7 +2,7 @@
 
 - **Item:** Html Ppt Zhangzara Daisy Days (`html-ppt-zhangzara-daisy-days`)
 - **Original source:** https://github.com/nexu-io/open-design/tree/main/design-templates/html-ppt-zhangzara-daisy-days
-- **Repository:** https://github.com/nexu-io/open-design @ `5898d2fe6b4f`
+- **Repository:** https://github.com/nexu-io/open-design @ `a23b2a34d55d`
 - **License:** MIT (resolved via skill)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

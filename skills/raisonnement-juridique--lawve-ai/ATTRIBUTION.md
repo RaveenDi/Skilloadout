@@ -1,9 +1,9 @@
 # Attribution
 
 - **Item:** Raisonnement Juridique (`raisonnement-juridique`)
-- **Original source:** https://github.com/lawve-ai/awesome-legal-skills/tree/main/skills/raisonnement-juridique-amaury-fouret
-- **Repository:** https://github.com/lawve-ai/awesome-legal-skills @ `f9f28cdccbeb`
-- **License:** MIT (resolved via skill)
+- **Original source:** https://github.com/lawve-ai/awesome-legal-skills/tree/main/plugins/arretiste-judiciaire-amaury-fouret/skills/raisonnement-juridique
+- **Repository:** https://github.com/lawve-ai/awesome-legal-skills @ `c9a811628de0`
+- **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.
 

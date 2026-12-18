@@ -2,7 +2,7 @@
 
 - **Item:** Sxo (`sxo`)
 - **Original source:** https://github.com/nowork-studio/notfair-plugin/tree/main/skills/sxo
-- **Repository:** https://github.com/nowork-studio/notfair-plugin @ `2fcc6ca638f3`
+- **Repository:** https://github.com/nowork-studio/notfair-plugin @ `9a489f5120dc`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

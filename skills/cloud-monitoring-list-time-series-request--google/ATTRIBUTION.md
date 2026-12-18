@@ -2,7 +2,7 @@
 
 - **Item:** Cloud Monitoring List Time Series Request (`cloud-monitoring-list-time-series-request`)
 - **Original source:** https://github.com/google/skills/tree/main/skills/cloud/cloud-monitoring-list-time-series-request
-- **Repository:** https://github.com/google/skills @ `7717eaa4ab17`
+- **Repository:** https://github.com/google/skills @ `1e8630bf5fe8`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

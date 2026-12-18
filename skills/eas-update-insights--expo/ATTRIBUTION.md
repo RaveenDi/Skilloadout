@@ -2,7 +2,7 @@
 
 - **Item:** Eas Update Insights (`eas-update-insights`)
 - **Original source:** https://github.com/expo/skills/tree/main/plugins/expo/skills/eas-update-insights
-- **Repository:** https://github.com/expo/skills @ `6ec5639dbb9c`
+- **Repository:** https://github.com/expo/skills @ `759923e0f388`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

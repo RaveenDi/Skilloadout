@@ -2,7 +2,7 @@
 
 - **Item:** Slides Polish (`slides-polish`)
 - **Original source:** https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/main/skills/skills-codex/slides-polish
-- **Repository:** https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep @ `ae2e4ae49d12`
+- **Repository:** https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep @ `cc50a8d9471d`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

@@ -1,14 +1,15 @@
 # Stock Analysis Report Template
 
+This template produces general research. It contains no rating, no target price and no recommendation to buy, sell or hold, and no position size or allocation.
+
 ## Report Structure
 
 ### 1. Executive Summary
 Brief 2-3 paragraph overview that can stand alone:
 - Company overview (1 sentence)
-- Investment thesis (bull case in 2-3 sentences)
+- Scenario overview (bull, base and bear in 1-2 sentences each)
 - Key risks (1-2 sentences)
-- Valuation summary (current vs fair value estimate)
-- Recommendation (Buy/Hold/Sell) with conviction level
+- Valuation summary (current price relative to the valuation range and its assumptions)
 
 ### 2. Company Overview
 - **Business Description**: What the company does, main products/services
@@ -21,16 +22,22 @@ Brief 2-3 paragraph overview that can stand alone:
   - 52-Week Range
   - Average Volume
 
-### 3. Investment Thesis
-**Bull Case** (Why to invest):
+### 3. Scenario Analysis
+**Bull Case** (what would have to go right):
 - 3-5 strongest positive factors
 - Support each with data/evidence
 - Quantify when possible
 
-**Bear Case** (Risks and concerns):
+**Base Case** (most likely path given the evidence):
+- Key drivers and the assumptions behind them
+- Quantify when possible
+
+**Bear Case** (risks and concerns):
 - 3-5 main risk factors
-- Alternative scenarios where investment doesn't work
+- Alternative scenarios where the business or valuation disappoints
 - Probability assessment when possible
+
+For each scenario list the key drivers and the evidence that would favor it.
 
 ### 4. Fundamental Analysis
 
@@ -66,12 +73,12 @@ Brief 2-3 paragraph overview that can stand alone:
 **Peer Comparison** (Table format)
 Compare key metrics against 3-5 direct competitors
 
-**Fair Value Estimate**
+**Valuation Range**
 - Valuation methodology used
-- Key assumptions
-- Fair value range (conservative to optimistic)
-- Margin of safety vs current price
-- Target price with timeframe
+- Key assumptions, stated explicitly
+- Valuation range (conservative to optimistic)
+- Current price relative to the range
+- Sensitivity: which assumptions move the range most
 
 ### 6. Technical Analysis
 
@@ -93,6 +100,7 @@ Compare key metrics against 3-5 direct competitors
 **Technical Outlook**
 - Short-term (1-3 months)
 - Medium-term (3-6 months)
+- Levels that would invalidate the current technical picture
 
 ### 7. Risk Assessment
 
@@ -109,8 +117,7 @@ Compare key metrics against 3-5 direct competitors
 
 **Risk Mitigation**
 - Company's risk management
-- Diversification considerations
-- Position sizing recommendations
+- Factors that limit the downside in the bear case
 
 ### 8. Catalysts and Timeline
 
@@ -122,32 +129,17 @@ Compare key metrics against 3-5 direct competitors
 - Events that could drive price down
 - Lockup expirations, debt maturities
 
-### 9. Recommendation
+### 9. What to Monitor
 
-**Rating**: Buy / Hold / Sell
-**Conviction Level**: High / Medium / Low
-**Target Price**: $XX (timeframe: X months)
-**Upside/Downside**: +/-XX%
-
-**For Buy Recommendations**:
-- Entry strategy (all at once, DCA, wait for pullback)
-- Position sizing suggestion
-- Stop-loss consideration
-- Target prices (multiple levels)
-
-**For Hold Recommendations**:
-- Conditions to upgrade to Buy
-- Conditions to downgrade to Sell
-- Monitoring priorities
-
-**For Sell Recommendations**:
-- Exit strategy (immediate, gradual)
-- Alternative investments to consider
+- The 3-5 data points or events that would shift the picture toward the bull or the bear scenario
+- For each: the threshold, the source and the next date it updates
+- Conditions that would change the base case
 
 ### 10. Conclusion
 - Summarize key points (3-4 bullets)
-- Reiterate recommendation
+- Restate the scenarios and the main uncertainty
 - Next review date or monitoring triggers
+- One line that the report is AI-generated general research and not personalized investment advice
 
 ---
 
@@ -173,7 +165,7 @@ Compare key metrics against 3-5 direct competitors
 - Always include timeframe context
 - Show trends (arrows, YoY%)
 - Cite sources for all data
-- Use consistent formatting (e.g., $B for billions)
+- Use consistent formatting (e.g., USD 1.2B for billions)
 
 **Writing Style:**
 - Be direct and concise
@@ -195,13 +187,14 @@ Company metrics in columns for easy comparison
 
 ### 3. Valuation Comparison
 - Metrics comparison table
-- Which appears cheaper and why
+- Which appears cheaper on each metric and why
 
 ### 4. Technical Comparison
 - Relative strength analysis
 - Chart pattern comparison
 
-### 5. Recommendation
-- Which to buy/prefer and why
-- Portfolio allocation suggestion
-- Risk-adjusted return assessment
+### 5. Scenario and Risk Comparison
+- Bull, base and bear scenarios side by side
+- Risk comparison based on measured metrics
+- What to monitor for each company
+- No ranking as buys and no suggested allocation
