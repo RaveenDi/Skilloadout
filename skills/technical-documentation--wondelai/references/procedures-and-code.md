@@ -34,7 +34,7 @@ to that branch.
 3. Turn on **Automatic deployments**.
 4. Select the branch to watch:
    a. Click the **Branch** menu.
-   b. Choose the branch, for example `main`.
+   b. Select the branch, for example `main`.
 5. Optional: Enter a build command, for example `npm run build`.
 6. Click **Save**. The **Status** column shows **Watching** next to
    the selected branch.
@@ -65,17 +65,17 @@ Source: procedures
 **Rules:**
 - **Bold the element's name**, not its type: "Click **Save**", not "Click the **Save** button." Name the type only when the label alone is ambiguous ("click the **Region** dropdown" when a section is also called Region).
 - **Casing matches the UI**, with one exception: an ALL-CAPS label in the interface is written in sentence case in prose. A button rendered `SUBMIT ORDER` is still "click **Submit order**."
-- **Menu paths** bold each segment and join with `>`: "**File > Save as**" (inferred — the guide doesn't give this exact notation, but it follows directly from bolding UI element names in sequence).
+- **Menu paths** join the segments with `>` inside one bold span: "**File > Save as**", not a separate bold per segment.
 - **Device verbs** match how the reader is expected to interact with the target, not the writer's own device.
 
 | Verb | Situation | Example |
 |------|-----------|---------|
-| Click | Mouse or trackpad — buttons, links, checkboxes | "Click **Deploy**." |
+| Click | Mouse or trackpad — buttons, links, list items, radio buttons | "Click **Deploy**." |
 | Tap | Touchscreen — the same targets on mobile or tablet | "Tap **Deploy**." |
-| Select | Device-agnostic — menu items, dropdown options, radio buttons | "Select **Production** from the **Environment** menu." |
+| Select | Device-agnostic — menu items, list options, and checkboxes (use "clear" to deselect a checkbox) | "Select **Production** from the **Environment** menu." |
 | Enter | Typing a value into a field | "Enter your project ID." |
-| Type | Free-text input where "enter" would also read correctly — the two are interchangeable (inferred) | "Type a description for the release." |
-| Choose | Picking one option among several presented together — close in meaning to "select" (inferred) | "Choose a region for the new environment." |
+| Type | Avoid; use "enter", because the reader might paste or dictate the text | "Enter a description for the release." |
+| Choose | A decision outside the UI; for UI elements, use "select" | "Choose a region close to your users." |
 
 **Before → after:**
 - "Click on the SAVE CHANGES button to save your changes." → "Click **Save changes**."
@@ -242,7 +242,7 @@ Trace every command, flag, parameter, default, and described behavior to one of 
 3. **Tests.** A flag's real behavior — including edge cases — often matches its test fixtures more precisely than its comments or its `--help` string.
 4. **The user.** When no code is reachable, ask; don't infer a plausible-sounding default.
 
-When none of the four resolves a fact, write `TODO(verify): confirm whether --status accepts a comma-separated list` inline and move on. Never fill the gap with a guess that reads as confident prose — a `TODO(verify)` marker is visible and fixable; a wrong sentence that reads well is neither.
+When none of the four resolves a fact in a draft, write `TODO(verify): confirm whether --status accepts a comma-separated list` inline and move on. Never fill the gap with a guess that reads as confident prose — a `TODO(verify)` marker is visible and fixable; a wrong sentence that reads well is neither.
 
 The skill's rule (SKILL.md, section 8): "Never include a command, flag, or parameter you didn't see in code or receive from the user." A wrong polished doc is worse than an ugly right one — polish signals authority, so a reader trusts a wrong flag name precisely because the sentence around it reads well. An ugly doc with a `TODO(verify)` marker at least tells the reader where the doc stops vouching for itself.
 

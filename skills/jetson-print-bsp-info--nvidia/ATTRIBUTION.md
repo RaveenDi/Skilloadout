@@ -2,7 +2,7 @@
 
 - **Item:** Jetson Print Bsp Info (`jetson-print-bsp-info`)
 - **Original source:** https://github.com/NVIDIA/skills/tree/main/skills/jetson-print-bsp-info
-- **Repository:** https://github.com/NVIDIA/skills @ `1c25de31e8c7`
+- **Repository:** https://github.com/NVIDIA/skills @ `6082b69f5fc9`
 - **License:** Apache-2.0 (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

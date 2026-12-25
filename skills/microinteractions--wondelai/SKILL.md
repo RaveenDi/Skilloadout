@@ -1,10 +1,10 @@
 ---
 name: microinteractions
-description: 'Design the small details -- triggers, rules, feedback, loops and modes -- that separate good products from great ones. Use when the user mentions "microinteraction", "button feedback", "loading state", "toggle design", "animation detail", "state transitions", "input feedback", "the interface feels dead", "make the UI feel responsive", or "add polish to interactions". Also trigger when designing form-validation responses, progress indicators, confirmation dialogs, or any element where the user expects immediate feedback. Covers trigger design, state rules, feedback mechanisms, and progressive loops. For overall UI polish, see refactoring-ui. For affordance design, see design-everyday-things.'
+description: 'Load before you design a button, toggle or loading state, show errors as people type, add undo, vibration or pull-to-refresh, or review how a control responds, even just one. Use for "the interface feels dead", "what to show while it loads". Static visual polish: refactoring-ui.'
 license: MIT
 metadata:
   author: wondelai
-  version: "1.4.1"
+  version: "1.6.0"
 ---
 
 # Microinteractions Framework
@@ -15,14 +15,38 @@ Design the tiny, contained product moments users touch every day -- toggles, pas
 
 **The difference between a product you tolerate and a product you love is almost always in the microinteractions.** A microinteraction is a contained moment built around a single use case -- changing a setting, syncing data, picking a password -- so small that users rarely think about it consciously, but they feel it. Every microinteraction follows the same four-part structure: a Trigger initiates it, Rules determine what happens, Feedback shows what is happening, and Loops & Modes define its long-term behavior.
 
+## Working a Case
+
+When the user brings a real product, work in this order. Think with the framework, but answer in the user's words and in the shape they asked for.
+
+1. **Replay what happens now.** Put the press, the first visible change, the request, the answer and the result on one timeline, for a normal and a worst case. Split the wait into what the control adds and what the system needs. Look for states that never end, values read too early, and feedback that reports the press as if it were the result. Replay any version already built or proposed in the same way, and say which of its promises it can't keep.
+2. **Test every belief and proposal against the record.** Compare rates on the same base, not raw counts, and account for every group in a sample. Check what a metric really counts before blaming users. Where the record contradicts someone, say so plainly with the figures, and say what a small sample can't show. Say that an incident fits a cause, not that it proves it, unless the record rules out the others. When you reject a proposal, say what would still go wrong with it in place, and name the real need behind it.
+3. **Match undo to what can be reversed.** List what the action sets off and which parts can be reversed. Delay a step only where the delay gives people a real chance to change their mind. Undo must never promise to reverse something that has already gone: say what stands and what the person does next. When space is short, spend the words on those two, not on "undone". A mistake found late needs the same care for everyone the action reached, not only the person who complains. Try each delay and cut-off with a press just before and just after it, and check that every promise still holds.
+4. **Keep "refused" apart from "no answer".** A timeout, a lost connection or a 5xx leaves the outcome unknown, so never word it as "not saved". Retry the same action with the same id and value, stored before the first send so they survive a restart. If storing fails, stop and say so, because a retry is no longer safe.
+5. **Pick signals for where the attention is.** Show every press on the control at once. Then give the result its own signal in a channel the person will notice in that place. Success needs one every time, fast or slow: silence is not a signal, and good news never uses the problem signal. If the result normally follows the press almost at once, keep that channel free for the result. When a wait turns slow, give a new signal at that moment, not just new words. Tell signals apart by count, shape or words, not by small differences in length, strength or shade. Two signals that run into each other are taken for a third one, so keep a clear pause between them, also when the first starts late or is cut short. No signal may copy one already in use.
+6. **Compare the ways to assign signals before choosing.** Ask what happens if a person misses part of each one. The mistake must fall on the safe side: believing the oven is on when it is off, never the reverse. If the next step waits for a signal to end, count its length as part of the wait. A signal given before the answer means "trying", so no label or guide may call it done. The exception is a low-stakes action that almost never fails and is easy to take back, such as a like: show it done at once, and only a failure needs a second signal.
+7. **Ask about odd input, block only impossible input.** Show no errors while people are still typing. After that, show the value, offer the likely right one if you can work it out ("Did you mean gmail.com?"), and never change it silently. Keep help on screen while they correct it. Ask with a button that says what it will do, not a second press on the same label. "No" goes back to editing and never sends anything. Put the harmless choice where the last button was, so a double press can't confirm.
+8. **Settle every state, then keep the table small.** Cover rest, press, waiting, repeat press, slow, done, refused, no answer, restart or return, an opposite press midway, and a reversal after part has gone. For each, fix the look, any other signal, the exact words, what a press does and how the state ends. Merge states that look and act the same, and put a rule that holds for many rows in one line under the table. An interruption with its own look, signal or timing still gets a short row. For a situation the user named, give one worked moment: when the press was, what time it is now, and the exact words on screen. After a problem, the words say what to do next. Say which event wins when two cross, with one simple rule rather than a special case for each pair. A press that stops or reverses something must not be ignored because an animation or signal is still running.
+9. **Look for the risk your fix creates.** If a colour or signal changes meaning, plan how current users are told. If the design sends work to staff, count every source of that work, say which load is likely and which is the worst, set both against their capacity, and say what happens to the overflow. Show the sum behind each load, or leave the figure out, and name what to count after launch.
+10. **Test the failure that was recorded.** Recreate it, and keep the fault in place long enough that the new design can't recover before the test reaches the critical moment. Set each pass mark near what the new design should achieve. Today's best result is the level to beat, so it is too loose as a mark. Say which marks are your judgement, try non-visual signals without looking, and say what happens if a mark is missed.
+
+Check before sending:
+
+- **Length:** plan the whole reply, tables and drafts included, at about 85% of the user's limit, and give each part its share before writing. Figures and symbols in table cells count as words, so size a table as rows times words per row. Decide first what to leave out: extra columns, reasons given twice, footnotes, rare cases that need no action of their own. If one part has its own limit, its workings go in another part. Never drop a requested part.
+- **Agreement:** follow each row through the timings, the code and the wording. Copy times exactly, including the worst case after an interruption, and check every range you quote against the raw rows. Labels fit their space. Each status line is true on every path that leads to it and names the right event: "posted" is not "delivered".
+- **Code:** run it by hand through first load, a missing callback, a late answer, a failed save, a stray second press, and leaving the screen and coming back. No flag from an earlier visit may lock the control or swallow a real first press.
+- **Text to forward:** it makes sense alone, with no row letters or section numbers, is fair to the reader, and claims only what the figures show. Tables in it stay light enough for someone outside the team.
+- **Loose ends:** every fixed rule, date, limit and objection in the material is met or answered. Mark any choice nobody has agreed to as the user's decision.
+
 ## Scoring
 
 **Goal: 10/10.** Score by how many of the 8 Quick Diagnostic rows the microinteraction passes — `score = round(passed / 8 × 10)`, then read the band:
-- **9-10** = passes all 8 rows: deliberate discoverable trigger with visible states, simple predictable rules, sub-100ms feedback scaled to event significance, evolves over time, mode-free or mode-visible, learnable without help.
+- **10** = all 8 rows pass, **9** = 7 pass: deliberate discoverable trigger with visible states, simple predictable rules, sub-100ms feedback scaled to event significance, evolves over time, mode-free or mode-visible, learnable without help.
+- **8** = 6 rows pass: solid, with two named gaps to close.
 - **5-6** = 4-5 rows pass: it works but has a generic feel -- e.g. feedback exists but is uniform, or the trigger lacks distinct states.
-- **<=3** = 2 or fewer rows pass: missing feedback, invisible triggers, or hidden modes that break trust.
+- **<=4** = 3 or fewer rows pass: missing feedback, invisible triggers, or hidden modes that break trust.
 
-Always state the current score, which diagnostic rows failed, and the specific fix for each.
+When the user asked for a score, a rating or an audit, state the current score, which diagnostic rows failed, and the specific fix for each, in plain words. For any other request, use the score to check your own work and leave it out of the reply.
 
 ## The Microinteraction Structure
 
@@ -61,8 +85,8 @@ See: [references/trigger-design.md](references/trigger-design.md) for trigger af
 **Key insights:**
 - Define the goal of the microinteraction first, then derive rules from it
 - Match existing mental models and platform conventions
-- Constrain inputs to prevent errors: limit character counts, set value ranges, enforce formats
-- Handle edge cases explicitly: zero, maximum, repeated triggers, interruption
+- Constrain inputs with the right keyboard, picker or range, but never drop typed characters silently or refuse a value that could be true
+- Handle edge cases explicitly: zero, maximum, repeated triggers, interruption, unknown outcome
 
 **Product applications:**
 
@@ -70,7 +94,7 @@ See: [references/trigger-design.md](references/trigger-design.md) for trigger af
 |---------|-------------|---------|
 | **Password strength** | Rules evaluate input in real-time | Meter updates as user types; color shifts red to green |
 | **Character counter** | Rule constrains and shows remaining | Twitter/X: counter decreases, turns red at limit |
-| **Undo action** | Rule sets time window for reversal | Gmail "Undo send" available for 30 seconds |
+| **Undo action** | Rule sets time window for reversal | Gmail "Undo send": 5-30 seconds, chosen by the user |
 
 **Ethical boundary:** Keep rules transparent and predictable -- never hide rules that manipulate behavior, such as making unsubscribe harder than subscribe.
 
@@ -84,9 +108,9 @@ See: [references/rules-and-state.md](references/rules-and-state.md) for state ma
 
 **Key insights:**
 - Feedback must be immediate -- under 100ms for direct manipulation
-- Use the least noticeable feedback that still communicates, and prefer animating existing elements (the button itself, not a separate toast)
-- Scale feedback to event significance: small action = small feedback, big result = big feedback
-- Visual feedback is primary; audio and haptic are supplementary, never the only channel
+- Use the least feedback that is still noticed in the real place of use, and prefer animating existing elements (the button itself, not a separate toast)
+- Scale feedback to event significance: small action = small feedback, big result = big feedback, but never so long that it delays the next step
+- Lead with the channel the person can notice at that moment, for success as well as for problems, and back it with a second one; sound or vibration is never the only channel
 - Progress indicators reduce perceived wait time even when actual time is unchanged
 
 **Product applications:**
@@ -94,7 +118,7 @@ See: [references/rules-and-state.md](references/rules-and-state.md) for state ma
 | Context | Application | Example |
 |---------|-------------|---------|
 | **Button press** | Visual state change on click | Button depresses, color shifts, text becomes "Saving..." |
-| **Form validation** | Inline feedback as user types | Green checkmark next to valid email field |
+| **Form validation** | Inline message after the user leaves the field or submits | "Add the part after the @" below the email field |
 | **Error state** | Contextual error near the source | Red border on field + "Password must be 8+ characters" |
 
 **Ethical boundary:** Keep feedback honest -- no fake progress bars, manipulative countdowns, or deceptive completion percentages.
@@ -108,7 +132,7 @@ See: [references/feedback-patterns.md](references/feedback-patterns.md) for feed
 **Why it works:** Thoughtful loops let microinteractions mature gracefully -- reducing friction for power users while staying discoverable for new ones. Modes, used sparingly, let one control serve multiple purposes without cluttering the interface.
 
 **Key insights:**
-- Open loops continue until explicitly stopped (a repeating alarm); closed loops run once and end (a timer)
+- Open loops run without reacting to feedback (an alarm that rings at 7am whether or not you are up); closed loops sense a result and adjust (screen brightness that follows room light)
 - Long loops change the interaction over time: first use shows a tooltip; the 50th does not
 - Progressive reduction: strip away scaffolding as users demonstrate mastery
 - Modes are dangerous -- they violate "same action, same result"; minimize them and make the current mode highly visible (Caps Lock indicator, edit banner)
@@ -118,7 +142,7 @@ See: [references/feedback-patterns.md](references/feedback-patterns.md) for feed
 | Context | Application | Example |
 |---------|-------------|---------|
 | **Onboarding tooltips** | Long loop removes hints after N uses | First 3 sessions show "Swipe to archive"; then stop |
-| **Alarm clock** | Open loop repeats until disabled | Fires every weekday at 7am until toggled off |
+| **Alarm clock** | Open loop: runs on schedule, ignores context | Fires every weekday at 7am until toggled off |
 | **Text editing** | Mode: view vs. edit | Banner reads "Editing" with a "Done" button to exit |
 
 **Ethical boundary:** Loops should benefit the user, not the business -- never adapt loops to ramp up notifications or make opt-outs progressively harder.
@@ -134,7 +158,6 @@ See: [references/loops-modes.md](references/loops-modes.md) for long loops, mode
 **Key insights:**
 - Put signature moments on frequent, visible actions -- not buried settings
 - Functional first, delightful second -- never sacrifice usability for novelty
-- Animation, sound, and copy are the three most common tools
 - Align with brand personality: playful brands get playful moments
 - Apply the removal test: if users would not miss it, it is decoration, not signature
 
@@ -144,7 +167,7 @@ See: [references/loops-modes.md](references/loops-modes.md) for long loops, mode
 |---------|-------------|---------|
 | **Social reaction** | Animated response to engagement | Facebook Like: thumbs-up animates with particles |
 | **Loading state** | Branded waiting experience | Slack: rotating quotes during load |
-| **Completion** | Celebratory confirmation | Stripe payment: animated checkmark with confetti |
+| **Completion** | Celebratory confirmation | Payment success: checkmark draws itself, brief confetti |
 
 **Ethical boundary:** Never block input or the next step behind a non-skippable celebration animation -- let the user tap through the confetti to proceed.
 
@@ -195,9 +218,9 @@ Audit any microinteraction:
 | Is there a clear, discoverable trigger? | Users cannot initiate the interaction | Add a visible control or affordance |
 | Does the trigger show its current state? | Users cannot tell if it is on, off, or loading | Add distinct visual states for every trigger state |
 | Are the rules simple and predictable? | Users are confused by what happened | Simplify rules; match platform conventions |
-| Is there immediate feedback? | Users question whether their action worked | Add visual response within 100ms |
+| Is there immediate feedback? | Users question whether their action worked | Add a response the user will notice within 100ms |
 | Does feedback match the event's significance? | Small actions feel dramatic, or big results feel trivial | Scale feedback to event importance |
-| Does the interaction evolve over time? | Power users still see beginner hints | Add progressive reduction through long loops |
+| Does scaffolding fade with use? (Pass if there is none to remove.) | Power users still see beginner hints | Add progressive reduction through long loops |
 | Is the interaction free of unnecessary modes? | Users perform the wrong action in the wrong mode | Remove modes or make the current mode highly visible |
 | Could a first-time user figure it out without help? | Interaction needs explanation | Simplify or add a one-time hint via long loop |
 

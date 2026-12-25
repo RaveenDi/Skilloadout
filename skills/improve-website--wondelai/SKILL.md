@@ -1,10 +1,10 @@
 ---
 name: improve-website
-description: 'Guided journey from a live website that underperforms to a prioritized, evidence-backed backlog of conversion, usability, message, and speed fixes - each shipped as a testable experiment. Orchestrates eight skills phase by phase - cro-methodology, ux-heuristics, refactoring-ui, web-typography, storybrand-messaging, high-perf-browser, made-to-stick, design-everyday-things - asking the user questions at every decision point and recording results in the project docs/ folder (WEBSITE.md, DESIGN.md, IMPROVE-WEBSITE-PLAN.md) so the journey resumes across sessions. Use when the user wants to fix a landing page that isn''t converting, diagnose why visitors leave, audit for clarity and usability, or says ''the homepage feels off but a redesign didn''t help''. No site yet, create-website; converts but needs traffic, grow-website; if the friction is in a product app, not the marketing site, improve-app; if one specific flow leaks, conversion-optimization. For one framework in isolation, invoke that skill directly.'
+description: 'Load before you find out why a live website underperforms or loads slowly, fix its message, layout, text or speed, or rank the fixes, even with all the facts given. Use for "visitors leave" or "nobody understands what we do". Clear page but weak offer or lead capture: grow-website.'
 license: MIT
 metadata:
   author: wondelai
-  version: "1.0.2"
+  version: "1.2.0"
 ---
 
 # Improve a Website
@@ -20,8 +20,34 @@ recording results in `docs/`. Each change is tied to a reason; the big ones ship
 testable hypothesis.** Order is deliberate — research first, then usability, look, message, speed,
 memory, and error-tolerance, because each phase's output feeds the next.
 
-This skill sequences the phases, asks the decision questions, and records what you decide. The
-constituent skills carry the method — invoke them rather than improvising their frameworks.
+In a full journey, the constituent skills carry the method. Invoke them rather than improvising.
+
+## Working a Case
+
+Use this section when the user describes a situation and wants an answer or finished work. The journey, intake, tracker and `docs/` files apply only if they ask for a full audit or already have a tracker. Open with the answer. Leave this skill and its phases out of the reply unless the user asks, but do say what you could not check. Deliver the parts they asked for, in their order, and add no others except the urgent corrections in step 7. Give one version unless they asked for options.
+
+1. **Plan the length.** Give each part a word budget. Together they add up to about 85% of any limit, tables and drafts included. The checks below suggest more points than fit, so let each one you use replace a weaker point. Drop whole minor points, not the reasons behind major ones. Under a limit, finish by deleting the weakest line of every part. If a part has its own cap, plan to stay under that too, and decide beforehand which fact each sentence carries.
+2. **List the loose ends.** Note every person, date, quote, limit and odd remark in the material. Each one changes the answer, gets a line, or is left out on purpose. When you compare a page with its source, list what the page leaves out as well as what it gets wrong.
+3. **Compare like with like.** Split results by traffic source, device and period before blaming or praising a design. Put each rate on its own base, show the sum, and round only the final figure. To explain a change, show the old figure, the new one and the gap, and make the parts add up to that gap. Say which groups are too small to judge. Next to every sum, name what it leaves out because nobody measured it, and which way that could move the result. Before advising more spending on leads, ask how many became paying customers.
+4. **Find the exact spot.** Name the step, sentence or file where people stop, who they are, and what it costs in the user's own unit. Separate what the numbers show from what you infer, and show in a few words how you got there.
+5. **Trust the live page over descriptions of it.** Look at it if you can, on a phone as well as a desktop. If you can't, say which findings rest on what the user told you.
+6. **Correct wrong beliefs plainly.** Include the user's own, with the evidence, and say what is true instead. When you advise against a plan, state the most it could gain, what would tackle the real problem instead, and what would make the plan right later.
+7. **Look for harm now and people missing from the figures.** If the live page or form is wrong, two things come first, each as its own item: correct it today, with whatever that depends on, and put things right for the people it already failed. Look for those people in three more places: after the period you were shown, among visitors blocked before anything was counted, and among those who got through with a wrong result. Say who checks. Don't fill in counts nobody gave you.
+8. **Walk through the visitor's whole task.** Do it once for an easy case and once for the tightest case the conditions still allow. Where one condition eats into another, do the sum for visitors and print the result. A 20 kg parcel limit with a 2 kg box means "pack up to 18 kg". Error messages, emails and staff must say the same as the page. List terms nobody has defined, and who must define them.
+9. **Spend on the proven loss first.** Add up the effort, include testing on real devices, and give a specific reason for each item left out. Call an unproven item a bet, and say what would stop it and where its time goes then. Give each action one owner taken from the material, and place it after the actions it depends on.
+10. **For page copy,** say what it is, who it is for and the reason buyers themselves give. If it fits, the headline carries both the plain offer and that reason, and sounds natural read aloud. The text below it first explains in one plain sentence what happens, then gives the conditions that rule people out. Move weaker reasons down to one line you can back instead of deleting them. Make no claim the material can't back.
+11. **For speed and code,** read the load recording before proposing a fix. Credit each change only with the time it saves after the ones before it. Give the time the recording predicts first, then a range where downloads compete, and why. If the target names several elements, give each its own time at every step. Remove code that has no use now. Publish a changed shared file under a new name, so other pages and cached copies keep working. New styles must not override the site's own. Catch errors from third-party scripts and show visitors a message. Check content that now arrives in view, and any timeout against the recorded load times.
+12. **For a test with people,** use strangers from the target group and open questions that don't hint at the answer. Ask what it is, who it is for and what they would do next. Give the whole page a task too. Set a pass mark for every question, and leave time for a second round. Also set now the lowest result at which the new page may still replace the old one after a second fail. Below that, correct only what is false on the old page and keep working.
+13. **For a measure,** pick the rate at the step you are changing, so that traffic and other steps can't distort it. Give today's value, the target, the date, and a failure level with a one-line sum based on the same loss estimate as the rest of the reply. Say what to do if it lands below, or in between.
+
+Before sending, reread the draft for these:
+
+- "At least", "all", "proves" or a percentage of certainty that the evidence doesn't support. Give a range and the reason for your confidence.
+- Text to publish or send that promises something nobody agreed to, or a placeholder or guessed value the user isn't told to replace.
+- Advice that ignores your own caveat, or a later step that would bring the original problem back.
+- A summary or message that will be used on its own but lacks the decision, the main cause of the result people worry about, or the case against the alternative. One that runs over its own cap fails too.
+- Figures, rules or lines of code that contradict each other, and instructions for a field or feature nobody has confirmed.
+- An instruction to visitors that gives only part of a condition, or a check that doesn't say what to do if it fails.
 
 ## Journey Map
 
@@ -38,6 +64,8 @@ constituent skills carry the method — invoke them rather than improvising thei
 
 ## Operating Rules
 
+These rules, the intake and the phases apply only to the full guided journey. For a direct request, follow [Working a Case](#working-a-case).
+
 1. **Resume first.** Before anything else, read `docs/IMPROVE-WEBSITE-PLAN.md` and every artifact in the Journey Map. If the tracker exists, summarize the journey state in 3-5 lines and ask which phase to enter. Done when the user has confirmed an entry point. A journey with a tracker is resumed, never restarted.
 2. **Intake on first run only.** No tracker: run the Intake below, then create `docs/IMPROVE-WEBSITE-PLAN.md` with every phase statused `pending | in-progress | awaiting-evidence | done | deferred: reason | skipped: reason`. Done when the tracker exists and the user has confirmed the phase plan.
 3. **Phase entry.** Announce: what the phase does, the decision it forces, the artifact it produces, rough effort. Offer proceed / skip / defer — phases marked GATE may be deferred, never skipped. Mark the phase `in-progress` on proceed. Done when the user chose.
@@ -45,7 +73,7 @@ constituent skills carry the method — invoke them rather than improvising thei
 5. **In-phase decisions.** Ask every question under "Decide with the user" — with concrete options and your recommendation. Record the choice in the tracker's Key Decisions. A decision made silently is a defect.
 6. **Phase exit.** Present the draft artifact content for sign-off before writing. On approval: write or extend the docs/ files, update the tracker (status, Key Decisions, Next Actions). Done when the files are written and the phase row shows `done`.
 7. **Artifact discipline.** Read before writing; create a file only if missing, otherwise extend — add or update your sections, preserve everyone else's. Files are UPPERCASE in `docs/`. Every recommendation lands as a checkbox or a table row with owner and priority. See [references/artifact-templates.md](references/artifact-templates.md) when creating a docs/ file for the first time — create it from the full skeleton (all section headings), then fill the sections your phase names.
-8. **Diagnose before redesigning.** No visual or copy change ships before the Phase 1 diagnosis produces evidence for it, and every change lands in EXPERIMENTS.md with a pre-committed metric. A fix with no Phase 1 finding behind it goes back to Phase 1; a bold change with no test attached stays in the backlog until it has one.
+8. **Diagnose before redesigning.** No visual or copy change ships before the Phase 1 diagnosis is done, and each one needs a finding behind it, from Phase 1 or from a later phase's own audit. Every change lands in EXPERIMENTS.md with a pre-committed metric. A fix with no finding behind it goes back to the audits; a bold change with no test attached stays in the backlog until it has one.
 
 ## Intake
 
@@ -60,7 +88,8 @@ Ask these before creating the tracker:
 4. **Roughly how much traffic per week?** (Decides whether A/B tests can reach significance; low
    traffic leans on the qualitative and heuristic phases.)
 5. **Which complaint do you hear most** — "looks unprofessional," "nobody understands what we do,"
-   "it's slow," "the text is hard to read"? (Routes which fix phase to front-load, per the guide FAQ.)
+   "it's slow," "the text is hard to read"? (Picks the fix phase to run first after Phase 1:
+   3, 5, 6, or 4 respectively.)
 6. **Do you have existing positioning or brand docs (POSITIONING.md)?** (Phase 5 and 7 build on them.)
 7. **Can you paste real assets** — URLs, live copy, CSS, analytics screenshots? (The skills are only
    as good as the evidence you feed them.)
@@ -77,7 +106,7 @@ Then create `docs/IMPROVE-WEBSITE-PLAN.md` from the template and confirm the pla
 ### Phase 1 — Diagnose why visitors don't convert (cro-methodology) — GATE
 
 **Purpose:** Find where and why the page loses visitors before any pixel changes. Phases 2-8 may only
-fix problems traceable to a Phase 1 finding.
+fix problems traceable to a finding from Phase 1 or from their own audits.
 
 **Brief (fallback):** Don't guess — discover. Map the funnel for blocked arteries (underperforming
 high-traffic stages) and missing links (stages that don't exist). Name the ONE action each page drives.
@@ -226,7 +255,7 @@ named, and the key statistic is human-scale.
 
 **Brief (fallback):** There is no human error, only bad design. Bridge two gulfs: Execution ("how do I
 do this?") with clear signifiers (pressable buttons, editable fields) and constraints (date picker over
-free text, Submit disabled until valid); Evaluation ("what happened?") with feedback within 0.1s. Fix
+free text; Submit stays enabled and names the fields to fix); Evaluation ("what happened?") with feedback within 0.1s. Fix
 slips with undo and separated destructive actions; error messages say what went wrong and how to fix, no blame.
 
 **Invoke:** Use the `design-everyday-things` skill with the conversion-critical flows (signup, checkout, account
@@ -256,7 +285,7 @@ Optional phases follow the same operating rules — load and use each listed ski
 
 | Mistake | Fix |
 |---|---|
-| Redesigning before researching — a prettier page on the same unaddressed objections converts identically. | Run Phase 1 (cro-methodology) first; no visual or copy change ships without a Phase 1 finding behind it. |
+| Redesigning before researching — a prettier page on the same unaddressed objections converts identically. | Run Phase 1 (cro-methodology) first; no visual or copy change ships without a finding from this journey behind it. |
 | Testing meek tweaks (button colors, font nudges) too small to ever reach significance. | Use ICE scoring to pick bold changes; ask "could this 10x results?" before you test it (cro-methodology). |
 | Adding color before the grayscale layout works. | Grayscale first, color last; if the page fails desaturated, no palette saves it (refactoring-ui). |
 | Optimizing speed in a vacuum, ahead of the clarity work. | Sequence speed after clarity (Phase 6); exception — triage a fast LCP fix if the page barely renders (high-perf-browser). |
@@ -267,14 +296,14 @@ Optional phases follow the same operating rules — load and use each listed ski
 
 Exit checklist:
 
-- [ ] Every phase in `docs/IMPROVE-WEBSITE-PLAN.md` is `done` or `skipped: reason`.
+- [ ] Every phase in `docs/IMPROVE-WEBSITE-PLAN.md` is `done`, `skipped: reason`, or `deferred: reason`.
 - [ ] WEBSITE.md, DESIGN.md, POSITIONING.md, and METRICS.md carry every fix as a table row with owner and priority.
-- [ ] Each high-ICE change is a designed A/B test in EXPERIMENTS.md `## Experiment Cards` with a pre-committed metric.
+- [ ] Each high-ICE change is a card in EXPERIMENTS.md `## Experiment Cards` with a pre-committed metric — an A/B test, or a before/after comparison where traffic is too low for one.
 - [ ] The ONE action per key page is unambiguous and competing CTAs are removed.
 
 Close the loop by re-invoking `cro-methodology` to design the bold tests for the high-ICE backlog: size
 the sample up front, run one full business cycle, require 95% confidence, never peek early — then promote
 them from `## Experiment Backlog` to `## Experiment Cards`, and close the tracker with Next Actions carried into the artifacts.
 
-Forward routing: when the site converts and needs more qualified traffic, continue with the `grow-website` skill.
+Forward routing: when the page is clear, usable, and fast, and the next lever is lead capture, the offer, or referrals, continue with the `grow-website` skill.
 When the friction lives in the product, not the marketing site, continue with the `improve-app` skill.

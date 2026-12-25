@@ -1,10 +1,10 @@
 ---
 name: crossing-the-chasm
-description: 'Navigate the technology adoption lifecycle from early adopters to mainstream market. Use when the user mentions "crossing the chasm", "beachhead segment", "whole product", "early adopters vs mainstream", "tech go-to-market", "bowling pin strategy", "technology adoption lifecycle", "pragmatist buyers", "growth stalled after early adopters", or "our go-to-market plan". Also trigger when planning go-to-market for a technical product. Covers the D-Day analogy, bowling-pin strategy, the tornado, and positioning against incumbents. For product positioning, see obviously-awesome. For new market creation, see blue-ocean-strategy.'
+description: 'Load before you pick the first market for a tech product, plan its go-to-market, win mainstream buyers or line up references, even if the user gives all the facts. Use for "growth stalled after early adopters" or "which segment first". Naming or framing a product: obviously-awesome.'
 license: MIT
 metadata:
   author: wondelai
-  version: "1.4.1"
+  version: "1.6.0"
 ---
 
 # Crossing the Chasm Framework
@@ -17,15 +17,38 @@ Strategic framework for marketing and selling disruptive technology products, pa
 
 If the product is modern PLG/freemium B2B SaaS, read [references/b2b-saas.md](references/b2b-saas.md) first -- it remaps every step below (the chasm, beachhead, whole product, metrics) for self-serve trials, free tiers, and the false-signal trap where 1,000 free users looks like a crossing but isn't.
 
+## Working a Case
+
+Work in this order. Reply in the user's own words, without the framework's terms, and only in the parts they asked for.
+
+1. **Take the brief apart.** Note every length limit, for the whole and for each part. Note every person, date, absence, contract term and odd remark. Each one shapes the answer or is set aside on purpose.
+2. **Find the scarcest resource.** It is usually selling time, delivery days, engineers or cash. Take off fixed duties first, then compare segments and deals by value per unit of it, not by number of wins or size of one contract.
+3. **Put the work on a calendar.** Count back from the deadline through delivery, outside approvals and the time to sign, and name the last safe start date. A yearly total hides bunching, so check capacity again in the months when the work lands, including the upkeep that new customers add.
+4. **Separate today's pace from the plan's pace.** Show the result at the segment's own past rate, then at the rate the plan needs. Build the number you defend only from figures you were given. A guessed input may appear as possible extra, never inside that number. Say how few cases a rate rests on and what a slightly worse rate gives.
+5. **Find what really stops cautious buyers.** Trust their words over internal labels. List every gap per buyer. An option wins a buyer only if it closes all of that buyer's gaps, so count the buyers each option fully answers, including the option the user favors. Show the yearly revenue at stake beside the cost. Have the user ask those buyers, before building, whether they would then buy at the current price.
+6. **Treat proof as part of the offer.** Ask whom this buyer could call who has the same size, trade and in-house skills. If nobody, plan which early customer becomes that person. For each reference check consent, what exactly may be said, whether they paid, open problems, and who will still be there on the day. A famous but unlike customer is weak proof.
+7. **Judge a tempting deal outside the segment by what it takes from the segment.** Count the work delayed, by the deadline and at the end of the period. Go through its terms on rights, restrictions and payment one by one. A counter-offer has a concrete small scope, uses nobody the segment needs, and says which terms must change. So does any later return to the deal.
+8. **Decide.** Give one choice, what stops, and what happens to existing customers. Correct a wrong belief plainly, with the figure that disproves it, and grant what the other side has right.
+
+Check before sending:
+
+- **Length:** plan the whole reply, and each part with its own limit, at about 85% of that limit. Count subject lines, greetings, headings and tables. Decide first what to leave out. Write one version of a capped text, the final one with the names and facts buyers need. If it must wait for approval, give the interim wording in one sentence outside it.
+- **Sums:** each figure uses one period, one group and one unit, shows its working, and is the same everywhere. A saving counts only from the date the change is live.
+- **Text to send or publish:** every line is true on the day it goes out. Leave out any price, inclusion, date or capacity that a partner or customer has not confirmed; a warning beside the text is not enough. Use no figure that lets a reader work out a private one.
+- **Slack:** if the plan has none, say so, name what can be trimmed, and say what happens if an approval is late or refused.
+- **Tripwire:** give a date, a number and the action that follows. Set it at what the plan needs, early enough to act. Say what to do if buyers say no and what the shortfall means for cash.
+- **Loose ends:** a customer's open problem gets a dated fix and a word to that customer, not only an explanation. A colleague who disagrees is briefed this week, with the evidence.
+
 ## Scoring
 
-**Goal: 10/10.** Score any tech go-to-market by the Quick Diagnostic at the end: count the rows answered "yes" and map the 7 rows onto a 0-10 scale (roughly 1.4 points per satisfied row).
+**Goal: 10/10.** Score any tech go-to-market by the Quick Diagnostic at the end: `score = round(rows answered "yes" / 7 x 10)`, so 7 rows = 10, 6 = 9, 5 = 7, 4 = 6, 3 = 4, 2 = 3, 1 = 1.
 
 - **9-10:** single dominable beachhead chosen, 10+ in-segment references, whole product complete via partners, evolution-not-revolution positioning, pragmatist-aligned channel -- adoption is accelerating. You've crossed.
-- **5-6:** beachhead picked but whole product or references still thin, or positioning still reads "revolutionary." You're mid-chasm; ship the missing whole-product layers and case studies.
+- **7-8:** beachhead, references, and positioning hold, but two rows still fail, usually channel fit or accelerating adoption. You're landing; fix those before expanding.
+- **4-6:** beachhead picked but whole product or references still thin, or positioning still reads "revolutionary." You're mid-chasm; ship the missing whole-product layers and case studies.
 - **<=3:** multiple beachheads (or none), visionary messaging, MVP-grade product. Classic early-market tactics aimed at the mainstream -- the most common reason to stall.
 
-Report the score, name the failing diagnostic rows, and give the fix for each.
+When the user asked for a score, a rating or an audit, report the score, name the failing diagnostic rows, and give the fix for each, in plain words. For any other request, use the score to check your own work and leave it out of the reply.
 
 ## The Technology Adoption Life Cycle
 
@@ -81,11 +104,11 @@ See: [references/buyer-segments.md](references/buyer-segments.md) when you need 
 | **Competition** | Weak or non-existent | Entrenched incumbents |
 | **Word-of-mouth** | They talk to each other | Siloed, isolated |
 
-**Example (Salesforce):** not "CRM for all businesses" but "sales force automation for inside sales teams at B2B SaaS startups."
+**Example (Salesforce):** not "CRM for all businesses" but "sales force automation for inside sales teams at small B2B tech companies."
 
-**Process:** Brainstorm 20+ segments, score each against the criteria, choose ONE (resist keeping options open), commit to dominating it.
+**Process:** Brainstorm 20+ segments, drop any that fail on pain, whole-product feasibility, or access, score the rest, choose ONE (resist keeping options open), commit to dominating it.
 
-See: [references/beachhead-selection.md](references/beachhead-selection.md) when running the brainstorm-and-score step above -- it has the scoring matrix, weighting, and the target-customer characterization worksheet to pick the one segment.
+See: [references/beachhead-selection.md](references/beachhead-selection.md) when running the brainstorm-and-score step above -- it has the scoring matrix, the gate that rules segments out, the validation checklist for the top 3, and worked scenarios.
 
 ### Step 2: Assemble the Invasion Force
 
@@ -102,8 +125,6 @@ Whole product layers: Generic (what you ship) → Expected (minimum viable) → 
 | **Augmented** | CRM integration, training, support, services, best-practice playbooks |
 | **Potential** | AI optimization, personalization, account-based marketing |
 
-**Critical:** The early majority buys the augmented product; ship only the generic and they won't buy.
-
 **Whole product checklist:**
 - [ ] Core technology (your product)
 - [ ] Complementary products/services (integrations, partner solutions)
@@ -114,7 +135,7 @@ Whole product layers: Generic (what you ship) → Expected (minimum viable) → 
 
 **Partnerships:** Identify gaps between generic and augmented, partner with companies that fill them, go to market jointly for the beachhead.
 
-See: [references/whole-product.md](references/whole-product.md) when mapping your gaps -- it extends the layers above with a 12-row gap-analysis matrix, the 80% rule, support-tier SLAs, and a planning canvas.
+See: [references/whole-product.md](references/whole-product.md) when mapping your gaps -- it extends the layers above with a 12-row gap-analysis matrix, the complete-for-one-use-case rule, support-tier SLAs, and a planning canvas.
 
 ### Step 3: Define the Battle
 
@@ -130,7 +151,7 @@ See: [references/whole-product.md](references/whole-product.md) when mapping you
 
 **Example (early Workday):** For mid-market companies who need modern HR and finance systems, Workday is a cloud-based ERP that delivers consumer-grade UX and fast implementation. Unlike Oracle and SAP, it requires no IT infrastructure and deploys in months, not years.
 
-**Competitive positioning:** The market alternative is often NOT a direct competitor -- it's manual processes, spreadsheets, or legacy systems. Differentiate on a dimension you dominate and make the incumbent's strength irrelevant: Salesforce's "No software" positioning turned feature-rich Siebel's complexity into a weakness.
+**Competitive positioning:** Name two reference points. The market alternative is whoever the segment pays for this job today; it shows the budget you are after. The product alternative is another vendor using your kind of technology; it makes the technology credible, and you beat it on fit for this segment. Differentiate on a dimension you dominate and make the incumbent's strength irrelevant: Salesforce's "No software" positioning turned feature-rich Siebel's complexity into a weakness.
 
 See: [references/positioning.md](references/positioning.md) when filling in the formula above or choosing the competitive alternative to displace -- it has the claim-and-evidence structure and the "make the incumbent's strength irrelevant" patterns.
 
@@ -141,8 +162,8 @@ See: [references/positioning.md](references/positioning.md) when filling in the 
 | Customer Type | How They Buy | Sales Strategy |
 |---------------|--------------|----------------|
 | **Early adopters** | Direct, evangelical CEO | Direct sales, founder-led |
-| **Early majority** | Risk-averse, need proof | Channel partners, references, content marketing |
-| **Late majority** | Commodity, low-touch | Self-service, inside sales |
+| **Early majority** | Risk-averse, need proof | Direct sales backed by same-segment references into the beachhead, with a partner only where the segment already buys through one; broader channel once it is won |
+| **Late majority** | Price-sensitive, from vendors they already use | Turnkey bundles through established vendors, onboarding included |
 
 **For crossing (early majority):** lead with references and case studies; message whole-product completeness, ease, and low risk; position as evolution ("Better X", not "new category"); prove with ROI calculators, free trials, pilots; sell through channels pragmatists trust (analysts, integrators, consultants).
 
@@ -151,9 +172,8 @@ See: [references/positioning.md](references/positioning.md) when filling in the 
 | Early Adopter Messaging | Early Majority Messaging |
 |-------------------------|--------------------------|
 | "Revolutionary new approach" | "Proven solution for [problem]" |
-| "Be the first" | "Join 500 companies like yours" |
-| "Change everything" | "Improve [specific metric] by X%" |
-| "Visionary" | "Pragmatic" |
+| "Be the first" | "[Peer who agreed to be named] uses it for this job" |
+| "Change everything" | "[Specific metric] improved by X%", only as measured at customers like the reader |
 
 See: [references/go-to-market.md](references/go-to-market.md) when building the launch plan -- it details channel selection by buyer type, the reference-and-case-study engine, and pricing/pilot tactics for pragmatists.
 
@@ -167,7 +187,7 @@ See: [references/go-to-market.md](references/go-to-market.md) when building the 
 
 **Anti-pattern:** Jumping to distant segments before dominating the beachhead.
 
-See: [references/expansion.md](references/expansion.md) when sequencing your next 2-3 segments -- adjacency scoring and the bowling-pin ordering rules. For full worked arcs (Salesforce, VMware, Zoom, Atlassian) and stuck-in-the-chasm failures (Palm, Segway), see [references/case-studies.md](references/case-studies.md) when you need a pattern-match for your own situation.
+See: [references/expansion.md](references/expansion.md) when sequencing your next 2-3 segments -- adjacency scoring and the bowling-pin ordering rules. For full worked arcs (Salesforce, VMware, Zoom, Atlassian) and stuck-in-the-chasm failures (Apple Newton, Segway), see [references/case-studies.md](references/case-studies.md) when you need a pattern-match for your own situation.
 
 ## The Tornado: After the Chasm
 
@@ -175,7 +195,7 @@ See: [references/expansion.md](references/expansion.md) when sequencing your nex
 
 **Strategic shift:** before the chasm -- whole product, customization, high touch; during the tornado -- standardization, scalability, distribution.
 
-**Gorilla/chimp/monkey dynamics:** the gorilla (market leader, 80%+ share) takes most of the profit; chimps (strong #2-#3) survive in niches; monkeys struggle. Become the gorilla in your beachhead, then expand.
+**Gorilla/chimp/monkey dynamics:** the gorilla (market leader, usually more than half of the market) takes most of the profit; chimps (strong #2-#3) survive in niches; monkeys struggle. Become the gorilla in your beachhead, then expand.
 
 ## Common Mistakes
 
@@ -210,4 +230,4 @@ For the complete methodology:
 
 ## About the Author
 
-**Geoffrey A. Moore** is a consultant, venture partner, and author whose work at The Chasm Group and Chasm Institute has shaped go-to-market strategy for enterprise technology companies for over 30 years. *Crossing the Chasm* has sold over a million copies and is required reading at business schools and tech companies worldwide.
+**Geoffrey A. Moore** is a consultant, venture partner, and author whose work at The Chasm Group and Chasm Institute has shaped go-to-market strategy for enterprise technology companies for over 30 years.

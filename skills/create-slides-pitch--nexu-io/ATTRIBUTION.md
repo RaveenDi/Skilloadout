@@ -2,7 +2,7 @@
 
 - **Item:** Create Slides Pitch (`create-slides-pitch`)
 - **Original source:** https://github.com/nexu-io/open-design/tree/main/plugins/spec/examples/create-slides-pitch
-- **Repository:** https://github.com/nexu-io/open-design @ `a23b2a34d55d`
+- **Repository:** https://github.com/nexu-io/open-design @ `43b970b4769f`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

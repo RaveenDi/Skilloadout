@@ -2,7 +2,7 @@
 
 - **Item:** Release (`release`)
 - **Original source:** https://github.com/reactive-resume/reactive-resume/tree/main/.agents/skills/release
-- **Repository:** https://github.com/reactive-resume/reactive-resume @ `f477d0043542`
+- **Repository:** https://github.com/reactive-resume/reactive-resume @ `bfac54d1c9c0`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

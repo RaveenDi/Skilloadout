@@ -2,7 +2,7 @@
 
 - **Item:** Principle Prove It Works (`principle-prove-it-works`)
 - **Original source:** https://github.com/michael-denyer/pstack-claude/tree/main/plugins/pstack/skills/principle-prove-it-works
-- **Repository:** https://github.com/michael-denyer/pstack-claude @ `e7a33843782b`
+- **Repository:** https://github.com/michael-denyer/pstack-claude @ `6c45794659d4`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

@@ -1,8 +1,8 @@
 # Attribution
 
 - **Item:** Story Deslop (`story-deslop`)
-- **Original source:** https://github.com/zenstory-ai/oh-story-claudecode/tree/main/skills/story-deslop
-- **Repository:** https://github.com/zenstory-ai/oh-story-claudecode @ `e8899cb6a552`
+- **Original source:** https://github.com/zenstory-ai/oh-story/tree/main/skills/story-deslop
+- **Repository:** https://github.com/zenstory-ai/oh-story @ `7806f35843c1`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

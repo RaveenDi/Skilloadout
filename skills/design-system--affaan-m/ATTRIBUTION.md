@@ -2,7 +2,7 @@
 
 - **Item:** Design System (`design-system`)
 - **Original source:** https://github.com/affaan-m/ECC/tree/main/pi/core/skills/design-system
-- **Repository:** https://github.com/affaan-m/ECC @ `9e53ecea6400`
+- **Repository:** https://github.com/affaan-m/ECC @ `88e768f59660`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

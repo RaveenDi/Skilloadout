@@ -29,7 +29,7 @@ When the user mentions tool calling problems, first infer the route from an expl
 先检查这 3 项：
 
 1. **`description` 太笼统**：写的是“处理数据 / Convert a value / Search things”这种给人读的 docstring，LLM 看不到“这个 tool 解什么具体问题”。看 [debug-flowchart.zh-Hans.md](${CLAUDE_SKILL_DIR}/references/debug-flowchart.zh-Hans.md) Section A。
-2. **多 tool 边界互相重叠**：两个 tool 的 description 都能套到 user query、LLM 选不出来、干脆都不选。
+2. **两个工具都说能查天气，助手该选哪个？** 在工具说明（`description`）里写清楚各自适用的情况，例如一个查现在的天气，另一个查未来一周的预报。
 3. **问题本身用不到 tool**：user query 是“介绍一下 Python”这种纯知识题、tool list 里也没适合的、LLM 直接纯文字回答是正确的。
 
 **怎么修**：把 `description` 从“**做什么**”改写成“**何时用**”。对照 [schema-evolution.zh-Hans.md](${CLAUDE_SKILL_DIR}/references/schema-evolution.zh-Hans.md) 的 bad → good A/B。
@@ -57,7 +57,7 @@ When the user mentions tool calling problems, first infer the route from an expl
 1. **先确认当前支持**：用一个固定的简单 fixture 确认当前 SDK/client 与 model 支持 tool calling；再在相同 fixture、相同设置下比较多次结果。不要从 model 名称或大小推断能力。
 2. **Tool description 没讲“必要前置”**：譬如 `to_percentage` 应该写“Convert a ratio (e.g., 0.31) into percentage. Call this LAST after dividing.”明示顺序。
 
-**对照可跑范例** → [ReAct starter](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/03-react-from-scratch) 跟 [multi-step starter](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/04-multi-step-reasoning)。
+**对照可跑示例** → [ReAct starter](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/03-react-from-scratch) 跟 [multi-step starter](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3/04-multi-step-reasoning)。
 
 ### (d) 从零设计 schema → 走 5 步法
 
@@ -67,7 +67,7 @@ When the user mentions tool calling problems, first infer the route from an expl
 2. **Describe（LLM 视角）**：把 description 写成“**Use this when the user asks to / mentions / wants** ...”格式，不是“This function ...”。
 3. **Type**：每个 param 用正确 type — `number` / `boolean` / `array` / `object`，不要全 `string`。
 4. **Constrain**：`required` 列必填字段；模糊边界用 `enum` 收敛；`description` 补字段用途。
-5. **Error pattern**：执行前验证 tool 名称与 args。把预期的 tool 错误放进关联 call ID 的 `{"error": "...", "retry_hint": "..."}` 结构化结果；非预期异常必须可见并写入 log。重试由应用的有界 policy（次数与规则）决定，不由 LLM 决定。
+5. **Error pattern**　运行前先验证工具名称和参数。遇到预期中的错误，返回 `{"error": "...", "retry_hint": "..."}`，并附上对应的调用标识符（call ID）。遇到意外异常，显示错误并写入日志。程序决定何时可以重试、最多再试几次。例如，查天气超时，最多再试 2 次。助手提出重试请求时，程序要先检查条件和剩余次数。
 
 **Fork template**：直接 copy [single-turn starter.py](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/examples/stage-3/02-multi-tool-selection/starter.py) 或 [multi-turn starter.py](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/examples/stage-3/03-react-from-scratch/starter.py) 的 `TOOLS_SPEC` + `TOOL_IMPL` 结构、改成你的 tool。
 
@@ -88,16 +88,16 @@ When the user mentions tool calling problems, first infer the route from an expl
 
 这个 skill **不**处理：
 
-- **LangChain / LangGraph / CrewAI / Pydantic AI** 等 framework 问题 → 路 Stage 4
+- **LangChain / LangGraph / CrewAI / Pydantic AI** 等 framework 问题 → 路 C3
 - **MCP server / client** 设计 → 路 [cookbook 2：写你的第一个 MCP server](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/resources/cookbook.zh-Hans.md)
-- **Production 监控 / observability / cost tracking** → 路 Stage 7
+- **Production 监控 / observability / cost tracking** → 路 C4
 - **Prompt engineering 一般技巧** → 路 Stage 2
 
 碰到这些情境、直接告诉用户“这个 skill 处理 tool-use mechanics、你这个问题需要 Stage X、建议去看 ...”、不要硬吃下去。
 
 ## Don't
 
-- **不要直接帮用户写一整份 starter.py**——他们需要练 mental model、不是拿到答案 copy-paste。指他们 fork [Stage 3 starters](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3) 后改 `TOOLS_SPEC`。
+- **不要直接帮用户写一整份 starter.py**——他们需要练 mental model、不是拿到答案 copy-paste。指他们 fork [C1 starters](https://github.com/WenyuChiou/awesome-agentic-ai-zh/tree/main/examples/stage-3) 后改 `TOOLS_SPEC`。
 - **症状已明确时不要重问 Step 1**——确认路线后继续；不明确才提问。
 - **不要假设 user 用哪个 SDK 或 model**——先确认当前 tool-calling 支持。
 - **不要把 schema-design 规则背一遍**——[schema cheatsheet](https://github.com/WenyuChiou/awesome-agentic-ai-zh/blob/main/resources/schema-design-cheatsheet.zh-Hans.md) 已经写好，指过去就行。

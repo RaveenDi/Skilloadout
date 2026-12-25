@@ -2,7 +2,7 @@
 
 - **Item:** Fal Ai Media (`fal-ai-media`)
 - **Original source:** https://github.com/affaan-m/ECC/tree/main/.agents/skills/fal-ai-media
-- **Repository:** https://github.com/affaan-m/ECC @ `9e53ecea6400`
+- **Repository:** https://github.com/affaan-m/ECC @ `88e768f59660`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

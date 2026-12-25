@@ -6,7 +6,7 @@ Generated from `data/cases.json` + `data/case-taxonomy.json`. Do not hand-edit.
 
 ## E1 · Woman in Green Summons a Fiery Tree Guardian Against Demons
 
-- Seedance 2.5 · creator: @itsSaira_1 · heat: 88
+- Seedance 2.5 · creator: @itsSaira_1 · heat: 87
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-cinematic-dark-fantasy-battle-16-9-photoreal-shallow-depth-of-field-anamorp-a90377df74d6) · [finished media](https://media.goodcase.ai/cases/ead498a1b98b.mp4) · [poster](https://media.goodcase.ai/cases/4a7f9d53f8c5.jpg) · [original source](https://x.com/itsSaira_1/status/2107685928647160275)
 - Summary: ⚡She didn’t summon a guardian—she awakened the wrath of the earth.🔥 Created with Seedance 2.5 Prompt: Cinematic dark fantasy battle, 16:9, photoreal, shallow d…
 
@@ -18,7 +18,7 @@ Cinematic dark fantasy battle, 16:9, photoreal, shallow depth of field, anamorph
 
 ## E2 · Earbud-Wearing Heroine Moves Vehicles by Telekinesis to Repel Zombies
 
-- Seedance 2.5 · creator: @ZentrixHQ · heat: 88
+- Seedance 2.5 · creator: @ZentrixHQ · heat: 87
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-create-a-30-second-photorealistic-live-action-superhero-apocalypse-movie-scene-c82709fe5d51) · [finished media](https://media.goodcase.ai/cases/15363a8548f2.mp4) · [poster](https://media.goodcase.ai/cases/a96e127522cd.jpg) · [original source](https://x.com/ZentrixHQ/status/2116844865279451613)
 - Summary: This AI video looks like Marvel cut its special effects budget Created by Seedance 2.5 on @makeugc Do you think it should have been made more dynamic and given …
 
@@ -70,7 +70,7 @@ Keep this geography consistent:
 
 ## E3 · A Pink-Haired Woman Driving Beneath Flying Traffic in 2050
 
-- Seedance 2.5 · creator: @Just_sharon7 · heat: 87
+- Seedance 2.5 · creator: @Just_sharon7 · heat: 86
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-situations-in-2050-be-like-0a938337ddb0) · [finished media](https://media.goodcase.ai/cases/f5e2b235f62b.mp4) · [poster](https://media.goodcase.ai/cases/4fad348af447.jpg) · [original source](https://x.com/Just_sharon7/status/2112913908617158822)
 - Summary: Situations in 2050 be like Seedance 2.5 on @DomoAI_ prompt TITLE: POV — DRIVING IN 2050 Create a 10-second ultra-photorealistic futuristic video showing a beaut…
 
@@ -165,7 +165,7 @@ Auth
 
 ## E4 · A Wounded Woman and Arcane Visions in a Gothic Cathedral
 
-- Seedance 2.5 · creator: @itsSaira_1 · heat: 86
+- Seedance 2.5 · creator: @itsSaira_1 · heat: 85
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-sequence-of-shots-for-a-dark-fantasy-cinematic-video-9b5d4cc42091) · [finished media](https://media.goodcase.ai/cases/9c6af70f2b57.mp4) · [poster](https://media.goodcase.ai/cases/9b53e907e410.jpg) · [original source](https://x.com/itsSaira_1/status/2110223060066521421)
 - Summary: From her pain, a dark power rises, unleashing a force that even the shadows fear. ⚡ Created with Seedance 2.5 Prompt: Sequence of shots for a dark fantasy cinem…
 
@@ -192,7 +192,7 @@ blurry, low quality, distorted, deformed, extra limbs, bad anatomy, modern cloth
 
 ## E5 · A Delivery Through Venice as It Folds into a Sphere
 
-- Seedance 2.5 · creator: @Just_sharon7 · heat: 86 · stability: 79
+- Seedance 2.5 · creator: @Just_sharon7 · heat: 85 · stability: 79
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-watch-venice-become-a-sphere-a2018a3e4d6b) · [finished media](https://media.goodcase.ai/cases/6fad135f851f.mp4) · [poster](https://media.goodcase.ai/cases/e5c7676644ab.jpg) · [original source](https://x.com/Just_sharon7/status/2100541954685895043)
 - Summary: Watch Venice become a sphere Seedance 2.5 on @FishCreativeHQ Prompt [Image 1](image_1) is the face and identity reference. A young Korean woman in her early twe…
 
@@ -221,7 +221,7 @@ Prompt
 
 ## E6 · A Nun Becomes an Angel and Slays Demons in a Ruined Cathedral
 
-- Seedance 2.5 · creator: @itsSaira_1 · heat: 85
+- Seedance 2.5 · creator: @itsSaira_1 · heat: 84
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-a-cinematic-30-second-sequence-starting-in-a-dark-ruined-gothic-cathedral-at-n-ff745f107b14) · [finished media](https://media.goodcase.ai/cases/81e4ed08bc6b.mp4) · [poster](https://media.goodcase.ai/cases/605e835bd0b1.jpg) · [original source](https://x.com/itsSaira_1/status/2108765927194198397)
 - Summary: ⚡One warrior queen, a thousand demons, and a fight for survival. Created with Seedance 2.5 Prompt: A cinematic 30-second sequence starting in a dark, ruined got…
 
@@ -236,7 +236,7 @@ blurry, low quality, distorted, deformed, bad anatomy, extra limbs, poorly drawn
 
 ## E7 · Muscular Man Becomes a Moon Guardian to Face Trolls in a Cathedral
 
-- Seedance 2.5 · creator: @itsSaira_1 · heat: 85
+- Seedance 2.5 · creator: @itsSaira_1 · heat: 84
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-scene-1-wand-trolls-setup-0-00-0-03-5b9c643f99ce) · [finished media](https://media.goodcase.ai/cases/ab75ef7be18f.mp4) · [poster](https://media.goodcase.ai/cases/04e5a525e474.jpg) · [original source](https://x.com/itsSaira_1/status/2109129359441457193)
 - Summary: When magic awakens, everything changes. ✨ Created with Seedance 2.5 Prompt: SCENE 1: Wand & Trolls Setup (0:00 - 0:03) Cinematic wide shot, a muscular long-hair…
 
@@ -261,7 +261,7 @@ low quality, low resolution, blurry, distorted face, extra limbs, bad anatomy, d
 
 ## E8 · Female Shinobi Summons a Black Dragon to Battle a Temple Demon
 
-- Seedance 2.5 · creator: @AiWithHani · heat: 85 · stability: 73
+- Seedance 2.5 · creator: @AiWithHani · heat: 84 · stability: 73
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-the-shadow-dragon-awakens-7717a96f1fd3) · [finished media](https://media.goodcase.ai/cases/47abc8c22df0.jpg) · [original source](https://x.com/AiWithHani/status/2114920377491374508)
 - Summary: Say Hello to AI and Bye to Hollywood 🔥 🎬 Seedance 2.5 on Higgsfield 🧩 Prompt: The Shadow Dragon Awakens 🐉 Create an ultra-photorealistic Japanese dark fanta…
 

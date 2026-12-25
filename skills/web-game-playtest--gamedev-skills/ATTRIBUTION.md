@@ -2,7 +2,7 @@
 
 - **Item:** Web Game Playtest (`web-game-playtest`)
 - **Original source:** https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/web-engines/web-game-playtest
-- **Repository:** https://github.com/gamedev-skills/awesome-gamedev-agent-skills @ `70affc740b09`
+- **Repository:** https://github.com/gamedev-skills/awesome-gamedev-agent-skills @ `2edd54a2af72`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

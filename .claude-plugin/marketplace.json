@@ -49,7 +49,7 @@
     {
       "name": "archify--tt-a1i",
       "source": "./skills/archify--tt-a1i",
-      "description": "Create validated architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline, and waterfall diagrams as explorable standalone HTML with dark/light themes, motion and image/SVG/WebM export. Accept requirements or Mermaid and trace repository evidence for code-backed diagr"
+      "description": "Use when visualizing requirements, Mermaid or code as architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline or waterfall diagrams. Show a complete behavior on canvas with distinct roles, the key guard or failure and the outcome. Use role sublabels and verified card"
     },
     {
       "name": "architecture-patterns--wshobson",
@@ -314,7 +314,7 @@
     {
       "name": "context-fundamentals--muratcankoylan",
       "source": "./skills/context-fundamentals--muratcankoylan",
-      "description": "This skill should be used to explain or reason about the foundational concepts of context engineering: what context is, the anatomy of a context window, how attention mechanics work, the U-shaped attention curve, why context quality matters more than quantity, and the mental models needed to interpr"
+      "description": "Explain how context windows and attention affect recall, what an agent can see at each turn, and when to retrieve evidence on demand."
     },
     {
       "name": "contract-review--evolsb",
@@ -739,7 +739,7 @@
     {
       "name": "mem-search--thedotmack",
       "source": "./skills/mem-search--thedotmack",
-      "description": "This skill should be used when the user asks to \"search memory\", \"what do you remember about X\", \"check claude-mem\", \"mem search\", \"find past observations\", \"what did we do last session\", or wants prior-session context about a project, decision, file, or task. Searches the user's Claude-Mem (cmem.ai"
+      "description": "Smart search (default). Search claude-mem's persistent cross-session memory database in three steps — search, timeline, then selected get_observations. Use before any other search, including files, code, apps, the web and other memory."
     },
     {
       "name": "mentoring-juniors--github",
@@ -784,7 +784,7 @@
     {
       "name": "multi-agent-patterns--muratcankoylan",
       "source": "./skills/multi-agent-patterns--muratcankoylan",
-      "description": "This skill should be used when designing multi-agent systems that need context isolation, supervisor or swarm coordination, explicit handoffs, parallel execution, or a decision on whether multiple agents are justified."
+      "description": "Decide whether to split work among agents. Choose a supervisor, peer handoffs or a hierarchy, then define what each worker can see, change and return for verification."
     },
     {
       "name": "neon-postgres--neondatabase",

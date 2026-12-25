@@ -2,7 +2,7 @@
 
 - **Item:** Video Template Frame Play Mode (`video-template-frame-play-mode`)
 - **Original source:** https://github.com/nexu-io/open-design/tree/main/plugins/_official/video-templates/frame-play-mode
-- **Repository:** https://github.com/nexu-io/open-design @ `a23b2a34d55d`
+- **Repository:** https://github.com/nexu-io/open-design @ `43b970b4769f`
 - **License:** Apache-2.0 (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

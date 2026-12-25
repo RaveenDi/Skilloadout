@@ -4,10 +4,13 @@
 # يُستدعى بواسطة خطاف Stop للإبلاغ عن حالة اكتمال المهمة
 
 # Explicit creation validation; the existing localized advisory path stays unchanged.
+# --gate is the automatic Stop check that gate-stop.sh runs.
+GATE=0
 VALIDATE=0
 VALIDATION_PLAN=""
 for _arg in "$@"; do
     case "$_arg" in
+        --gate) GATE=1 ;;
         --validate) VALIDATE=1 ;;
         *) [ -z "$VALIDATION_PLAN" ] && VALIDATION_PLAN="$_arg" ;;
     esac
@@ -21,7 +24,7 @@ fi
 # sessions that share a cwd with a plan but never opted into it.
 [ "${PLANNING_DISABLED:-}" = "1" ] && [ "$VALIDATE" -eq 0 ] && exit 0
 
-[ "$VALIDATE" -ne 0 ] || PLAN_FILE="${1:-task_plan.md}"
+[ "$VALIDATE" -ne 0 ] || PLAN_FILE="${VALIDATION_PLAN:-task_plan.md}"
 
 if [ "$VALIDATE" -eq 0 ] && [ ! -f "$PLAN_FILE" ]; then
     # Automatic gate checks have nothing to report without a plan (header:
@@ -153,11 +156,11 @@ PLAN_COUNTS=$(LC_ALL=C awk '
         { sub(/\r$/, "") }
         scan_plan_line($0) { next }
         { $0 = visible_line }
-        /^ ? ? ?### المرحلة([0-9:]|-[0-9])/ { finish_phase(); malformed_heading = 1; next }
-        /^ ? ? ?### المرحلة([ \t]|$)/ {
+        /^ ? ? ?###[ \t]+المرحلة([0-9:]|-[0-9])/ { finish_phase(); malformed_heading = 1; next }
+        /^ ? ? ?###[ \t]+المرحلة([ \t]|$)/ {
             finish_phase(); total++; in_phase = 1; heading = $0
         }
-        !/^ ? ? ?### المرحلة([ \t]|$)/ && /^ ? ? ?(###|##|#)([ \t]|$)/ { finish_phase() }
+        !/^ ? ? ?###[ \t]+المرحلة([ \t]|$)/ && /^ ? ? ?(###|##|#)([ \t]|$)/ { finish_phase() }
         in_phase {
             if (open_task) has_open_task = 1
             read_status($0)
@@ -188,7 +191,7 @@ fi
 if [ "$UNKNOWN" -ne 0 ]; then
   echo "[planning-with-files] Plan format or read error: phase completion unavailable."
 elif [ "$COMPLETE" -eq "$TOTAL" ] && [ "$TOTAL" -gt 0 ]; then
-    echo "[planning-with-files-ar] اكتملت جميع المراحل ($COMPLETE/$TOTAL). إذا كان لدى المستخدم عمل إضافي، أضف مراحل في task_plan.md قبل البدء."
+    [ "$GATE" -eq 1 ] || echo "[planning-with-files-ar] اكتملت جميع المراحل ($COMPLETE/$TOTAL). إذا كان لدى المستخدم عمل إضافي، أضف مراحل في task_plan.md قبل البدء."
 else
     echo "[planning-with-files-ar] المهمة قيد التنفيذ ($COMPLETE/$TOTAL مرحلة مكتملة). حدّث progress.md قبل التوقف."
     if [ "$IN_PROGRESS" -gt 0 ]; then

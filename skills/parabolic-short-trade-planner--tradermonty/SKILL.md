@@ -49,7 +49,7 @@ Do NOT invoke for:
 
 ## Prerequisites
 
-- **FMP API key:** Required. Set `FMP_API_KEY` or pass `--api-key` for the Phase 1 screener. Some symbol quote and history requests are refused on the free FMP plan (HTTP 402/403); the run then stops with a plan-restriction error and a paid plan may be needed (see `docs/en/getting-started.md#fmp-plans`).
+- **FMP API key:** Set `FMP_API_KEY` or pass `--api-key` for live Phase 1. A CSV only replaces the symbol list. Plan restrictions (HTTP 402 or a plan-related 403) can limit coverage. The scan stops if no symbol has usable price history (see `docs/en/getting-started.md#fmp-plans`).
 - **Alpaca API keys:** Optional. Set `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` for live borrow checks in Phase 2 and for live 5-minute bars in Phase 3. Without them Phase 2 falls back to `ManualBrokerAdapter` and marks candidates `watch_only`. Offline runs: Phase 1 `screen_parabolic.py --dry-run --fixture <path>`, Phase 2 `generate_pre_market_plan.py --broker none`, Phase 3 `monitor_intraday_trigger.py --bars-source fixture --bars-fixture <path>`.
 - **Python:** 3.9+ with `pandas-market-calendars==5.2.2` and `requests>=2.31.0` (see `requirements.txt`).
 
@@ -189,6 +189,27 @@ carries an additive `data_quality` block (`universe_size`,
 `symbols_attempted`, `symbols_evaluated`, `price_fetch_failures`). Read a
 zero-candidate report together with that block before treating it as "no
 setups".
+
+Phase 1 JSON also carries the top-level `evaluation_coverage` block (schema
+1.0): the distinct declared universe symbols, evaluated count, not-evaluated
+count by reason, and verdict (`complete`, `partial` or `not_evaluable`). The
+universe is the resolved live list (S&P 500 or CSV first column) or the dry-run
+fixture tickers, counted once. A symbol is evaluated when usable bars reach a
+candidate score or a measured rejection. `--top` and `--watch-min-grade` do not
+change coverage. Reasons include `insufficient_history`, `not_requested`, and
+the live fetch reasons `rate_limited`, `plan_gated`, `provider_error`,
+`missing_data` and `invalid_data`. A candidate whose live profile fetch failed
+or whose profile has no usable market cap (the size floor cannot be checked)
+stays in `candidates` with `evaluation_unavailable.profile` set to the reason and
+is not evaluated. Phase 2 lists it as the blocking manual reason
+`phase1_profile_unverified:<reason>`. A symbol is `invalid_data` when a high,
+low or close in its history, or an open or volume in the latest 21 sessions, is
+missing or unusable.
+Markdown and stdout show evaluated / total, the verdict and the reasons. A
+zero-candidate report with `partial` or `not_evaluable` coverage says
+**undetermined**; existing `ZERO_RESULT_REASON` codes and exit behavior are
+unchanged. `data_quality` keeps its legacy attempted / price-fetch-failure
+meaning; `evaluation_coverage` is authoritative for coverage.
 
 ## Resources
 

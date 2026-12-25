@@ -11,6 +11,7 @@
 import hashlib
 import json
 import re
+import stat
 import sys
 import os
 from pathlib import Path
@@ -210,21 +211,29 @@ def claude_session_cwd(session_file: Path) -> Optional[str]:
                 if not line:
                     break
                 data = json_loads(line)
-                if data:
-                    cwd = data.get('cwd')
-                    if isinstance(cwd, str) and cwd:
-                        return cwd
+                if isinstance(data, dict) and 'cwd' in data:
+                    # An invalid first identity cannot be repaired by a later record.
+                    cwd = data['cwd']
+                    if not isinstance(cwd, str) or '\0' in cwd:
+                        return None
+                    return cwd if cwd.startswith('/') or Path(cwd).is_absolute() else None
     except OSError:
         return None
     return None
 
 
 def same_project_path(left: str, right: str) -> bool:
-    """Compare two absolute paths the way the host filesystem would."""
-    a, b = normalize_for_compare(left), normalize_for_compare(right)
-    if os.name == 'nt':
-        a, b = a.lower(), b.lower()
-    return a == b
+    """Match recorded cwd against the requested project without inferring a base."""
+    if not Path(left).is_absolute():
+        # Windows can compare two explicit POSIX paths literally. Never supply
+        # a missing drive from the caller's current directory.
+        return left.startswith('/') and left == right
+    try:
+        if os.name == 'nt' and right.startswith('/'):
+            right = normalize_path(right)  # Git Bash project argument
+        return Path(left).resolve() == Path(os.path.expanduser(right)).resolve()
+    except (OSError, RuntimeError, ValueError):
+        return False
 
 
 def frame_untrusted_context(kind: str, text: str, limit: int = 65536) -> str:
@@ -283,7 +292,6 @@ def filter_sessions_by_cwd(sessions: List[Path], project_path: str) -> Tuple[Lis
     غير مباشر للمطالبات.
     Returns (sessions_to_use, notice).
     """
-    project_cmp = normalize_path(project_path)
     mine: List[Path] = []
     unknown: List[Path] = []
     foreign: List[str] = []
@@ -291,7 +299,7 @@ def filter_sessions_by_cwd(sessions: List[Path], project_path: str) -> Tuple[Lis
         cwd = claude_session_cwd(session)
         if cwd is None:
             unknown.append(session)
-        elif same_project_path(cwd, project_cmp):
+        elif same_project_path(cwd, project_path):
             mine.append(session)
         else:
             foreign.append(cwd)
@@ -308,7 +316,7 @@ def filter_sessions_by_cwd(sessions: List[Path], project_path: str) -> Tuple[Lis
         return [], (
             "[planning-with-files] تم تخطي استئناف الجلسة: "
             f"{safe_project_label(sorted(set(foreign))[0])} و"
-            f"{safe_project_label(project_cmp)} يشتركان في مجلد "
+            f"{safe_project_label(normalize_path(project_path))} يشتركان في مجلد "
             "سجلات الجلسات نفسه، لذلك لا ينتمي أي سجل هنا إلى المشروع المطلوب."
         )
     if unknown:
@@ -375,7 +383,7 @@ def is_codex_project_session(session: Path, project_cmp: str) -> bool:
     if isinstance(source, dict) and 'subagent' in source:
         return False
     cwd = codex_meta_cwd(meta)
-    return bool(cwd and normalize_for_compare(cwd) == project_cmp)
+    return bool(cwd and same_project_path(cwd, project_cmp))
 
 
 def get_codex_sessions(project_path: str) -> Iterable[Path]:
@@ -618,27 +626,54 @@ def emit_metadata_report(runtime_name: str, unsynced_count: int) -> None:
     print(f"بيئة التشغيل: {runtime_name}")
     print(f"عدد المدخلات غير المتزامنة: {unsynced_count}")
     print("لا يتضمن وضع البيانات الوصفية مقتطفات من المحادثة.")
-    print("استخدم session-catchup.py --replay لفحص مقتطفات محدودة من المشروع نفسه.")
+    print("عرض المقتطفات يتطلب طلبًا صريحًا منفصلًا من المستخدم.")
 
 
 def parse_cli_args(argv: List[str]) -> Tuple[str, str]:
     """أعد (الوضع، مسار المشروع)، مع منع قراءة سجل المضيف افتراضيًا."""
-    mode = 'no-history'
+    mode: Optional[str] = None
     project_path: Optional[str] = None
     for arg in argv[1:]:
-        if arg == '--no-history':
-            mode = 'no-history'
-        elif arg == '--metadata':
-            mode = 'metadata'
-        elif arg == '--replay':
-            mode = 'replay'
+        if arg in ('--no-history', '--metadata', '--replay'):
+            if mode is not None and mode != arg[2:]:
+                raise SystemExit("حدّد وضعًا واحدًا فقط لسجل الجلسات")
+            mode = arg[2:]
         elif arg.startswith('-'):
             raise SystemExit(f"خيار غير معروف: {arg}")
         elif project_path is None:
             project_path = arg
         else:
             raise SystemExit("يمكن تحديد مسار مشروع واحد فقط")
-    return mode, project_path or os.getcwd()
+    return mode or 'no-history', project_path or os.getcwd()
+
+
+def has_project_plan(project_path: str) -> bool:
+    """Check for a real root file or a direct named plan before reading history."""
+    def plain(path, kind):
+        try:
+            info = path.lstat()
+        except (OSError, ValueError):
+            return False
+        return kind(info.st_mode) and not (
+            getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+        )
+
+    project = Path(project_path)
+    if any(plain(project / name, stat.S_ISREG) for name in PLANNING_FILES):
+        return True
+    plans = project / '.planning'
+    if not plain(plans, stat.S_ISDIR):
+        return False
+    try:
+        # Match resolve-plan-dir.sh's slug_is_valid and skip linked directories.
+        return any(
+            re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9._-]*', entry.name)
+            and plain(entry, stat.S_ISDIR)
+            and plain(entry / 'task_plan.md', stat.S_ISREG)
+            for entry in plans.iterdir()
+        )
+    except OSError:
+        return False
 
 
 def main():
@@ -649,11 +684,7 @@ def main():
     if mode == 'no-history':
         return
 
-    # Check if planning files exist (indicates active task)
-    has_planning_files = any(
-        Path(project_path, f).exists() for f in PLANNING_FILES
-    )
-    if not has_planning_files:
+    if not has_project_plan(project_path):
         # No planning files in this project; skip catchup to avoid noise.
         return
 
@@ -707,12 +738,6 @@ def main():
                 print(frame_untrusted_context('transcript', f"{assistant_label}: {msg['content'][:300]}"))
             if msg.get('tools'):
                 print(frame_untrusted_context('transcript', f"  الأدوات: {', '.join(msg['tools'][:4])}"))
-
-    print("\n--- التوصيات ---")
-    print("1. نفّذ: git diff --stat")
-    print("2. اقرأ: task_plan.md و progress.md و findings.md")
-    print("3. حدّث ملفات التخطيط بناءً على السياق أعلاه")
-    print("4. تابع المهمة")
 
 
 if __name__ == '__main__':

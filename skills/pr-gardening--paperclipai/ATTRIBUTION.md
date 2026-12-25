@@ -2,7 +2,7 @@
 
 - **Item:** Pr Gardening (`pr-gardening`)
 - **Original source:** https://github.com/paperclipai/paperclip/tree/master/.agents/skills/pr-gardening
-- **Repository:** https://github.com/paperclipai/paperclip @ `8a32a7d10ba1`
+- **Repository:** https://github.com/paperclipai/paperclip @ `fc2ec345e0a8`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

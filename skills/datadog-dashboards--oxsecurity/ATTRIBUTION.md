@@ -2,7 +2,7 @@
 
 - **Item:** Datadog Dashboards (`datadog-dashboards`)
 - **Original source:** https://github.com/oxsecurity/megalinter/tree/main/.claude/skills/datadog-dashboards
-- **Repository:** https://github.com/oxsecurity/megalinter @ `ed7c62d26736`
+- **Repository:** https://github.com/oxsecurity/megalinter @ `ccb09f2b25b4`
 - **License:** Apache-2.0 (resolved via skill)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

@@ -381,7 +381,9 @@ into several stable anchors that each look like the only one. Decide the
 scope once, at install, and pin it. **One plural case is legitimate and
 is not a shard:** logs deliberately kept apart because their observation
 bodies carry task context that does not travel, over skills that are
-nonetheless installed globally and therefore shared. Read the multi-log
+nonetheless installed globally and therefore shared; a log a project keeps
+because its details must not leave it is this case, and sessions working
+in that project write there. Read the multi-log
 block in `weekly-review.md` before consolidating anything — it defines
 that case and the aggregate review that serves it. A reader who stops at
 this paragraph consolidates a set that was meant to stay separate.
@@ -1225,7 +1227,10 @@ workspace probe AND the session-start skill loads, named, in one batched
 call; the tier-2 line above is the template. The failure shape: a line naming only the probe
 fires the probe and leaves the loads to a project config that arrives late
 or intermittently, so the first batch carries the probe alone and the
-skills load a batch later. The review's activation regression pass checks
+skills load a batch later. Where that line enumerates lookup commands, the
+enumeration covers every Skill load in the batch, the task's own skill
+included: an enumerated list reads as the complete batch, and a load it
+leaves out runs its lookup a batch late. The review's activation regression pass checks
 for it (`weekly-review.md`, Step 1).
 
 **A deferred probe tool moves the probe to batch 2.** In a cloud session
@@ -1560,7 +1565,8 @@ and its writes deferred.
 1. Run the read steps normally: the scan, the review-date check, the
    per-skill lookup. A read-only session is fully observant. Run them
    in a command of their own, without the scan's `checkpoints.log`
-   append: a mode can refuse a command that mixes a read with a write as
+   append, and the lookup with `--query-only`, since its default form
+   appends a `loaded` line: a mode can refuse a command that mixes a read with a write as
    a whole, and the refusal takes the reads with it. The scan script
    writes that line, so a mode that refuses it gets the flat reads
    (`observation-scan.md`, "A refused snippet is a degraded path, never a
@@ -1575,7 +1581,9 @@ and its writes deferred.
 4. Flush in the first write-capable turn, before other work, running
    the id snippet (or the helper) before each write. End the deferred
    `checkpoints.log` line with `(deferred from <mode>)`, so a reader of
-   the file dates the protocol to the session start, not to the flush.
+   the file dates the protocol to the session start, not to the flush;
+   a held-back lookup's line is written by `skill-load.sh <root> <skill>
+   --deferred "<mode>"`, one call per skill, never by hand.
 
 Tell the two apart by the refusal's own words: a mode names itself and
 refuses every write, a gatekeeper names a classifier or a rule and
@@ -1880,8 +1888,9 @@ workspace folder (one `ls` of its absolute path, through the tool that
 reaches it; in a bridged session whose device server is still connecting,
 a tool search for the device file tools, then the listing as the first
 call of batch 2 — never a shell command in its place), then invoke
-<skills>", and keep the probe's procedure and failure handling in the
-skill. The clause names the channel so a run that reads only the prompt
+<the session-start skills> and <the task's skill>, each with its lookup",
+the task's skill named beside the session-start ones, and keep the probe's
+procedure and failure handling in the skill. The clause names the channel so a run that reads only the prompt
 cannot substitute a shell command for the probe. Every other path or file
 the prompt names follows the seeded-pointer rule beside the session-start
 hook: the stable name, never a dated instance.
@@ -2078,10 +2087,12 @@ the lookup for that file's name with `--query-only` (no load rides with
 it, so no `loaded` line); its open entries shape the brief. Install state
 reaches a delegate only as measured: the brief states the digest compared
 and the installed mirror's sync time, never an "installed" relayed from
-the user's summary or another run's report. A controller
-that dispatches a specialist outside its own harness puts one line in
-the task context — `task-observer: the controller observes; report
-observations in your handoff` — because the specialist cannot see its
+the user's summary or another run's report. Every delegate brief names
+the exemption in one line, for a subagent and for a specialist outside
+the controller's own harness alike — `task-observer: you are a subagent
+of a session that runs it; do not run its Session Start Protocol or write
+to the log; report observations in your handoff` — because a subagent can
+read the activation block as its own rule and a specialist cannot see its
 caller. A controller that starts another agent tool through a script
 also sets `TASK_OBSERVER_ROLE=child` in that launcher's environment: a
 role line is a sentence the child must prefer over the activation block
@@ -2207,7 +2218,11 @@ first turn after any of them the protocol runs again in full — storage
 probe, frontmatter scan, review trigger, and the per-skill grep for every
 skill the task in front of you needs. Where the CLAUDE.md structural
 trigger reaches the resumed context it re-invokes the skill; do not rely on
-it having done so.
+it having done so. The re-run ends with one visible write: a line in
+`skill-observations/checkpoints.log` stating the resume, from which the
+every-3rd-completion count and the deliverable-event flush restart. A
+summary that lists earlier observation ids reads as logging already done;
+the line makes the restart a write, not a memory of earlier writes.
 
 **The rule that must hold late in a session sits early in SKILL.md.** A
 harness can re-supply the skill after a compaction as a copy cut short

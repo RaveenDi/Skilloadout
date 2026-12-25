@@ -1,19 +1,17 @@
 ---
 name: improve-app
-description: 'Guided journey from a shipped app that works but feels rough to a product that fits the job, flows without friction, reads clearly, and persuades honestly. Orchestrates nine skills phase by phase - jobs-to-be-done, ux-heuristics, design-everyday-things, refactoring-ui, microinteractions, made-to-stick, influence-psychology, high-perf-browser, steve-jobs-design-review - asking the user questions at every decision point and recording results in the project docs/ folder (CUSTOMER.md, DESIGN.md, POSITIONING.md, IMPROVE-APP-PLAN.md) so the journey resumes across sessions. Use when the user wants to fix a clunky product, cut UX friction, sharpen in-app copy, or says ''the app works but feels rough''. Not for code, tests, or hardening - use improve-code-quality (fresh prototype) or remove-technical-debt (aged); no app yet, create-app; needs growth loops, grow-app; marketing-site friction, improve-website; one leaking flow, conversion-optimization. For one framework in isolation, invoke that skill directly.'
+description: 'Load before you fix a screen, button, message or flow in a live app, or decide what to cut from it, even for a single complaint. Use for "the app is clunky", confusing screens or text, or slow interactions. Users like it but do not come back: grow-app.'
 license: MIT
 metadata:
   author: wondelai
-  version: "2.0.2"
+  version: "2.2.0"
 ---
 
 # Improve an App
 
-The app already ships and works — users, screens, a real flow — but the experience feels rough where it
-should feel effortless. Across nine phases this journey fixes what users feel, in evidence order: re-anchor
-on the job, remove friction, polish the look and the moments, sharpen the words, persuade honestly, and end
-with a review brutal enough to cut. It is interactive (the agent asks before deciding) and resumable (state
-lives in `docs/`). Code-level causes route out to the code journeys — this pass fixes the product experience.
+The app already ships and works, but the experience feels rough where it should feel effortless. Use this
+skill in one of two ways: answer a concrete request directly (see Working a Case, the usual way), or run the
+guided journey of nine phases, which asks before deciding and keeps its state in `docs/`.
 
 ## Core Principle
 
@@ -21,8 +19,28 @@ lives in `docs/`). Code-level causes route out to the code journeys — this pas
 polish, sharpen the words, persuade honestly, and end with a review brutal enough to cut.** A prettier
 screen on a confusing flow loses users at the same rate — the order of the phases is the whole game.
 
-This skill sequences the phases, asks the decision questions, and records what you decide. The nine
-constituent skills carry the method — invoke them rather than improvising their frameworks.
+## Working a Case
+
+When the user describes a situation and lists what they want back, answer that in one reply. No tracker, intake questions, phases or severity scores. Unless asked, leave this skill and its steps out of the reply.
+
+1. **List before writing.** Note every item asked for, limit, fixed rule, date, person, quote and odd remark. Each one is dealt with in the reply or left out on purpose.
+2. **Plan the length.** Aim for about 85% of the limit, tables and screen texts included, and decide first what to leave out. A message with its own limit gets the same margin: for 200 words, write about 165, greeting and sign-off included. Cut any prose that repeats a table.
+3. **Walk the flow as the user.** At each moment, ask what they see, what they now believe, and what they can do next. Find where most people are lost or misled, and give its share of the whole as well as the count.
+4. **Test every belief in the request,** including those of colleagues and specialists. Where the evidence disagrees, say so plainly with the figure. Ask how each number came about, whom it leaves out, and who could have taken the step at all.
+5. **Choose within the capacity given.** Add up the effort. Compare today, the user's own idea and your plan in the same units. Put the item that is safest to drop last and give the result without it. For each item left out, give its size, its gain and the reason.
+6. **Write screens in reading order, with final words.** What people need for the decision stands above the buttons, and each button names its result. Use one word for one thing in every text.
+7. **Cover the states beside the normal path:** waiting, empty, refused, not available, connection lost, already done by this user or someone else, and coming back later. When the app does not know the outcome, the text says so, says what not to do meanwhile, and says what happens next. If one user's action is shown to another, check what they may see.
+8. **Make each text true when it is read.** A notice sent ahead speaks of the future. Include the cost, limit or deadline that applies to this reader now, and show a deadline as early as you can.
+9. **Protect the rollout.** If the proof comes from a small group, name the check to run before everyone gets the change and what ships if it fails. Before you add an undo, check whether anyone else already relies on the result.
+10. **Set the test and the measure.** Recruit people who recently had the problem. Tie each result to a specific design change, and name one result that would prove your diagnosis wrong. Measure the main problem on its own, as a rate against its baseline, next to a figure the change should not move. Say when a target is your judgement, and what to do if the number does not move.
+
+Before sending, check:
+
+- **Figures:** recompute each total and share, and round the same way everywhere, so that the difference between two rounded figures still matches the saving you state.
+- **Causes:** counts show where people leave; a few sessions or quotes only suggest why. Keep that caution in the one-line pitch too, and never credit a whole loss to one cause there.
+- **Consistency:** no text points to a screen, button or date that your own fallback plan removes. Every fixed rule still holds at every step.
+- **Side effects:** if a new text or rule gives people a reason to behave worse, say so in one line.
+- **Texts for others:** the answer comes first, then the strongest figure, then what would change the answer. Promise only what is agreed, and flag any design detail the builders' estimates may not cover.
 
 ## Journey Map
 
@@ -40,6 +58,8 @@ constituent skills carry the method — invoke them rather than improvising thei
 
 ## Operating Rules
 
+These rules, the intake and the phases apply only to the full guided journey. For a direct request, follow [Working a Case](#working-a-case).
+
 1. **Resume first.** Before anything else, read `docs/IMPROVE-APP-PLAN.md` and every artifact in the Journey Map. If the tracker exists, summarize the journey state in 3-5 lines and ask which phase to enter. Done when the user has confirmed an entry point. A journey with a tracker is resumed, never restarted.
 2. **Intake on first run only.** No tracker: run the Intake below, then create `docs/IMPROVE-APP-PLAN.md` with every phase statused `pending | in-progress | awaiting-evidence | done | deferred: reason | skipped: reason`. Done when the tracker exists and the user has confirmed the phase plan.
 3. **Phase entry.** Announce: what the phase does, the decision it forces, the artifact it produces, rough effort. Offer proceed / skip / defer — phases marked GATE may be deferred, never skipped. Mark the phase `in-progress` on proceed. Done when the user chose.
@@ -47,7 +67,7 @@ constituent skills carry the method — invoke them rather than improvising thei
 5. **In-phase decisions.** Ask every question under "Decide with the user" — with concrete options and your recommendation. Record the choice in the tracker's Key Decisions. A decision made silently is a defect.
 6. **Phase exit.** Present the draft artifact content for sign-off before writing. On approval: write or extend the docs/ files, update the tracker (status, Key Decisions, Next Actions). Done when the files are written and the phase row shows `done`.
 7. **Artifact discipline.** Read before writing; create a file only if missing, otherwise extend — add or update your sections, preserve everyone else's. Files are UPPERCASE in `docs/`. Every recommendation lands as a checkbox or a table row with owner and priority. See [references/artifact-templates.md](references/artifact-templates.md) when creating a docs/ file for the first time — create it from the full skeleton (all section headings), then fill the sections your phase names.
-8. **Evidence before redesign; persuasion stays honest.** No UI or copy change ships without an audit or evidence row from Phases 1-3 behind it — a change with no finding behind it goes back to the audits. Every shipped change lands in docs/EXPERIMENTS.md with a pre-committed metric. Every in-app scarcity cue, social-proof claim, and upgrade promise must be true — replace any tactic that needs invented evidence with one that uses evidence you have.
+8. **Evidence before redesign; persuasion stays honest.** No UI or copy change ships without a finding behind it from an audit in this journey, whichever phase ran it — a change with no finding goes back to the audits. Every shipped change lands in docs/EXPERIMENTS.md with a pre-committed metric. Every in-app scarcity cue, social-proof claim, and upgrade promise must be true — replace any tactic that needs invented evidence with one that uses evidence you have.
 
 ## Intake
 
@@ -71,7 +91,7 @@ the plan. Done when `docs/IMPROVE-APP-PLAN.md` exists with every phase statused 
 
 ### Phase 1 — Re-anchor on the job the app is hired for (jobs-to-be-done) — GATE
 
-**Purpose:** Name the job users hire the app for and where it underdelivers, before any screen changes; Phases 2-9 may only fix what an audit or finding in Phases 1-3 flags.
+**Purpose:** Name the job users hire the app for and where it underdelivers, before any screen changes; Phases 2-9 may only fix what an audit or finding in this journey flags.
 
 **Brief (fallback):** Customers hire a product to make progress in a circumstance. State the job as "When [situation], I want to [motivation], so I can [outcome]" — never naming the app; every job has three dimensions (functional, emotional, social), and omitting one loses why users stay. Track first use vs repeated use (Big Hire vs Little Hire), and map alternatives including non-consumption and improvised workarounds.
 
@@ -101,7 +121,7 @@ the plan. Done when `docs/IMPROVE-APP-PLAN.md` exists with every phase statused 
 
 **Purpose:** Make the wrong action hard and every outcome legible — where users act wrong, the design misled them, not the user.
 
-**Brief (fallback):** There is no human error, only bad design. Bridge two gulfs: Execution ("how do I do this?") with clear signifiers and constraints (date picker over free text, Submit disabled until valid); Evaluation ("what happened?") with feedback under 0.1s and visible system state. Distinguish slips (right intent, wrong action) from mistakes (wrong intent); prefer undo over are-you-sure dialogs, and write error messages that say what went wrong and how to fix it, never blame.
+**Brief (fallback):** There is no human error, only bad design. Bridge two gulfs: Execution ("how do I do this?") with clear signifiers and constraints (date picker over free text; Submit stays enabled and names the fields to fix); Evaluation ("what happened?") with feedback under 0.1s and visible system state. Distinguish slips (right intent, wrong action) from mistakes (wrong intent); prefer undo over are-you-sure dialogs (unless others already act on the result), and write error messages that say what went wrong and how to fix it, never blame.
 
 **Invoke:** Use the `design-everyday-things` skill on the core flows (onboarding, the primary action, destructive actions). Ask for weak signifiers, where a constraint makes an error impossible, feedback gaps, and message rewrites.
 

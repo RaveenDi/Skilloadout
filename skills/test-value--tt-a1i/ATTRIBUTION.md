@@ -2,7 +2,7 @@
 
 - **Item:** Test Value (`test-value`)
 - **Original source:** https://github.com/tt-a1i/archify/tree/main/.agents/skills/test-value
-- **Repository:** https://github.com/tt-a1i/archify @ `694919b8b402`
+- **Repository:** https://github.com/tt-a1i/archify @ `f12ba73ab145`
 - **License:** MIT (resolved via skill)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

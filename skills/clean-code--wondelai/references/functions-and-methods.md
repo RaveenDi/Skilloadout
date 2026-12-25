@@ -25,7 +25,7 @@ Comprehensive guide to writing small, focused functions that do one thing well. 
 A well-written function:
 - Fits on one screen (ideally 4-10 lines)
 - Has a name that describes exactly what it does
-- Takes few arguments (zero is best, three is the maximum)
+- Takes zero to two arguments (three is the maximum)
 - Has no side effects
 - Operates at a single level of abstraction
 
@@ -203,7 +203,7 @@ A side effect is when a function promises to do one thing but also does other hi
 
 ## Extract Till You Drop
 
-If you can extract a named function from a block of code, you should. The extracted function's name adds documentation value, even if the function is only called from one place.
+If you can extract a named function whose interface is simpler than its body, you should, even if it is only called from one place. A straight run of steps that fits on one screen stays one function.
 
 ### When to Extract
 
@@ -225,10 +225,11 @@ function processOrders(orders: Order[]) {
       let total = 0;
       for (const item of order.items) {
         if (item.inStock) {
-          total += item.price * item.quantity;
+          let itemPrice = item.price * item.quantity;
           if (item.quantity > 10) {
-            total *= 0.9; // bulk discount
+            itemPrice *= 0.9; // bulk discount
           }
+          total += itemPrice;
         }
       }
       if (total > 0) {

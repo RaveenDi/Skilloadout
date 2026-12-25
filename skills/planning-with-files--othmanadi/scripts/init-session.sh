@@ -3,10 +3,12 @@
 #
 # Usage:
 #   ./init-session.sh                              # legacy: root-level task_plan.md, findings.md, progress.md
+#   ./init-session.sh --quick "Review"            # one phase for one verifiable outcome
 #   ./init-session.sh [--template TYPE]            # legacy with template choice
 #   ./init-session.sh "Backend Refactor"           # slug mode: .planning/<date>-backend-refactor/
 #   ./init-session.sh --plan-dir                   # slug mode with auto-generated untitled-<short> name
 #   ./init-session.sh --plan-dir "Quick Spike"     # slug mode, explicit slug
+#   ./init-session.sh --plan-root /workspace "API" # named plan in a shared workspace
 #   ./init-session.sh --autonomous "Long Run"      # v3 autonomous mode (opt-in): .mode + nonce + auto-attest
 #   ./init-session.sh --gated "Gated Run"          # v3 gated mode (opt-in, implies autonomous): adds Stop-gate marker
 #   ./init-session.sh --autonomous                 # v3 flags also work in legacy root mode (dotfiles at root)
@@ -32,8 +34,10 @@ Usage: init-session.sh [OPTIONS] [PROJECT NAME]
 Initialize task_plan.md, findings.md, and progress.md for a planning session.
 
 Options:
-  -t, --template TYPE  Use the default or analytics template.
+  -t, --template TYPE  Use the default, quick or analytics template.
+      --quick          Plan and verify one outcome in one phase.
       --plan-dir       Create an isolated plan directory without a name.
+      --plan-root DIR  Create a named or --plan-dir plan in an existing absolute project directory.
       --autonomous     Enable autonomous mode and plan attestation.
       --gated          Enable autonomous mode with the completion gate.
   -h, --help           Print this help and exit without changing files.
@@ -41,8 +45,10 @@ EOF
 }
 
 TEMPLATE="default"
+QUICK=0
 PROJECT_NAME=""
 USE_PLAN_DIR=0
+EXPLICIT_ROOT=""
 MODE=""
 
 while [ $# -gt 0 ]; do
@@ -51,9 +57,21 @@ while [ $# -gt 0 ]; do
             TEMPLATE="$2"
             shift 2
             ;;
+        --quick)
+            QUICK=1
+            shift
+            ;;
         --plan-dir)
             USE_PLAN_DIR=1
             shift
+            ;;
+        --plan-root)
+            if [ -n "$EXPLICIT_ROOT" ] || [ -z "${2:-}" ]; then
+                echo "Specify --plan-root once with an absolute project directory." >&2
+                exit 1
+            fi
+            EXPLICIT_ROOT="$2"
+            shift 2
             ;;
         --autonomous)
             # autonomous wins only if --gated hasn't already been set (gated
@@ -94,8 +112,14 @@ SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 SKILL_ROOT="$(dirname "$SCRIPT_DIR")"
 TEMPLATE_DIR="$SKILL_ROOT/templates"
 
-if [ "$TEMPLATE" != "default" ] && [ "$TEMPLATE" != "analytics" ]; then
-    echo "Unknown template: $TEMPLATE (available: default, analytics). Using default."
+if [ "$QUICK" -eq 1 ]; then
+    if [ "$TEMPLATE" != "default" ] && [ "$TEMPLATE" != "quick" ]; then
+        echo "Cannot combine --quick with --template $TEMPLATE." >&2
+        exit 1
+    fi
+    TEMPLATE="quick"
+elif [ "$TEMPLATE" != "default" ] && [ "$TEMPLATE" != "analytics" ] && [ "$TEMPLATE" != "quick" ]; then
+    echo "Unknown template: $TEMPLATE (available: default, quick, analytics). Using default."
     TEMPLATE="default"
 fi
 
@@ -103,6 +127,40 @@ fi
 SLUG_MODE=0
 if [ -n "$PROJECT_NAME" ] || [ "$USE_PLAN_DIR" -eq 1 ]; then
     SLUG_MODE=1
+fi
+
+# Only an explicit argument may redirect creation. An inherited PWF_PLAN_ROOT
+# belongs to the reader and can point at an entirely different project (#419).
+explicit_project() (
+    case "$1" in
+        //*|*[[:cntrl:]]*|*[\\/]..|*[\\/]..[\\/]*) exit 1 ;;
+        /*) ;;
+        [A-Za-z]:[\\/]*) [ -x /usr/bin/cygpath.exe ] || exit 1 ;;
+        *) exit 1 ;;
+    esac
+    CDPATH= cd -L -- "$1" || exit 1
+    # Inspect the logical spelling before resolving it. Reject redirects
+    # through an ancestor as well as a link at the destination itself.
+    parent="$PWD"
+    while [ -n "$parent" ]; do
+        [ ! -L "$parent" ] || exit 1
+        parent="${parent%/*}"
+    done
+    [ ! -L .planning ] && [ ! -L .mode ] || exit 1
+    [ ! -e .mode ] || [ -f .mode ] || exit 1
+    pwd -P
+)
+
+PROJECT_ROOT="$PWD"
+if [ -n "$EXPLICIT_ROOT" ]; then
+    if [ "$SLUG_MODE" -ne 1 ]; then
+        echo "--plan-root requires a project name or --plan-dir." >&2
+        exit 1
+    fi
+    if ! PROJECT_ROOT="$(explicit_project "$EXPLICIT_ROOT")"; then
+        echo "Invalid --plan-root. Use an existing absolute local directory without links." >&2
+        exit 1
+    fi
 fi
 
 slugify() {
@@ -120,14 +178,14 @@ short_uuid() {
     _py="${PYTHON_BIN:-}"
     if [ -z "$_py" ]; then
         for _c in python3 python py; do
-            if command -v "$_c" >/dev/null 2>&1 && "$_c" -c "import uuid" >/dev/null 2>&1; then
+            if command -v "$_c" >/dev/null 2>&1 && "$_c" -I -B -c "import uuid" >/dev/null 2>&1; then
                 _py="$_c"
                 break
             fi
         done
     fi
     if [ -n "$_py" ]; then
-        "$_py" -c "import uuid; print(uuid.uuid4().hex[:8])"
+        "$_py" -I -B -c "import uuid; print(uuid.uuid4().hex[:8])"
         return
     fi
     if command -v uuidgen >/dev/null 2>&1; then
@@ -139,22 +197,68 @@ short_uuid() {
 }
 
 gen_nonce() {
-    # 16 hex chars for the plan-data delimiter framing (security strand rec 8).
-    # short_uuid() yields 8 hex chars; concatenate two draws and clip to 16 so
-    # the result stays exactly 16 even if a fallback path over-produces.
-    _n1="$(short_uuid)"
-    _n2="$(short_uuid)"
-    # short_uuid's third-level fallback is printf '%08x' "$(date +%s)" with
-    # 1-second resolution: two draws in the same second return the SAME 8 hex,
-    # collapsing the nonce to the epoch value doubled (32 bits, not 64). When
-    # the halves match, mix the PID into the second half so the nonce keeps 64
-    # bits of unpredictability on the no-uuid fallback path (Alpine/minimal).
-    if [ "$_n1" = "$_n2" ]; then
-        printf '%08x%08x' "$(date +%s)" "$$" | tr -d '\n' | cut -c1-16
-    else
-        printf '%s%s' "$_n1" "$_n2" | tr -d '\n' | cut -c1-16
+    # Never use the untitled-plan slug fallback for a framing nonce.
+    # Git Bash's od understands its /dev/urandom even when native Windows
+    # coreutils come first in PATH. Check the read status before formatting.
+    if [ -r /dev/urandom ] && _bytes=$(PATH=/usr/bin:/bin od -An -N8 -tx1 /dev/urandom 2>/dev/null); then
+        _hex=$(printf '%s' "$_bytes" | PATH=/usr/bin:/bin tr -d '[:space:]')
+        case "$_hex" in
+            *[!0-9a-f]*) ;;
+            ????????????????) printf '%s\n' "$_hex"; return 0 ;;
+        esac
     fi
+    for _rng in "${PWF_TRUSTED_PYTHON:-}" "${PYTHON_BIN:-}" python3 python py; do
+        [ -n "$_rng" ] || continue
+        if _hex=$("$_rng" -I -B -c "import secrets; print(secrets.token_hex(8))" 2>/dev/null); then
+            case "$_hex" in
+                *[!0-9a-f]*) continue ;;
+                ????????????????) printf '%s\n' "$_hex"; return 0 ;;
+            esac
+        fi
+    done
+    printf '%s\n' '[planning-with-files] Secure randomness unavailable for the mode marker.' >&2
+    return 1
 }
+
+# Git Bash and other hosts without dir_fd support. Work inside the selected
+# directory and replace entries by rename. Never truncate a prior marker.
+reset_mode_files() (
+    set -eC
+    new_nonce=$(gen_nonce) || exit 1
+    PATH=/usr/bin:/bin
+    CDPATH= cd -P -- "$1"
+    check_marker() {
+        if [ ! -L "$1" ]; then
+            [ -e "$1" ] || return 0
+            if [ -f "$1" ] && [ -w "$1" ] && [ "$(stat -c %h -- "$1")" = 1 ]; then
+                return 0
+            fi
+        fi
+        printf 'Unsafe mode file: %s\n' "$1" >&2
+        exit 1
+    }
+    for name in .stop_blocks .nonce .mode .gate_last_complete .gate_last_progress .gate_last_ledger; do
+        check_marker "$name"
+    done
+    pending="$(mktemp -d .pwf-mode-XXXXXXXX)"
+    trap 'rm -f -- "$pending/.stop_blocks" "$pending/.nonce" "$pending/.mode"; rmdir -- "$pending"' EXIT
+    trap 'exit 1' HUP INT TERM
+    printf '0\n' > "$pending/.stop_blocks"
+    printf '%s\n' "$new_nonce" > "$pending/.nonce"
+    if [ "$MODE" = "gated" ]; then
+        printf 'autonomous gate\n' > "$pending/.mode"
+    else
+        printf 'autonomous\n' > "$pending/.mode"
+    fi
+    for name in .gate_last_complete .gate_last_progress .gate_last_ledger; do
+        check_marker "$name"
+        rm -f -- "$name"
+    done
+    for name in .stop_blocks .nonce .mode; do
+        check_marker "$name"
+        mv -f -- "$pending/$name" .
+    done
+)
 
 # Apply v3 opt-in mode side effects to a plan directory.
 #   $1 = plan dir; dotfiles live directly inside it.
@@ -175,7 +279,7 @@ gen_nonce() {
 #
 # An explicit --autonomous/--gated is never lowered: gated stays gated.
 inherit_root_mode() {
-    _root_mode="${PWD}/.mode"
+    _root_mode="${PROJECT_ROOT}/.mode"
     [ -f "${_root_mode}" ] || return 0
     [ "$MODE" = "gated" ] && return 0
     if grep -q 'gate' "${_root_mode}" 2>/dev/null; then
@@ -284,27 +388,7 @@ except (OSError, ValueError):
 PWF_MODE_PY
             ;;
         *)
-            for path in "$_mode_dir/.stop_blocks" "$_mode_dir/.nonce" "$_mode_dir/.mode"; do
-                if [ -L "$path" ] || { [ -e "$path" ] && [ ! -f "$path" ]; }; then
-                    printf 'Unsafe mode file: %s\n' "$path" >&2
-                    exit 1
-                fi
-            done
-            # (a) reset the gate block counter and drop the prior run's markers.
-            printf '0\n' > "${_mode_dir}/.stop_blocks"
-            rm -f "${_mode_dir}/.gate_last_complete" "${_mode_dir}/.gate_last_progress" \
-                "${_mode_dir}/.gate_last_ledger" 2>/dev/null || true
-
-            # (b) write a fresh 16-hex nonce for delimiter framing.
-            gen_nonce > "${_mode_dir}/.nonce"
-
-            # write the mode marker. gated implies autonomous, so it carries both tokens.
-            if [ "$MODE" = "gated" ]; then
-                printf 'autonomous gate\n' > "${_mode_dir}/.mode"
-            else
-                printf 'autonomous\n' > "${_mode_dir}/.mode"
-            fi
-
+            reset_mode_files "$_mode_dir"
             ;;
     esac
 
@@ -359,6 +443,31 @@ print_v3_mode_status() {
         printf 'Mode: %s (NOT attested: %s; run %s before the first hook fire)\n' \
             "${_marker}" "${ATTESTATION_REASON:-attestation failed}" "${ATTESTATION_COMMAND:-attest-plan.sh}"
     fi
+}
+
+write_quick_task_plan() {
+    cat > "$1" << 'EOF'
+# Task Plan
+
+## Goal
+[Requested result and boundaries]
+
+## Next Step
+[One safe action]
+
+## Current Phase
+Phase 1
+
+## Phases
+
+### Phase 1: Deliver and verify
+- [ ] [One measurable outcome]
+- Expected evidence: [Check and required result]
+- **Status:** in_progress
+
+## Follow-up
+[What remains, if anything]
+EOF
 }
 
 write_default_task_plan() {
@@ -435,6 +544,8 @@ write_default_findings() {
 EOF
 }
 
+CHECKPOINT_GUIDANCE='After a correction, phase change, error, check or handoff, append one checkpoint line at the end. Include current scope, superseded actions, outcome, tested inputs, latest result, evidence source and next action.'
+
 write_default_progress() {
     local date_value="$1"
     local target="$2"
@@ -457,6 +568,8 @@ write_default_progress() {
 ### Errors
 | Error | Resolution |
 |-------|------------|
+
+$CHECKPOINT_GUIDANCE
 EOF
 }
 
@@ -482,6 +595,8 @@ write_analytics_progress() {
 ### Errors
 | Error | Resolution |
 |-------|------------|
+
+$CHECKPOINT_GUIDANCE
 EOF
 }
 
@@ -507,7 +622,9 @@ create_files_in() (
     done
 
     if [ ! -f "$plan_path" ]; then
-        if [ "$TEMPLATE" = "analytics" ] && [ -f "$TEMPLATE_DIR/analytics_task_plan.md" ]; then
+        if [ "$TEMPLATE" = "quick" ]; then
+            write_quick_task_plan "$plan_path"
+        elif [ "$TEMPLATE" = "analytics" ] && [ -f "$TEMPLATE_DIR/analytics_task_plan.md" ]; then
             copy_template "$TEMPLATE_DIR/analytics_task_plan.md" "$plan_path"
         else
             write_default_task_plan "$plan_path"
@@ -518,7 +635,13 @@ create_files_in() (
     fi
 
     if [ ! -f "$findings_path" ]; then
-        if [ "$TEMPLATE" = "analytics" ] && [ -f "$TEMPLATE_DIR/analytics_findings.md" ]; then
+        if [ "$TEMPLATE" = "quick" ]; then
+            cat > "$findings_path" << 'EOF'
+# Findings & Decisions
+
+[Record constraints, decisions and sources.]
+EOF
+        elif [ "$TEMPLATE" = "analytics" ] && [ -f "$TEMPLATE_DIR/analytics_findings.md" ]; then
             copy_template "$TEMPLATE_DIR/analytics_findings.md" "$findings_path"
         else
             write_default_findings "$findings_path"
@@ -529,7 +652,15 @@ create_files_in() (
     fi
 
     if [ ! -f "$progress_path" ]; then
-        if [ "$TEMPLATE" = "analytics" ]; then
+        if [ "$TEMPLATE" = "quick" ]; then
+            cat > "$progress_path" << EOF
+# Progress Log
+
+## Session: $DATE
+
+$CHECKPOINT_GUIDANCE
+EOF
+        elif [ "$TEMPLATE" = "analytics" ]; then
             write_analytics_progress "$DATE" "$progress_path"
         else
             write_default_progress "$DATE" "$progress_path"
@@ -545,7 +676,11 @@ publish_named_plan() (
     # Keep system tools first and allow absolute external tool profiles (e.g.
     # Nix). Relative entries change meaning after cd; project directories and
     # symlinks into them must never supply publication or cleanup utilities.
-    physical_project="$(pwd -P)"
+    if [ -n "$EXPLICIT_ROOT" ]; then
+        physical_project="$PROJECT_ROOT"  # already resolved by explicit_project
+    else
+        physical_project="$(pwd -P)"
+    fi
     remaining="${PATH:-}:"
     PATH=/usr/bin:/bin
     have_publication_tools() {
@@ -670,19 +805,23 @@ if [ "$SLUG_MODE" -eq 1 ]; then
     fi
     BASE_ID="${DATE}-${SLUG}"
     PLAN_ID="$BASE_ID"
-    PLAN_ROOT="${PWD}/.planning"
+    PLAN_ROOT="${PROJECT_ROOT}/.planning"
     PLAN_SELECTOR="${SCRIPT_DIR}/set-active-plan.sh"
     if [ ! -f "${PLAN_SELECTOR}" ]; then
         echo "Error: set-active-plan.sh is required to create a named plan safely." >&2
         exit 1
     fi
-    mkdir -p "${PLAN_ROOT}"
     # Verify the physical planning root and the existing pointer before
     # creating anything below it. A symlink or junction that escapes the
     # project must not redirect init writes, and a linked or non-regular
     # pointer must be refused before a plan directory exists on disk. The
     # selector's check is constant time; --list would parse every plan.
-    if ! sh "${PLAN_SELECTOR}" --verify-root; then
+    if [ -n "$EXPLICIT_ROOT" ]; then
+        # The selector verifies its cwd. Limit the directory change to this
+        # check so relative PATH entries cannot load tools from the target.
+        (CDPATH= cd -P -- "$PROJECT_ROOT" && [ "$(pwd -P)" = "$PROJECT_ROOT" ] &&
+            PATH=/usr/bin:/bin && mkdir -p .planning && sh "$PLAN_SELECTOR" --verify-root)
+    elif ! mkdir -p "$PLAN_ROOT" || ! sh "${PLAN_SELECTOR}" --verify-root; then
         exit 1
     fi
     # Prepare in the operating system's private temporary directory while
@@ -707,11 +846,19 @@ if [ "$SLUG_MODE" -eq 1 ]; then
     echo ""
     echo "Active plan recorded: ${PLAN_ROOT}/.active_plan"
     echo "Pin this terminal to the plan for parallel sessions:"
+    if [ -n "$EXPLICIT_ROOT" ]; then
+        echo "  Set PWF_PLAN_ROOT to the same absolute project directory."
+    fi
     echo "  export PLAN_ID=$PLAN_ID"
     if [ -n "$MODE" ]; then
         print_v3_mode_status "$staged_plan"
     fi
 else
+    # Quick mode must never attest an earlier task as the new outcome.
+    if [ "$TEMPLATE" = "quick" ] && [ -n "$MODE" ] && [ -e task_plan.md ]; then
+        echo "Existing task_plan.md. Review it before attesting, or name a new quick plan." >&2
+        exit 1
+    fi
     PROJECT_NAME="${PROJECT_NAME:-project}"
     echo "Initializing planning files for: $PROJECT_NAME (template: $TEMPLATE)"
     create_files_in "$(pwd)"

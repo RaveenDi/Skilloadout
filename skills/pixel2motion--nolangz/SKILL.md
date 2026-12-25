@@ -1,6 +1,6 @@
 ---
 name: pixel2motion
-description: "Turn a raster logo (PNG/JPG/WebP/screenshot) into a clean minimal SVG with edge smoothness as the primary hard gate and IoU optimized as high as reasonably possible without a fixed global threshold, then into a choreographed logo animation delivered as standalone JS-rendered HTML, applying Disney's 12 animation principles. Use when asked to animate a logo, build a logo reveal / splash screen / brand intro, convert a logo image into animated SVG or HTML, add motion to a vectorized mark, or create loading/idle/hover motion for a brand mark. v2: also handles self-crossing draw-on choreography (split-fill, exact easing subdivision, tip glint), closed variable-width ribbon fitting, and quantitative motion QA (easing probe, ink-delta continuity sweep)."
+description: "Turn a raster logo (PNG/JPG/WebP/screenshot) into a clean minimal SVG with edge smoothness as the primary hard gate and IoU optimized as high as reasonably possible without a fixed global threshold, then into a choreographed logo animation delivered as standalone JS-rendered HTML, applying Disney's 12 animation principles. Use when asked to animate a logo, build a logo reveal / splash screen / brand intro, convert a logo image into animated SVG or HTML, add motion to a vectorized mark, or create loading/idle/hover motion for a brand mark. v2: also handles self-crossing draw-on choreography (split-fill, exact easing subdivision, tip glint), closed variable-width ribbon fitting, and quantitative motion QA (easing probe, ink-delta continuity sweep). When asked for sound, add synced SFX and a brand motif (音效, 品牌音) using Sound in Codex or the bundled tools elsewhere."
 ---
 
 # Pixel2Motion (v2)
@@ -19,6 +19,7 @@ The fusion rests on one insight: **minimal smooth geometry IS animatable geometr
 - `motion_spec.md` — personality words, principles applied, timeline table, easing tokens, atomic motions, tunable controls
 - `outputs/fit_iterations/*.png` + `overlay_progress_strip.png` — geometry QA evidence
 - `outputs/motion_frames/*.png` + `motion_strip.png` — motion QA evidence
+- With sound (only when asked): `sound.json`, `outputs/sound/` (mix, requested stems, report, strip, MIDI only for locally scored motifs), the same page with a sound control, `logo_motion.mp4`
 - `final_render.png`, `html_render.png` — static renders; path audit artifacts when smoothness was a concern
 
 ---
@@ -145,6 +146,17 @@ The final HTML must follow the provided template pattern:
 
 ---
 
+## Phase 4 — SOUND: Score the finished motion (only when asked)
+
+Only run this phase for requested audio (sound, SFX, motif, jingle, sonic logo, 音效, 品牌音). Respect silent requests. Once the Final Frame Contract holds, run `measure_motion.py` and use the measured events. Choose a form that suits this motion. Retiming requires rechecking sync.
+
+**Route by the agent running the skill**, even when the project was created elsewhere. Use only the requested layers.
+
+- **Codex** — Read `references/codex-sound.md` and the installed `audiogen:generate-audio` skill. Call the Sound plugin's `generate_audio` for each new SFX or instrumental motif stem. Use a `codex` sheet. Skip the local composer and sample library. If Sound is unavailable, explain how to add it and finish the independent visual work. Never fall through to local generation on a missing tool, pending request, error or block.
+- **Other hosts, including Claude** — Follow `references/sound-design.md` as before. Write the local sheet, propose motifs with `compose_motif.py` or use the user's notes or hum. Audition on the animation and let the user choose unless delegated. Write sparse SFX around it, each with a visual purpose in `"for"`.
+
+**Both routes** — Render with `render_sound.py`, inspect the strip, fix or explain warnings, then run `add_sound.py` and `export_video.py`. State which checks and listening reviews were performed.
+
 ## Bundled Scripts
 
 ```bash
@@ -190,6 +202,22 @@ python3 scripts/probe_motion_continuity.py logo_motion.html \
 
 # Phase 3 — ink-delta continuity sweep across handoffs/crossings (requires playwright)
 python3 scripts/probe_motion_continuity.py logo_motion.html --ink-sweep 850:1010:10
+
+# Phase 4 — sound (numpy; ffmpeg for MP3, MP4 and m4a input)
+python3 scripts/measure_motion.py logo_motion.html --out outputs/motion_map.json
+
+# Codex only — prepare arguments, then call Sound in Codex and save the returned WAVs
+python3 scripts/render_sound.py sound.json --sound-requests
+
+# Other hosts only — local library and motif selection
+python3 scripts/render_sound.py --list
+python3 scripts/compose_motif.py sound.json --mood calm --html logo_motion.html   # or --notes "D4 A4 F#5", --hum hum.m4a
+python3 scripts/compose_motif.py sound.json --use C                      # write the chosen idea into the sheet
+
+# Both routes — mix, inspect, embed, export
+python3 scripts/render_sound.py sound.json --out outputs/sound --html logo_motion.html
+python3 scripts/add_sound.py logo_motion.html outputs/sound
+python3 scripts/export_video.py logo_motion.html --sound outputs/sound --out outputs/logo_motion.mp4
 ```
 
 Environment notes: Pillow/numpy via a venv when system Python is externally managed (`python3 -m venv .venv && .venv/bin/pip install pillow numpy`); geometry rendering uses headless Chrome (`CHROME_BIN` if needed), while motion frame capture requires Playwright or equivalent deterministic browser screenshot tooling.
@@ -219,6 +247,11 @@ Completion requires evidence, not claims:
 - **Final Frame Contract holds**: captured final frame ≡ verified static render (cross-pipeline diff reported + visual confirmation, same-pipeline `?static=1` vs `?t=<end>` exact). Loops are seam-checked.
 - IoU is a required reported diagnostic but not a fixed-threshold gate for the full motion deliverable: a technically smooth animation fails if it is off-personality, mechanical (lockstep parts, linear easing), or lands off the verified logo.
 
+**Sound (only when it was asked for):**
+- `render_sound.py` reports no unexplained WARN; `sound_strip.png` has been inspected; each effect matches an on-screen event.
+- The page is silent until sound is turned on, and `?t=` / `?static=1` renders are unchanged by adding it.
+- Review the actual recording against the motion. Claim note-level checks only for scored notes. Keep private Sound receipts and continuation files out of deliverables.
+
 ## References
 
 - `references/twelve-principles-for-logos.md` — each Disney principle with logo-specific application and parameter ranges
@@ -226,6 +259,8 @@ Completion requires evidence, not claims:
 - `references/reveal-patterns.md` — choreography pattern library: reveals, idle loops, hover states, with timing tables and CSS skeletons; §1b split-fill draw-on for self-crossing marks + dash-math artifact table
 - `references/html-delivery-template.md` — required final HTML structure: main animation, atomic motions, tuners, principles strip, QA hooks
 - `references/ribbon-fitting.md` — closed/self-intersecting variable-width ribbon fitting (centerline scaffold + recenter + source edge snap) and wordmark font matching
+- `references/codex-sound.md` — Sound plugin calls, stem import and alignment in Codex
+- `references/sound-design.md` — Local SFX and motif: forms, sheet format, voices per mood, balance, checks; worked sheets in `references/sound-examples/`
 
 ## v2 changelog
 

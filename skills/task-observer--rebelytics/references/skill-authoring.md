@@ -658,7 +658,13 @@ The open-source/internal boundary is a confidentiality boundary; enforce it
 in layers so any one catches what others miss:
 
 1. **Observation-level stripping** — open-source observations carry a fully
-   generalised Principle (covered in SKILL.md).
+   generalised Principle (covered in SKILL.md). The specifics their Issue
+   and Improvement may carry assume the log may hold them: where the
+   project being worked on declares its own observation log or a
+   confidentiality boundary (a project-scoped log, a line in its
+   instruction file), sessions in it write their observations there, and
+   the user-scope log receives only a generalised copy that passed that
+   project's own check. Where data may live is the project's call.
 2. **Pre-creation review** — before drafting/regenerating an open-source
    skill, scan all source material for client names, URLs, domains,
    internal terminology, identifiably-specific structures; replace with
@@ -761,6 +767,15 @@ in layers so any one catches what others miss:
    script sees either class, so it is a named human read in the
    pre-delivery gate (`weekly-review.md`, Delivery) over every section
    added since the last published tree.
+10. **Maintainer-workflow read (published skills)** — for every step a
+   published skill gains, ask: would another maintainer running this skill
+   ever do this step? A step that exists for one maintainer's own site,
+   tools or projects belongs in that maintainer's internal skill or
+   configuration, even when it is worded generically and gated on a
+   configuration key: the gate makes the step optional, not general. The
+   failure shape: a generically worded step names no person, domain or
+   figure, so it passes every layer above while publishing one
+   maintainer's workflow.
 
 ## Timelessness — shared skills must not capture current state
 
@@ -1594,7 +1609,10 @@ With the sidecar present, `validate-skill-bundle.py` fails when:
   "found", "reported", "a review", "later illustrated": the reason
   states what the file now contains. In a published skill it is
   public text, read under the same confidentiality and dated-claim
-  rules as the content beside it. The threshold comes from the measured distribution
+  rules as the content beside it. Each change adds its own `;`-separated
+  clause, and a merge that takes only some of a line's changes rebuilds
+  each ceiling line from the merged tree — its count, the clauses of the
+  changes taken — never carrying a branch's line over. The threshold comes from the measured distribution
   over one library at last measurement, not from intuition: one to eight
   triggers almost everywhere, three files above eight, and the two files
   just under the earlier threshold of 12 were the ones readers described

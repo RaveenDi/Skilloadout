@@ -1,33 +1,33 @@
 {
   "repos": {
     "anthropics/skills": {
-      "sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
-      "stars": 209153,
-      "syncedAt": "2026-12-18T05:39:51.140Z",
+      "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "stars": 212018,
+      "syncedAt": "2026-12-25T06:33:48.922Z",
       "items": 19
     },
     "greensock/gsap-skills": {
       "sha": "aed9cfd3277740755f6bfc1155c7aa645403b760",
-      "stars": 20093,
-      "syncedAt": "2026-12-18T05:40:01.843Z",
+      "stars": 20425,
+      "syncedAt": "2026-12-25T06:34:10.141Z",
       "items": 8
     },
     "oso95/scroll-world": {
       "sha": "71cc36d3bb150248ae36a2c552f9cbf88802a79c",
-      "stars": 11909,
-      "syncedAt": "2026-12-18T05:40:28.389Z",
+      "stars": 12007,
+      "syncedAt": "2026-12-25T06:34:47.225Z",
       "items": 1
     },
     "zyliu0/3d-frontend": {
       "sha": "5e79671fba32bb85c7c12b8e6387e3e4bf9033f7",
       "stars": 20,
-      "syncedAt": "2026-12-18T05:40:30.166Z",
+      "syncedAt": "2026-12-25T06:34:50.279Z",
       "items": 1
     },
     "patrickjs/awesome-cursorrules": {
       "sha": "b044f956f021b6e8877f16781bcfc466a6a120e9",
-      "stars": 41253,
-      "syncedAt": "2026-12-18T05:40:30.302Z",
+      "stars": 41275,
+      "syncedAt": "2026-12-25T06:34:52.153Z",
       "items": 248
     },
     "gemini-cli-extensions/looker": {
@@ -37,165 +37,165 @@
       "items": 1
     },
     "anthropics/knowledge-work-plugins": {
-      "sha": "8c4d3998a134409430a7596fff7167de6260ed16",
-      "stars": 38397,
-      "syncedAt": "2026-12-18T05:39:50.967Z",
+      "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "stars": 38597,
+      "syncedAt": "2026-12-25T06:33:45.497Z",
       "items": 256
     },
     "openai/skills": {
       "sha": "49f948faa9258a0c61caceaf225e179651397431",
-      "stars": 30444,
-      "syncedAt": "2026-12-18T05:39:49.258Z",
+      "stars": 30776,
+      "syncedAt": "2026-12-25T06:33:42.754Z",
       "items": 42
     },
     "anthropics/claude-plugins-official": {
-      "sha": "03ee161f621d745fa84a4b88e935cebdbf446fd3",
-      "stars": 50127,
-      "syncedAt": "2026-12-18T05:39:51.980Z",
+      "sha": "c9308d8f85c0dd11919e9c9620743e5246980241",
+      "stars": 50571,
+      "syncedAt": "2026-12-25T06:33:47.318Z",
       "items": 61
     },
     "openai/plugins": {
-      "sha": "9eb71b6f05d57134d5f7ec35875f9e6bf0338eb4",
-      "stars": 11494,
-      "syncedAt": "2026-12-18T05:39:56.761Z",
-      "items": 562
+      "sha": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+      "stars": 13097,
+      "syncedAt": "2026-12-25T06:33:56.630Z",
+      "items": 567
     },
     "google-gemini/gemini-cli": {
-      "sha": "d2cc59adf56107c77deb2bf633a1d4e4886e954a",
-      "stars": 110049,
-      "syncedAt": "2026-12-18T05:39:57.408Z",
+      "sha": "65067659da4db7a7f354379b7aa118b3cf2b749a",
+      "stars": 110243,
+      "syncedAt": "2026-12-25T06:34:02.830Z",
       "items": 15
     },
     "google/skills": {
-      "sha": "1e8630bf5fe8696d46c786df52b66ad46bb7220c",
-      "stars": 26217,
-      "syncedAt": "2026-12-18T05:40:00.390Z",
-      "items": 250
+      "sha": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+      "stars": 27550,
+      "syncedAt": "2026-12-25T06:34:00.678Z",
+      "items": 251
     },
     "vercel-labs/agent-skills": {
       "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97",
-      "stars": 36061,
-      "syncedAt": "2026-12-18T05:40:01.548Z",
+      "stars": 36339,
+      "syncedAt": "2026-12-25T06:34:09.711Z",
       "items": 8
     },
     "cloudflare/skills": {
       "sha": "632f781b4a1f889050af7dbf70e83375135ba1ad",
-      "stars": 3730,
-      "syncedAt": "2026-12-18T05:40:08.267Z",
+      "stars": 3778,
+      "syncedAt": "2026-12-25T06:34:10.364Z",
       "items": 25
     },
     "googleapis/genai-toolbox": {
-      "sha": "546b0a379687e9128fd5016205992b290969e7cf",
-      "stars": 17287,
-      "syncedAt": "2026-12-18T05:40:01.411Z",
+      "sha": "5ac28f01a06872d338f5594f6b7729949d5ab654",
+      "stars": 17360,
+      "syncedAt": "2026-12-25T06:34:09.455Z",
       "items": 6
     },
     "hashicorp/agent-skills": {
       "sha": "5e30fa5c867ba6777c37e4206babfd08049c396f",
-      "stars": 956,
-      "syncedAt": "2026-12-18T05:40:09.415Z",
+      "stars": 960,
+      "syncedAt": "2026-12-25T06:34:11.081Z",
       "items": 20
     },
     "getsentry/skills": {
-      "sha": "c6bfe453920f579a497019f3b03e8adbf182c32d",
-      "stars": 1257,
-      "syncedAt": "2026-12-18T05:40:10.553Z",
-      "items": 32
+      "sha": "6bc9c0e69772c3511c424a063e78f396566927dd",
+      "stars": 1271,
+      "syncedAt": "2026-12-25T06:34:12.329Z",
+      "items": 33
     },
     "stripe/agent-toolkit": {
-      "sha": "c7a0580169add3913fded64b9aeb6c43e87ca794",
-      "stars": 2140,
-      "syncedAt": "2026-12-18T05:40:09.273Z",
+      "sha": "335fe82ee80360ef58431ed621446dcc5ecad105",
+      "stars": 2164,
+      "syncedAt": "2026-12-25T06:34:14.309Z",
       "items": 77
     },
     "callstackincubator/agent-skills": {
       "sha": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
-      "stars": 1745,
-      "syncedAt": "2026-12-18T05:40:11.122Z",
+      "stars": 1757,
+      "syncedAt": "2026-12-25T06:34:12.550Z",
       "items": 13
     },
     "remotion-dev/skills": {
-      "sha": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
-      "stars": 9658,
-      "syncedAt": "2026-12-18T05:40:10.987Z",
+      "sha": "2d814248b8204fd4ee081ec67a8d334f020a3b88",
+      "stars": 10206,
+      "syncedAt": "2026-12-25T06:34:15.114Z",
       "items": 14
     },
     "phaserjs/phaser": {
       "sha": "f23171b8caf432b53c2600fe4bfdb40a608ea08e",
-      "stars": 41090,
-      "syncedAt": "2026-12-18T05:40:11.297Z",
+      "stars": 41165,
+      "syncedAt": "2026-12-25T06:34:15.611Z",
       "items": 33
     },
     "prisma/skills": {
-      "sha": "556883610f4e5e0364c810b280d0cb862666bb30",
+      "sha": "2e495ae6e31ccd7cbca4433ef0a15b823653ca9a",
       "stars": 87,
-      "syncedAt": "2026-12-18T05:40:12.313Z",
+      "syncedAt": "2026-12-25T06:34:16.460Z",
       "items": 11
     },
     "posthog/skills": {
-      "sha": "0a7ea109cac72c6ea1afa974b536b2a16714dc49",
-      "stars": 83,
-      "syncedAt": "2026-12-18T05:40:13.978Z",
+      "sha": "217d1636ff1970f60b7ecc4b9c3bb39a4f4cd8df",
+      "stars": 85,
+      "syncedAt": "2026-12-25T06:34:19.381Z",
       "items": 13
     },
     "figma/mcp-server-guide": {
       "sha": "e72fb1f3551281c6e044c1fc6fcdb7e70317ff1e",
-      "stars": 2643,
-      "syncedAt": "2026-12-18T05:40:14.541Z",
-      "items": 20
+      "stars": 2661,
+      "syncedAt": "2026-12-25T06:34:19.612Z",
+      "items": 17
     },
     "trailofbits/skills": {
       "sha": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
-      "stars": 9023,
-      "syncedAt": "2026-12-18T05:40:15.359Z",
+      "stars": 9140,
+      "syncedAt": "2026-12-25T06:34:21.055Z",
       "items": 98
     },
     "better-auth/skills": {
       "sha": "20c9e88a5c007461a703f1c213572b073196113e",
-      "stars": 235,
-      "syncedAt": "2026-12-18T05:40:16.272Z",
+      "stars": 238,
+      "syncedAt": "2026-12-25T06:34:24.069Z",
       "items": 6
     },
     "obra/superpowers": {
       "sha": "522986dabe61efd8bee711a6ffe30df679cf6195",
-      "stars": 339927,
-      "syncedAt": "2026-12-18T05:40:16.792Z",
+      "stars": 343420,
+      "syncedAt": "2026-12-25T06:34:24.349Z",
       "items": 15
     },
     "wshobson/agents": {
-      "sha": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
-      "stars": 43898,
-      "syncedAt": "2026-12-18T05:40:19.906Z",
+      "sha": "a9ef5575c0232ded3cc5fcdce09bc4cef249d1b5",
+      "stars": 44101,
+      "syncedAt": "2026-12-25T06:34:29.401Z",
       "items": 186
     },
     "k-dense-ai/claude-scientific-skills": {
-      "sha": "157fc7be3a4b6784821be0b58fa19d69b26990e0",
-      "stars": 60881,
-      "syncedAt": "2026-12-18T05:40:27.997Z",
+      "sha": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+      "stars": 61670,
+      "syncedAt": "2026-12-25T06:34:42.197Z",
       "items": 177
     },
     "orchestra-research/ai-research-skills": {
       "sha": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
-      "stars": 15298,
-      "syncedAt": "2026-12-18T05:40:20.056Z",
+      "stars": 15443,
+      "syncedAt": "2026-12-25T06:34:29.863Z",
       "items": 98
     },
     "alirezarezvani/claude-skills": {
       "sha": "40b19f35dbeb989f87fae219f700cbc7af635a61",
-      "stars": 31392,
-      "syncedAt": "2026-12-18T05:40:18.694Z",
+      "stars": 31619,
+      "syncedAt": "2026-12-25T06:34:29.627Z",
       "items": 474
     },
     "jeffallan/claude-skills": {
-      "sha": "d1851f38b1b85a054bfb9059f222b503b6004f00",
-      "stars": 12739,
-      "syncedAt": "2026-12-18T05:40:21.436Z",
+      "sha": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+      "stars": 12794,
+      "syncedAt": "2026-12-25T06:34:32.731Z",
       "items": 71
     },
     "dimillian/skills": {
       "sha": "05ba982bfeb0d77d3c97d4542b0ee15034d05f84",
-      "stars": 4066,
-      "syncedAt": "2026-12-18T05:40:21.562Z",
+      "stars": 4075,
+      "syncedAt": "2026-12-25T06:34:33.268Z",
       "items": 16
     },
     "davila7/claude-code-templates": {
@@ -206,26 +206,26 @@
     },
     "freshtechbro/claudedesignskills": {
       "sha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
-      "stars": 1559,
-      "syncedAt": "2026-12-18T05:40:28.772Z",
+      "stars": 1582,
+      "syncedAt": "2026-12-25T06:34:47.447Z",
       "items": 22
     },
     "sawyerhood/dev-browser": {
       "sha": "520ba5cb4fa2856a501376cd8a62fe54a6576549",
-      "stars": 6782,
-      "syncedAt": "2026-12-18T05:40:28.893Z",
+      "stars": 6791,
+      "syncedAt": "2026-12-25T06:34:47.881Z",
       "items": 1
     },
     "iart-ai/webgl-animation-skills": {
       "sha": "e4430a8537dbc7427941ba717a6af4b5e9ca8d32",
-      "stars": 91,
-      "syncedAt": "2026-12-18T05:40:29.087Z",
+      "stars": 96,
+      "syncedAt": "2026-12-25T06:34:48.327Z",
       "items": 3
     },
     "12-studio/tackl": {
       "sha": "13f9728d329401f7f5d5be4b108fb2616775e0bc",
       "stars": 11,
-      "syncedAt": "2026-12-18T05:40:29.400Z",
+      "syncedAt": "2026-12-25T06:34:48.558Z",
       "items": 12
     },
     "mindrally/skills": {
@@ -237,43 +237,43 @@
     "woliveiras/web-graphics-skills": {
       "sha": "21430cd8bd18514ed06f1449d0673f0541239f46",
       "stars": 3,
-      "syncedAt": "2026-12-18T05:40:29.248Z",
+      "syncedAt": "2026-12-25T06:34:48.113Z",
       "items": 2
     },
     "impertio-studio/cesiumjs-claude-skill-package": {
       "sha": "381b640812ab4654c3147d97ad70c05841b872c6",
       "stars": 2,
-      "syncedAt": "2026-12-18T05:40:29.709Z",
+      "syncedAt": "2026-12-25T06:34:49.830Z",
       "items": 30
     },
     "zubair-trabzada/scroll-cinematic-claude": {
       "sha": "5f3cc0e65e474dab1d80ee3fda1e847f3552f708",
-      "stars": 102,
-      "syncedAt": "2026-12-18T05:40:29.575Z",
+      "stars": 105,
+      "syncedAt": "2026-12-25T06:34:49.112Z",
       "items": 1
     },
     "oimiragieo/omega-cinematic-3d-website": {
       "sha": "3458cbb910fe5e696d73fac2d271fe59785571d9",
       "stars": 0,
-      "syncedAt": "2026-12-18T05:40:29.868Z",
+      "syncedAt": "2026-12-25T06:34:50.051Z",
       "items": 1
     },
     "ilm-alan/frontend-design": {
       "sha": "f8966e6cc9b90247aa102d71f7e675ec3462b419",
-      "stars": 238,
-      "syncedAt": "2026-12-18T05:40:30.003Z",
+      "stars": 254,
+      "syncedAt": "2026-12-25T06:34:49.591Z",
       "items": 1
     },
     "gemini-cli-extensions/workspace": {
       "sha": "089927ead01433f38c65c12cdcd2ed9a18165277",
-      "stars": 663,
-      "syncedAt": "2026-12-18T05:42:53.536Z",
+      "stars": 666,
+      "syncedAt": "2026-12-25T06:38:56.145Z",
       "items": 7
     },
     "gemini-cli-extensions/security": {
       "sha": "2227f3cf7150972baac695b8233abc2186408538",
-      "stars": 802,
-      "syncedAt": "2026-12-18T05:42:53.686Z",
+      "stars": 805,
+      "syncedAt": "2026-12-25T06:38:57.158Z",
       "items": 4
     },
     "gemini-cli-extensions/alloydb": {
@@ -333,19 +333,19 @@
     "gemini-cli-extensions/cloud-sql-mysql-observability": {
       "sha": "52290870a9e8c8b8dbea4503848c26274273fa76",
       "stars": 5,
-      "syncedAt": "2026-12-18T05:42:54.312Z",
+      "syncedAt": "2026-12-25T06:38:57.950Z",
       "items": 1
     },
     "gemini-cli-extensions/alloydb-observability": {
       "sha": "1b5115664c9d02ddd06c1882d800d8501b45d414",
       "stars": 8,
-      "syncedAt": "2026-12-18T05:42:54.479Z",
+      "syncedAt": "2026-12-25T06:38:58.234Z",
       "items": 1
     },
     "gemini-cli-extensions/gcloud": {
       "sha": "ec545cd8252d33c83f02b97939690b8ae16888ef",
       "stars": 66,
-      "syncedAt": "2026-12-18T05:42:54.776Z",
+      "syncedAt": "2026-12-25T06:38:58.727Z",
       "items": 1
     },
     "gemini-cli-extensions/bigquery-conversational-analytics": {
@@ -356,20 +356,20 @@
     },
     "gemini-cli-extensions/nanobanana": {
       "sha": "5badc5aafea8751fe059a054b629cf2d989bceb1",
-      "stars": 1152,
-      "syncedAt": "2026-12-18T05:42:55.082Z",
+      "stars": 1156,
+      "syncedAt": "2026-12-25T06:38:59.210Z",
       "items": 1
     },
     "gemini-cli-extensions/genkit": {
       "sha": "052c587c539dc81f71f9388d085988256344a800",
       "stars": 175,
-      "syncedAt": "2026-12-18T05:42:55.533Z",
+      "syncedAt": "2026-12-25T06:39:00.021Z",
       "items": 1
     },
     "gemini-cli-extensions/firebase": {
       "sha": "c9f5226e7af57cdfe32d7215351a9dbef6f517a4",
       "stars": 125,
-      "syncedAt": "2026-12-18T05:42:55.391Z",
+      "syncedAt": "2026-12-25T06:38:59.778Z",
       "items": 0
     },
     "gemini-cli-extensions/looker-conversational-analytics": {
@@ -381,13 +381,13 @@
     "gemini-cli-extensions/vertex": {
       "sha": "637a5ed8945cb8710fd2e07bfcdd91a817330b0b",
       "stars": 23,
-      "syncedAt": "2026-12-18T05:42:55.977Z",
+      "syncedAt": "2026-12-25T06:39:01.670Z",
       "items": 1
     },
     "gemini-cli-extensions/stitch": {
       "sha": "e22b3aac9a43bce2d740c5172844e9a2eebba37f",
-      "stars": 495,
-      "syncedAt": "2026-12-18T05:42:56.359Z",
+      "stars": 496,
+      "syncedAt": "2026-12-25T06:39:01.430Z",
       "items": 1
     },
     "gemini-cli-extensions/oracledb": {
@@ -398,8 +398,8 @@
     },
     "gemini-cli-extensions/ralph": {
       "sha": "5d0247dc7809a053c5ef48d6caa114f6bdca6821",
-      "stars": 338,
-      "syncedAt": "2026-12-18T05:42:57.017Z",
+      "stars": 339,
+      "syncedAt": "2026-12-25T06:39:03.403Z",
       "items": 1
     },
     "gemini-cli-extensions/data-agent-kit-starter-pack": {
@@ -415,100 +415,100 @@
       "items": 3
     },
     "firebase/agent-skills": {
-      "sha": "6bacac67107360520b53232f54c1cd44e373a813",
-      "stars": 550,
-      "syncedAt": "2026-12-18T05:40:00.933Z",
+      "sha": "0cda37b501bfe644b95e821bbf872de4f6efe820",
+      "stars": 560,
+      "syncedAt": "2026-12-25T06:34:01.686Z",
       "items": 15
     },
     "supabase/agent-skills": {
       "sha": "c9be0e931b7930f7d02126d04774d904c381e7d7",
-      "stars": 3249,
-      "syncedAt": "2026-12-18T05:40:08.408Z",
+      "stars": 3278,
+      "syncedAt": "2026-12-25T06:34:10.837Z",
       "items": 2
     },
     "microsoft/skills": {
       "sha": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
-      "stars": 3352,
-      "syncedAt": "2026-12-18T05:40:04.316Z",
-      "items": 216
+      "stars": 3372,
+      "syncedAt": "2026-12-25T06:34:08.609Z",
+      "items": 213
     },
     "github/awesome-copilot": {
-      "sha": "b90a917abab5938d6769ccc57ac4d4ef5dfc1172",
-      "stars": 42235,
-      "syncedAt": "2026-12-18T05:40:07.733Z",
-      "items": 496
+      "sha": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+      "stars": 42411,
+      "syncedAt": "2026-12-25T06:34:08.372Z",
+      "items": 506
     },
     "neondatabase/agent-skills": {
-      "sha": "3d0a32483da3565d03749e7c62d2adfcaa8925ae",
-      "stars": 128,
-      "syncedAt": "2026-12-18T05:40:12.901Z",
+      "sha": "5f2ade383126f871c904c69c166b07026709302a",
+      "stars": 131,
+      "syncedAt": "2026-12-25T06:34:18.069Z",
       "items": 30
     },
     "expo/skills": {
       "sha": "759923e0f388dbdab41d014a47fbf87a74bf6621",
-      "stars": 4421,
-      "syncedAt": "2026-12-18T05:40:09.993Z",
+      "stars": 4459,
+      "syncedAt": "2026-12-25T06:34:11.400Z",
       "items": 25
     },
     "mongodb/agent-skills": {
       "sha": "8ac2ad547e92e29c2c4e4ceb692088a214e14967",
-      "stars": 218,
-      "syncedAt": "2026-12-18T05:40:13.518Z",
-      "items": 27
+      "stars": 222,
+      "syncedAt": "2026-12-25T06:34:18.304Z",
+      "items": 10
     },
     "huggingface/skills": {
       "sha": "a36995947892afcd42e27f168c9d9962f54ff273",
-      "stars": 11528,
-      "syncedAt": "2026-12-18T05:40:11.889Z",
-      "items": 28
+      "stars": 11560,
+      "syncedAt": "2026-12-25T06:34:15.341Z",
+      "items": 23
     },
     "shadcn-ui/ui": {
-      "sha": "b19754fa65a9b47d361d1c4c3d4167505fdaf41c",
-      "stars": 130917,
-      "syncedAt": "2026-12-18T05:40:15.086Z",
+      "sha": "3f0c4acdb926c227e3d39f500802815f8de261c3",
+      "stars": 131547,
+      "syncedAt": "2026-12-25T06:34:20.568Z",
       "items": 2
     },
     "nextlevelbuilder/ui-ux-pro-max-skill": {
-      "sha": "b8120d26abb98dd435d8fdc47f780e44475b357b",
-      "stars": 165065,
-      "syncedAt": "2026-12-18T05:40:17.590Z",
+      "sha": "ff766afaf358fc23462bc1c59a0a94839bfcdee4",
+      "stars": 170555,
+      "syncedAt": "2026-12-25T06:34:27.514Z",
       "items": 13
     },
     "mcp-use/mcp-use": {
-      "sha": "316afb62a88130a2f492a8ff061574cc2072544f",
-      "stars": 11079,
-      "syncedAt": "2026-12-18T05:40:16.144Z",
+      "sha": "d514bd712f78d0d6d06e433943a708991141a1ce",
+      "stars": 11099,
+      "syncedAt": "2026-12-25T06:34:23.815Z",
       "items": 9
     },
     "jetbrains/skills": {
       "sha": "3f53782dec7b5424bf6e8efbb90a46ee26f31798",
-      "stars": 410,
-      "syncedAt": "2026-12-18T05:40:15.219Z",
+      "stars": 413,
+      "syncedAt": "2026-12-25T06:34:20.814Z",
       "items": 71
     },
     "coreyhaines31/marketingskills": {
-      "sha": "90606af73c0848bc7d86e011a2e305c83961e0b3",
-      "stars": 66942,
-      "syncedAt": "2026-12-18T05:40:18.565Z",
+      "sha": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "stars": 68339,
+      "syncedAt": "2026-12-25T06:34:25.839Z",
       "items": 53
     },
     "pmndrs/koota": {
-      "sha": "cb1d015e3bbd25c935d921323f25942f71cfebd6",
-      "stars": 779,
-      "syncedAt": "2026-12-18T05:40:15.599Z",
+      "sha": "3b1c1d26c10e3f9844733b26f1985b0ff517c25e",
+      "stars": 781,
+      "syncedAt": "2026-12-25T06:34:22.885Z",
       "items": 1
     },
     "mengto/skills": {
-      "sha": "d78598e2100ea55bae02f509e84ed9a31c154fd4",
-      "stars": 10807,
-      "syncedAt": "2026-12-18T05:40:24.651Z",
-      "items": 301
+      "sha": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+      "stars": 13941,
+      "syncedAt": "2026-12-25T06:34:37.322Z",
+      "items": 310
     },
     "cloudai-x/threejs-skills": {
-      "sha": "0e181866f095b5f06d005133876e926515390d95",
-      "stars": 5375,
-      "syncedAt": "2026-12-18T05:40:28.648Z",
-      "items": 13
+      "sha": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6",
+      "stars": 5648,
+      "syncedAt": "2026-12-25T06:34:46.774Z",
+      "items": 18
     },
     "composiohq/awesome-claude-skills": {
       "sha": "be2a406907dbc61b73e6827ded415c96139d13a2",
@@ -518,21 +518,21 @@
     },
     "majidmanzarpour/threejs-game-skills": {
       "sha": "def2d5b2525bde4cfc1a4f4be33049f7a09c60c9",
-      "stars": 3839,
-      "syncedAt": "2026-12-18T05:40:28.530Z",
+      "stars": 3989,
+      "syncedAt": "2026-12-25T06:34:46.985Z",
       "items": 10
     },
     "muratcankoylan/agent-skills-for-context-engineering": {
-      "sha": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
-      "stars": 18538,
-      "syncedAt": "2026-12-18T05:40:20.170Z",
-      "items": 26
+      "sha": "0129d834c3f03effb7567ab54560ab67c5aa4048",
+      "stars": 18573,
+      "syncedAt": "2026-12-25T06:34:30.930Z",
+      "items": 30
     },
     "wondelai/skills": {
-      "sha": "436074a61568d7805e94607bdedec4a73784a6da",
-      "stars": 3567,
-      "syncedAt": "2026-12-18T05:40:28.136Z",
-      "items": 66
+      "sha": "a776f903bea1f87be70abc8dc23a8ab066906518",
+      "stars": 3887,
+      "syncedAt": "2026-12-25T06:34:45.195Z",
+      "items": 202
     },
     "terminalskills/skills": {
       "sha": "56037efc04d0ffd20a0a85b18894115df74bd70f",
@@ -548,14 +548,14 @@
     },
     "gemini-cli-extensions/code-review": {
       "sha": "dd1a10d2c9d07b2ebade866590fdfa59cd8f9d04",
-      "stars": 538,
-      "syncedAt": "2026-12-18T05:42:53.974Z",
+      "stars": 539,
+      "syncedAt": "2026-12-25T06:38:57.395Z",
       "items": 2
     },
     "gemini-cli-extensions/cicd": {
       "sha": "38bd3d974b1641b1702de1dd2c115737efd56257",
       "stars": 53,
-      "syncedAt": "2026-12-18T05:42:53.847Z",
+      "syncedAt": "2026-12-25T06:38:56.396Z",
       "items": 1
     },
     "gemini-cli-extensions/cloud-sql-postgresql": {
@@ -579,49 +579,49 @@
     "gemini-cli-extensions/cloud-sql-postgresql-observability": {
       "sha": "4b3a3a340fa4030301f3148f28b1f581a02e7bb6",
       "stars": 6,
-      "syncedAt": "2026-12-18T05:42:54.158Z",
+      "syncedAt": "2026-12-25T06:38:57.682Z",
       "items": 1
     },
     "gemini-cli-extensions/flutter": {
       "sha": "c7a84f28e2570a27f22aaf817d3406ae26178822",
       "stars": 397,
-      "syncedAt": "2026-12-18T05:42:54.624Z",
+      "syncedAt": "2026-12-25T06:38:58.472Z",
       "items": 1
     },
     "gemini-cli-extensions/observability": {
       "sha": "1718a1ac20c507e871be9a8d01141ac596e7cc65",
       "stars": 27,
-      "syncedAt": "2026-12-18T05:42:54.934Z",
+      "syncedAt": "2026-12-25T06:38:58.973Z",
       "items": 1
     },
     "gemini-cli-extensions/jules": {
       "sha": "9f2fc14a41e8b604bdaf2d50ae6041cdc5507175",
       "stars": 422,
-      "syncedAt": "2026-12-18T05:42:55.691Z",
+      "syncedAt": "2026-12-25T06:39:00.288Z",
       "items": 1
     },
     "gemini-cli-extensions/datacommons": {
       "sha": "fa5f699883a0d9ec183fb2e139f7ac19d6e1a988",
       "stars": 36,
-      "syncedAt": "2026-12-18T05:42:55.851Z",
+      "syncedAt": "2026-12-25T06:39:00.528Z",
       "items": 1
     },
     "gemini-cli-extensions/angular": {
       "sha": "6be2eeba3f14ab664b2aa81f935b65a72857225a",
       "stars": 16,
-      "syncedAt": "2026-12-18T05:42:56.498Z",
+      "syncedAt": "2026-12-25T06:39:01.927Z",
       "items": 1
     },
     "gemini-cli-extensions/conductor": {
       "sha": "6e8f9a860bcdd6a2c423473c12e745200688c633",
-      "stars": 3897,
-      "syncedAt": "2026-12-18T05:42:56.647Z",
+      "stars": 3925,
+      "syncedAt": "2026-12-25T06:39:02.171Z",
       "items": 6
     },
     "gemini-cli-extensions/developer-knowledge": {
       "sha": "3f8b3834dd52de535c2e1a13bbd22039a8e63ecd",
       "stars": 10,
-      "syncedAt": "2026-12-18T05:42:57.143Z",
+      "syncedAt": "2026-12-25T06:39:02.419Z",
       "items": 1
     },
     "gemini-cli-extensions/sre": {
@@ -632,710 +632,710 @@
     },
     "anthropics/k12-teacher-skills": {
       "sha": "48a3b672c2a5ee785140c27695de97848a69fcf1",
-      "stars": 701,
-      "syncedAt": "2026-12-18T05:40:30.428Z",
+      "stars": 712,
+      "syncedAt": "2026-12-25T06:34:51.682Z",
       "items": 4
     },
     "shopify/agent-skills": {
       "sha": "6b9ed0552d5116ee33d0e211dfa6681f2f5bdffe",
-      "stars": 116,
-      "syncedAt": "2026-12-18T05:40:30.580Z",
+      "stars": 118,
+      "syncedAt": "2026-12-25T06:34:51.252Z",
       "items": 15
     },
     "heygen-com/hyperframes": {
-      "sha": "625d0f90390b61fefae0fcafe38a350caa83eec2",
-      "stars": 109746,
-      "syncedAt": "2026-12-18T05:40:31.717Z",
-      "items": 29
+      "sha": "f2bb82f406e30f74bb3c27c8ccd3cbf57d8093a7",
+      "stars": 113517,
+      "syncedAt": "2026-12-25T06:34:58.686Z",
+      "items": 30
     },
     "dietrichgebert/ponytail": {
       "sha": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
-      "stars": 215560,
-      "syncedAt": "2026-12-18T05:40:32.188Z",
-      "items": 14
+      "stars": 219418,
+      "syncedAt": "2026-12-25T06:35:00.531Z",
+      "items": 7
     },
     "tt-a1i/archify": {
-      "sha": "694919b8b402137380e97b4f65f0f9ae244cf622",
-      "stars": 111950,
-      "syncedAt": "2026-12-18T05:40:38.966Z",
+      "sha": "f12ba73ab145b6461fd81f23adfa4c603d2d16f8",
+      "stars": 113960,
+      "syncedAt": "2026-12-25T06:35:03.377Z",
       "items": 6
     },
     "addyosmani/agent-skills": {
-      "sha": "57d90c8b288b6d87787e6451f24af6e095ef4488",
-      "stars": 125516,
-      "syncedAt": "2026-12-18T05:40:31.837Z",
+      "sha": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "stars": 126656,
+      "syncedAt": "2026-12-25T06:35:00.321Z",
       "items": 26
     },
     "egonex-ai/understand-anything": {
-      "sha": "516b0e604e01bb5c36d19b772bbbc59be7e9217c",
-      "stars": 96865,
-      "syncedAt": "2026-12-18T05:40:41.602Z",
+      "sha": "865ea118445ac0455f96ad2b2af037663e428c1b",
+      "stars": 97587,
+      "syncedAt": "2026-12-25T06:35:16.593Z",
       "items": 10
     },
     "thedotmack/claude-mem": {
-      "sha": "3e78a796177cd05f4053882f27196e759c96b411",
-      "stars": 123263,
-      "syncedAt": "2026-12-18T05:40:40.107Z",
-      "items": 55
+      "sha": "d027f9e725474515d32a391312152c5c2d977c10",
+      "stars": 124073,
+      "syncedAt": "2026-12-25T06:35:19.441Z",
+      "items": 60
     },
     "multica-ai/andrej-karpathy-skills": {
       "sha": "2c606141936f1eeef17fa3043a72095b4765b9c2",
-      "stars": 241797,
-      "syncedAt": "2026-12-18T05:40:39.102Z",
+      "stars": 243061,
+      "syncedAt": "2026-12-25T06:35:16.813Z",
       "items": 1
     },
     "agricidaniel/claude-seo": {
-      "sha": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
-      "stars": 36152,
-      "syncedAt": "2026-12-18T05:40:40.754Z",
+      "sha": "63e1a5905c709e2149f0143d6c29b67892baa140",
+      "stars": 36811,
+      "syncedAt": "2026-12-25T06:35:15.569Z",
       "items": 38
     },
     "zubair-trabzada/geo-seo-claude": {
       "sha": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
-      "stars": 12375,
-      "syncedAt": "2026-12-18T05:40:40.877Z",
+      "stars": 12472,
+      "syncedAt": "2026-12-25T06:35:19.672Z",
       "items": 16
     },
     "himself65/finance-skills": {
       "sha": "a0850786e72aa23b92862f9f1635b0de506fe206",
-      "stars": 3694,
-      "syncedAt": "2026-12-18T05:40:41.005Z",
+      "stars": 3728,
+      "syncedAt": "2026-12-25T06:35:20.168Z",
       "items": 26
     },
     "tradermonty/claude-trading-skills": {
-      "sha": "6a4dafcb4f85d0e85d749798ca22beb31cabbc04",
-      "stars": 11054,
-      "syncedAt": "2026-12-18T05:40:44.832Z",
-      "items": 195
+      "sha": "3c75788f3558ae016acef12800ad1d3c8fe6c49d",
+      "stars": 11252,
+      "syncedAt": "2026-12-25T06:35:25.568Z",
+      "items": 199
     },
     "evolsb/claude-legal-skill": {
       "sha": "bca0d2e9d5ec81298ddfbfde78fa4f38fb4589b0",
-      "stars": 537,
-      "syncedAt": "2026-12-18T05:40:44.960Z",
+      "stars": 543,
+      "syncedAt": "2026-12-25T06:35:19.950Z",
       "items": 1
     },
     "besty0728/unity-skills": {
-      "sha": "1a71ffe09c01a36959abcc061fd3b4196cc73124",
-      "stars": 2000,
-      "syncedAt": "2026-12-18T05:40:45.677Z",
+      "sha": "5392f98ac711db62e1d5222718d66423023b24c7",
+      "stars": 2012,
+      "syncedAt": "2026-12-25T06:35:26.755Z",
       "items": 10
     },
     "lawve-ai/awesome-legal-skills": {
-      "sha": "c9a811628de0e4b0c448216b387205a7cfe95b7e",
-      "stars": 1029,
-      "syncedAt": "2026-12-18T05:40:53.583Z",
-      "items": 650
+      "sha": "829a008d77f36f64dddd5739e3b5a029bd379eec",
+      "stars": 1049,
+      "syncedAt": "2026-12-25T06:35:37.847Z",
+      "items": 673
     },
     "gfodor/legal-skills": {
       "sha": "3c98f2599bafa60cce7fd519636822ab2a00d314",
-      "stars": 406,
-      "syncedAt": "2026-12-18T05:40:53.902Z",
+      "stars": 405,
+      "syncedAt": "2026-12-25T06:35:38.070Z",
       "items": 3
     },
     "joellewis/finance_skills": {
       "sha": "90a62e205583062044697ad83d97fca1b12ad9b8",
-      "stars": 300,
-      "syncedAt": "2026-12-18T05:40:54.049Z",
+      "stars": 312,
+      "syncedAt": "2026-12-25T06:35:38.793Z",
       "items": 91
     },
     "agiprolabs/claude-trading-skills": {
       "sha": "981e1d736cdc02bdc1c55c74ec9224e956414706",
-      "stars": 649,
-      "syncedAt": "2026-12-18T05:40:54.199Z",
+      "stars": 656,
+      "syncedAt": "2026-12-25T06:35:38.572Z",
       "items": 68
     },
     "rkiding/awesome-finance-skills": {
       "sha": "853f09b4d0baae747759ed31e21ed5c5b2316a5f",
-      "stars": 3166,
-      "syncedAt": "2026-12-18T05:40:53.747Z",
+      "stars": 3167,
+      "syncedAt": "2026-12-25T06:35:38.279Z",
       "items": 9
     },
     "iannuttall/seo": {
-      "sha": "0bcccd0b3ee3d32d97ed602b37f9aee3df37face",
-      "stars": 691,
-      "syncedAt": "2026-12-18T05:40:54.724Z",
-      "items": 2
+      "sha": "56bc393a79b576d497c131b2b2a265c7ab5ad521",
+      "stars": 699,
+      "syncedAt": "2026-12-25T06:35:39.583Z",
+      "items": 1
     },
     "arjun988/blender-skills": {
       "sha": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
-      "stars": 8460,
-      "syncedAt": "2026-12-18T05:40:54.967Z",
+      "stars": 9495,
+      "syncedAt": "2026-12-25T06:35:39.788Z",
       "items": 95
     },
     "roble3/cc-blender-skill": {
       "sha": "a2634b588e80265e796aa53f8ab178d75105c2af",
-      "stars": 256,
-      "syncedAt": "2026-12-18T05:40:54.850Z",
+      "stars": 271,
+      "syncedAt": "2026-12-25T06:35:40.007Z",
       "items": 30
     },
     "flowful-ai/cad-skill": {
       "sha": "ebc80490a67b566b30c4a22407acd9f569650958",
-      "stars": 804,
-      "syncedAt": "2026-12-18T05:40:55.109Z",
+      "stars": 812,
+      "syncedAt": "2026-12-25T06:35:40.235Z",
       "items": 1
     },
     "earthtojake/cad-skill": {
       "sha": "fb945aa2d71063a42a8c4ecbfe1f64f3091b6af0",
       "stars": 42,
-      "syncedAt": "2026-12-18T05:40:55.253Z",
+      "syncedAt": "2026-12-25T06:35:40.453Z",
       "items": 1
     },
     "bitwize-music-studio/claude-ai-music-skills": {
       "sha": "f43666fb5885981e3a6bda3f40c59d3295124cea",
-      "stars": 778,
-      "syncedAt": "2026-12-18T05:40:56.406Z",
+      "stars": 799,
+      "syncedAt": "2026-12-25T06:35:40.676Z",
       "items": 62
     },
     "haxqer/godot-skill": {
       "sha": "037c03e9858ae748bf66c010aeb9942dbe9b93d6",
-      "stars": 251,
-      "syncedAt": "2026-12-18T05:40:55.481Z",
+      "stars": 245,
+      "syncedAt": "2026-12-25T06:35:41.302Z",
       "items": 1
     },
     "ayghri/i-have-adhd": {
       "sha": "658a9d0ff51e087300d864d8fa3569426337f997",
-      "stars": 66941,
-      "syncedAt": "2026-12-18T05:40:55.604Z",
+      "stars": 67694,
+      "syncedAt": "2026-12-25T06:35:41.091Z",
       "items": 1
     },
     "rerun-io/rerun": {
-      "sha": "803e54b161cdabd36c6cdeb4b1b2067b34758834",
-      "stars": 12022,
-      "syncedAt": "2026-12-18T05:40:57.214Z",
-      "items": 14
+      "sha": "99ed9a2b53b06d32d2f636f00e59bc7e3ca1614f",
+      "stars": 12053,
+      "syncedAt": "2026-12-25T06:35:42.957Z",
+      "items": 16
     },
     "arpitg1304/robotics-agent-skills": {
-      "sha": "974e0da756b43f7114887f1f449ee1d4860f7f10",
-      "stars": 462,
-      "syncedAt": "2026-12-18T05:41:03.427Z",
+      "sha": "86d468d0e157e4adba26fa8dac37436038d41e41",
+      "stars": 486,
+      "syncedAt": "2026-12-25T06:35:53.780Z",
       "items": 28
     },
     "austintgriffith/ethskills": {
       "sha": "6dfd325dceda835dbb2d6519bbd5267a05140e99",
       "stars": 311,
-      "syncedAt": "2026-12-18T05:41:03.886Z",
-      "items": 28
+      "syncedAt": "2026-12-25T06:35:54.003Z",
+      "items": 26
     },
     "affaan-m/ecc": {
-      "sha": "9e53ecea6400ec3ded1c1dfeaff1a88ed7b50b79",
-      "stars": 324439,
-      "syncedAt": "2026-12-18T05:41:02.787Z",
-      "items": 1092
+      "sha": "88e768f5966094ce7ee163d205ce61c0a566ae31",
+      "stars": 328317,
+      "syncedAt": "2026-12-25T06:35:52.444Z",
+      "items": 1143
     },
     "tuanductran/hr-skills": {
       "sha": "8b379bdc8c1c896651b9bf2e67b69a14f307fb65",
       "stars": 103,
-      "syncedAt": "2026-12-18T05:41:04.011Z",
+      "syncedAt": "2026-12-25T06:35:54.811Z",
       "items": 163
     },
     "composio-community/support-skills": {
       "sha": "83382c4b055fc4e5b055044adb5bfb7585484c9a",
       "stars": 19,
-      "syncedAt": "2026-12-18T05:41:04.155Z",
+      "syncedAt": "2026-12-25T06:35:54.270Z",
       "items": 40
     },
     "anthropics/healthcare": {
       "sha": "d881d932bb4d0a9d6709ee0dde4e04094f0ea3c0",
-      "stars": 481,
-      "syncedAt": "2026-12-18T05:41:05.629Z",
+      "stars": 498,
+      "syncedAt": "2026-12-25T06:35:55.032Z",
       "items": 11
     },
     "aipoch/medical-research-skills": {
       "sha": "e12621d6a3bdc8ef2def65d467bcf0590cbf761a",
-      "stars": 2152,
-      "syncedAt": "2026-12-18T05:41:05.769Z",
+      "stars": 2173,
+      "syncedAt": "2026-12-25T06:35:57.698Z",
       "items": 603
     },
     "proficientlyjobs/proficiently-claude-skills": {
       "sha": "9bc1f6fd7af532fe0cd4a1843e06ab2b474d0d53",
-      "stars": 500,
-      "syncedAt": "2026-12-18T05:41:05.910Z",
+      "stars": 505,
+      "syncedAt": "2026-12-25T06:35:57.475Z",
       "items": 7
     },
     "maziyarpanahi/openmed": {
-      "sha": "d107fec6d7e741b203c2f756bfcf8e2c307a61ca",
-      "stars": 6260,
-      "syncedAt": "2026-12-18T05:41:05.193Z",
+      "sha": "47ed5573314dbc23dacbd4775909a55c83a45d67",
+      "stars": 6311,
+      "syncedAt": "2026-12-25T06:35:57.261Z",
       "items": 74
     },
     "nexu-io/open-design": {
-      "sha": "a23b2a34d55db8ffc1159d877993c630c1f55f5f",
-      "stars": 112641,
-      "syncedAt": "2026-12-18T05:40:37.476Z",
+      "sha": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb",
+      "stars": 113465,
+      "syncedAt": "2026-12-25T06:35:13.279Z",
       "items": 558
     },
     "juliusbrussee/caveman": {
-      "sha": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
-      "stars": 127325,
-      "syncedAt": "2026-12-18T05:41:08.163Z",
-      "items": 22
+      "sha": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
+      "stars": 128641,
+      "syncedAt": "2026-12-25T06:36:03.820Z",
+      "items": 28
     },
     "langgenius/dify": {
-      "sha": "f4e25f56c7c2697931230011fb3c550b3bf85069",
-      "stars": 163262,
-      "syncedAt": "2026-12-18T05:41:06.952Z",
-      "items": 7
+      "sha": "b23b07df883139a7858a1c7c085e0e1105a96c65",
+      "stars": 163691,
+      "syncedAt": "2026-12-25T06:36:01.789Z",
+      "items": 12
     },
     "graphify-labs/graphify": {
-      "sha": "eb02e19fdc098cae53fec3b65788902c29dd61a1",
-      "stars": 162215,
-      "syncedAt": "2026-12-18T05:41:08.031Z",
+      "sha": "93060102f482ff4c757344187fe51b0192bdc3ad",
+      "stars": 164739,
+      "syncedAt": "2026-12-25T06:36:00.072Z",
       "items": 2
     },
     "ruvnet/ruview": {
-      "sha": "ac573401e290f894bae13bf01d4b7cbda71b5995",
-      "stars": 107678,
-      "syncedAt": "2026-12-18T05:41:08.294Z",
+      "sha": "b7742c9e9a97eb34e34b38d21d6080c76a996e49",
+      "stars": 110400,
+      "syncedAt": "2026-12-25T06:36:05.765Z",
       "items": 54
     },
     "leonxlnx/taste-skill": {
       "sha": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
-      "stars": 130531,
-      "syncedAt": "2026-12-18T05:41:11.166Z",
+      "stars": 133346,
+      "syncedAt": "2026-12-25T06:36:05.977Z",
       "items": 17
     },
     "ruvnet/ruflo": {
-      "sha": "9c032d260830b225d9c75e995d664b1a8cdfe625",
-      "stars": 84632,
-      "syncedAt": "2026-12-18T05:41:17.009Z",
+      "sha": "497369ce8b090225285708bc6aaa2e2f89926465",
+      "stars": 85160,
+      "syncedAt": "2026-12-25T06:36:17.054Z",
       "items": 403
     },
     "lobehub/lobehub": {
-      "sha": "10acd801b8a284392fd36100a62d5d8ba505b982",
-      "stars": 86742,
-      "syncedAt": "2026-12-18T05:41:13.126Z",
-      "items": 56
+      "sha": "cf83d0378e9dfa45d4d0167f65d8f7710f7e42d9",
+      "stars": 86909,
+      "syncedAt": "2026-12-25T06:36:09.268Z",
+      "items": 57
     },
     "code-yeongyu/oh-my-openagent": {
-      "sha": "376cd92e6ddd580e560358068fd230abe599eacd",
-      "stars": 71574,
-      "syncedAt": "2026-12-18T05:41:19.165Z",
+      "sha": "076986e12e4ab1793082ab02f6e1609258a0c984",
+      "stars": 71633,
+      "syncedAt": "2026-12-25T06:36:20.372Z",
       "items": 61
     },
     "calesthio/openmontage": {
-      "sha": "e919f29169d0e62fb32cce6bf5da5cb031dff8ec",
-      "stars": 89358,
-      "syncedAt": "2026-12-18T05:41:22.200Z",
+      "sha": "cdf36a075870201b164c1d865c00dbf7243c9ac0",
+      "stars": 90923,
+      "syncedAt": "2026-12-25T06:36:28.177Z",
       "items": 141
     },
     "shanraisshan/claude-code-best-practice": {
-      "sha": "49d039d4f1e1f9009ffeb7425083ab821c324292",
-      "stars": 72768,
-      "syncedAt": "2026-12-18T05:41:19.544Z",
+      "sha": "82e4896eadffe4c72841c68def3e1b72cd68f3e3",
+      "stars": 75744,
+      "syncedAt": "2026-12-25T06:36:21.370Z",
       "items": 9
     },
     "imbad0202/academic-research-skills": {
-      "sha": "8ecb7a1358c67dba8cc37c8c2795dc42beed80f9",
-      "stars": 61060,
-      "syncedAt": "2026-12-18T05:41:23.053Z",
+      "sha": "76e8db18706b185cff674daea7f60ab3dc1a178f",
+      "stars": 61751,
+      "syncedAt": "2026-12-25T06:36:25.101Z",
       "items": 5
     },
     "blader/humanizer": {
-      "sha": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
-      "stars": 81917,
-      "syncedAt": "2026-12-18T05:41:23.566Z",
+      "sha": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "stars": 84262,
+      "syncedAt": "2026-12-25T06:36:26.301Z",
       "items": 2
     },
     "cherryhq/cherry-studio": {
-      "sha": "d3166223f421948fc70580759059950d077cc3ea",
-      "stars": 54521,
-      "syncedAt": "2026-12-18T05:41:20.949Z",
-      "items": 41
+      "sha": "dc5f716696f3acb12b65a4211ff7fb92f5b63628",
+      "stars": 54800,
+      "syncedAt": "2026-12-25T06:36:23.813Z",
+      "items": 48
     },
     "kepano/obsidian-skills": {
       "sha": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
-      "stars": 59191,
-      "syncedAt": "2026-12-18T05:41:24.507Z",
+      "stars": 59864,
+      "syncedAt": "2026-12-25T06:36:30.276Z",
       "items": 7
     },
     "reactive-resume/reactive-resume": {
-      "sha": "f477d0043542a5fc138e4457c1ea4524d998c7c1",
-      "stars": 46696,
-      "syncedAt": "2026-12-18T05:41:26.086Z",
+      "sha": "bfac54d1c9c0580a8b57862bdacf9071c79de981",
+      "stars": 46941,
+      "syncedAt": "2026-12-25T06:36:33.435Z",
       "items": 2
     },
     "zhayujie/cowagent": {
-      "sha": "509e8a3a464500c839797bf3b78093b9346a5411",
-      "stars": 48398,
-      "syncedAt": "2026-12-18T05:41:24.086Z",
+      "sha": "78ee6ff7682c2edd16d58650708a89c8cde97849",
+      "stars": 48495,
+      "syncedAt": "2026-12-25T06:36:29.472Z",
       "items": 3
     },
     "danny-avila/librechat": {
-      "sha": "b3701195f68d16235f869d5ad83e0fd2b5adffb7",
-      "stars": 48340,
-      "syncedAt": "2026-12-18T05:41:27.838Z",
+      "sha": "f88d25989de7a797064aee37bad04adb6c8a5319",
+      "stars": 48583,
+      "syncedAt": "2026-12-25T06:36:34.842Z",
       "items": 2
     },
     "yuan1z0825/nature-skills": {
-      "sha": "53cecc0d65c9a0113bd34e00e1e0567c8c38f60e",
-      "stars": 57520,
-      "syncedAt": "2026-12-18T05:41:27.078Z",
-      "items": 25
+      "sha": "f8896bc3cd762aedb1cd5297174574ea9e36da18",
+      "stars": 58204,
+      "syncedAt": "2026-12-25T06:36:36.635Z",
+      "items": 26
     },
     "cathrynlavery/diagram-design": {
-      "sha": "f2013f5efdaedc65706aaf4fecedce7687c1223e",
-      "stars": 82749,
-      "syncedAt": "2026-12-18T05:41:25.539Z",
+      "sha": "aadb0331b392a43329d6bae45f5976e22a519a24",
+      "stars": 83958,
+      "syncedAt": "2026-12-25T06:36:32.097Z",
       "items": 1
     },
     "alibaba/open-code-review": {
-      "sha": "814bc27283301154d6cc056709fe1df8de157870",
-      "stars": 59597,
-      "syncedAt": "2026-12-18T05:41:28.399Z",
+      "sha": "34f6eda725bd3eb32a703e9f43a393cd2affd764",
+      "stars": 60955,
+      "syncedAt": "2026-12-25T06:36:37.681Z",
       "items": 6
     },
     "zhaoxuya520/reverse-skill": {
       "sha": "b972ad0e90f26d8f044828f004da22a4a585da12",
-      "stars": 46546,
-      "syncedAt": "2026-12-18T05:41:29.186Z",
+      "stars": 46792,
+      "syncedAt": "2026-12-25T06:36:38.774Z",
       "items": 89
     },
     "jcodesmore/ai-website-cloner-template": {
       "sha": "d0aa509f43e6f73a06ec391f88f8ab4c2a8aa79c",
-      "stars": 41274,
-      "syncedAt": "2026-12-18T05:41:29.041Z",
+      "stars": 41495,
+      "syncedAt": "2026-12-25T06:36:38.534Z",
       "items": 1
     },
     "mukul975/anthropic-cybersecurity-skills": {
       "sha": "87435c9b130524649ac81fbc06a886d074600ba5",
-      "stars": 37685,
-      "syncedAt": "2026-12-18T05:41:28.551Z",
+      "stars": 38146,
+      "syncedAt": "2026-12-25T06:36:38.107Z",
       "items": 818
     },
     "virgiliojr94/book-to-skill": {
-      "sha": "9b81bceb3ea9637e1aaadc600957753a462c0054",
-      "stars": 40532,
-      "syncedAt": "2026-12-18T05:41:29.330Z",
+      "sha": "f1ff43e4f0f940a45731b7736efd36a087c4a713",
+      "stars": 40866,
+      "syncedAt": "2026-12-25T06:36:40.383Z",
       "items": 1
     },
     "nanocoai/nanoclaw": {
-      "sha": "9acb292ed3e78b5a38beb55bd201ace5d3521d58",
-      "stars": 31310,
-      "syncedAt": "2026-12-18T05:41:35.304Z",
+      "sha": "622e16e5cf9cb66bc9e1de95ed99dbd41c749f98",
+      "stars": 31349,
+      "syncedAt": "2026-12-25T06:36:48.258Z",
       "items": 64
     },
     "googleworkspace/cli": {
       "sha": "a03c82b813732736e64d62910fd98f48b01a40c7",
-      "stars": 32812,
-      "syncedAt": "2026-12-18T05:41:30.620Z",
+      "stars": 32929,
+      "syncedAt": "2026-12-25T06:36:46.371Z",
       "items": 95
     },
     "iofficeai/officecli": {
-      "sha": "b7f745c47e596795ca699e083dc23a43eed23c88",
-      "stars": 34127,
-      "syncedAt": "2026-12-18T05:41:29.999Z",
+      "sha": "4bfa1314e5afd92befc2e3f7e6f8a14ffbb51c22",
+      "stars": 34322,
+      "syncedAt": "2026-12-25T06:36:46.156Z",
       "items": 12
     },
     "topoteretes/cognee": {
-      "sha": "6608d4340498e9f0e8765dbb29cb66efb4c365b8",
-      "stars": 34062,
-      "syncedAt": "2026-12-18T05:41:34.348Z",
-      "items": 27
+      "sha": "8cbd05c2780a4855a10419054de1f81e15f8f3a1",
+      "stars": 34170,
+      "syncedAt": "2026-12-25T06:36:44.966Z",
+      "items": 28
     },
     "othmanadi/planning-with-files": {
-      "sha": "5ccd672eb06a2cfd339b477bbf65803029127c42",
-      "stars": 28654,
-      "syncedAt": "2026-12-18T05:41:36.148Z",
+      "sha": "82adfce16fc17cafae3b4c1d6999208fe8645a7c",
+      "stars": 28787,
+      "syncedAt": "2026-12-25T06:36:50.371Z",
       "items": 19
     },
     "op7418/guizang-ppt-skill": {
       "sha": "93d21bf4a73a851907a6eb00acbf30618236667a",
-      "stars": 31462,
-      "syncedAt": "2026-12-18T05:41:36.428Z",
+      "stars": 31724,
+      "syncedAt": "2026-12-25T06:36:48.761Z",
       "items": 1
     },
     "phuryn/pm-skills": {
       "sha": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
-      "stars": 28822,
-      "syncedAt": "2026-12-18T05:41:36.290Z",
+      "stars": 28960,
+      "syncedAt": "2026-12-25T06:36:48.467Z",
       "items": 72
     },
     "jimliu/baoyu-skills": {
       "sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
-      "stars": 28494,
-      "syncedAt": "2026-12-18T05:41:36.583Z",
+      "stars": 28712,
+      "syncedAt": "2026-12-25T06:36:50.583Z",
       "items": 23
     },
     "donchitos/claude-code-game-studios": {
       "sha": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
-      "stars": 43544,
-      "syncedAt": "2026-12-18T05:41:36.726Z",
+      "stars": 44354,
+      "syncedAt": "2026-12-25T06:36:51.000Z",
       "items": 78
     },
     "titanwings/distilly": {
       "sha": "0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
-      "stars": 27232,
-      "syncedAt": "2026-12-18T05:41:36.882Z",
+      "stars": 27389,
+      "syncedAt": "2026-12-25T06:36:52.135Z",
       "items": 1
     },
     "mksglu/context-mode": {
-      "sha": "5882697a190aac9288ae14de8179df31ddbb0ae5",
-      "stars": 42212,
-      "syncedAt": "2026-12-18T05:41:37.393Z",
+      "sha": "4478a49af755e5271ed464831a995e78bbb31879",
+      "stars": 44376,
+      "syncedAt": "2026-12-25T06:36:54.073Z",
       "items": 13
     },
     "pascalorg/editor": {
-      "sha": "9faf9330b4e740dbd264208607c879c0576990e0",
-      "stars": 26302,
-      "syncedAt": "2026-12-18T05:41:38.018Z",
+      "sha": "76c927ee930756bfdc03f1d661827406190022e4",
+      "stars": 26854,
+      "syncedAt": "2026-12-25T06:36:51.926Z",
       "items": 4
     },
     "teng-lin/notebooklm-py": {
-      "sha": "f72b808af26004b34bf2e350470bdb48450c4535",
-      "stars": 20612,
-      "syncedAt": "2026-12-18T05:41:38.299Z",
+      "sha": "7ea1676d4baea254de4d1c7d985ce2dd1e99b631",
+      "stars": 20650,
+      "syncedAt": "2026-12-25T06:36:55.702Z",
       "items": 1
     },
     "kkkkhazix/khazix-skills": {
       "sha": "d7d6b2b20e6372e9be012d57897b7113d49b4f96",
-      "stars": 24154,
-      "syncedAt": "2026-12-18T05:41:38.159Z",
+      "stars": 24650,
+      "syncedAt": "2026-12-25T06:36:52.366Z",
       "items": 7
     },
     "nvidia/skillspector": {
-      "sha": "7f92245f0cbe2dbb0fc4216e8a38c78de5df028c",
-      "stars": 29978,
-      "syncedAt": "2026-12-18T05:41:38.718Z",
+      "sha": "c41a67a6e4a1832d0af964e4880f3f930863f602",
+      "stars": 30562,
+      "syncedAt": "2026-12-25T06:36:56.443Z",
       "items": 1
     },
     "composio-community/awesome-codex-skills": {
       "sha": "0930e1373789d2eda449039f7ac154b33031de89",
-      "stars": 17613,
-      "syncedAt": "2026-12-18T05:41:40.978Z",
+      "stars": 17665,
+      "syncedAt": "2026-12-25T06:36:59.133Z",
       "items": 844
     },
     "wanshuiyin/auto-claude-code-research-in-sleep": {
-      "sha": "cc50a8d9471dc39dbda1c6487ffcb65deeda3e96",
-      "stars": 21027,
-      "syncedAt": "2026-12-18T05:41:40.824Z",
+      "sha": "d2d74840ad3f5937f4c7b0a16492a1438b5d6a49",
+      "stars": 21306,
+      "syncedAt": "2026-12-25T06:36:58.672Z",
       "items": 199
     },
     "earthtojake/text-to-cad": {
-      "sha": "5ee29e3b846ac38c213a012f77926c92edc8de8a",
-      "stars": 28987,
-      "syncedAt": "2026-12-18T05:41:39.271Z",
+      "sha": "505e299a1bfe506a31c20a655f677c1bed951533",
+      "stars": 29339,
+      "syncedAt": "2026-12-25T06:37:00.052Z",
       "items": 9
     },
     "kangarooking/cangjie-skill": {
-      "sha": "a28de55ba881b9928956a55048f743f7a9e3b23e",
-      "stars": 13829,
-      "syncedAt": "2026-12-18T05:41:42.236Z",
-      "items": 21
+      "sha": "9ebc23b8733eca03b62d61e455a0dd1493828d1c",
+      "stars": 13945,
+      "syncedAt": "2026-12-25T06:37:03.299Z",
+      "items": 36
     },
     "yusufkaraaslan/skill_seekers": {
       "sha": "64140df0668dc5bfe2409ae68b74701248247c99",
-      "stars": 15524,
-      "syncedAt": "2026-12-18T05:41:41.456Z",
+      "stars": 15550,
+      "syncedAt": "2026-12-25T06:37:00.281Z",
       "items": 2
     },
     "nidhinjs/prompt-master": {
       "sha": "b9f82f6173b93bc6a2663c131262aa49150ca045",
-      "stars": 17020,
-      "syncedAt": "2026-12-18T05:41:41.593Z",
+      "stars": 17423,
+      "syncedAt": "2026-12-25T06:37:00.490Z",
       "items": 1
     },
     "nevamind-ai/memu": {
-      "sha": "6ff8f75701ec7346941fab5d6dc5e1ac5d1c51c3",
-      "stars": 14683,
-      "syncedAt": "2026-12-18T05:41:42.071Z",
+      "sha": "797d4c4f23a1823151fd41fdc90aabae442aa516",
+      "stars": 14689,
+      "syncedAt": "2026-12-25T06:37:01.730Z",
       "items": 1
     },
     "wonderwhy-er/desktopcommandermcp": {
-      "sha": "31b85a4d8aee5ff63b35ba0b48a6de2d958ee410",
-      "stars": 10642,
-      "syncedAt": "2026-12-18T05:41:42.693Z",
+      "sha": "f293ae3fe2ad17ddee5fa2fdfe0c13caf8834ba4",
+      "stars": 10691,
+      "syncedAt": "2026-12-25T06:37:04.763Z",
       "items": 18
     },
     "agricidaniel/claude-ads": {
       "sha": "c2b4bd3f2194a4d8de8b9f015d9806b0cb71f9e8",
-      "stars": 11871,
-      "syncedAt": "2026-12-18T05:41:43.779Z",
+      "stars": 12024,
+      "syncedAt": "2026-12-25T06:37:04.993Z",
       "items": 34
     },
     "vincentwei1021/video-shotcraft": {
-      "sha": "94b137823f3ecc727b72b15bab47877f99f4d2b2",
-      "stars": 27731,
-      "syncedAt": "2026-12-18T05:41:43.202Z",
+      "sha": "ab34074c46f78e9bce3ea8455203d5c684f136eb",
+      "stars": 28897,
+      "syncedAt": "2026-12-25T06:37:06.444Z",
       "items": 1
     },
     "nexu-io/html-anything": {
-      "sha": "ca42dc05af6dd9ae2b037ed0d42b9dcc89702ddc",
-      "stars": 20227,
-      "syncedAt": "2026-12-18T05:41:56.437Z",
+      "sha": "ce1962a7ffdfd0d911e898508786a9c339bd5499",
+      "stars": 20883,
+      "syncedAt": "2026-12-25T06:37:33.361Z",
       "items": 432
     },
     "ahmedkhaleel2004/gitdiagram": {
-      "sha": "91c9fffa6c3d47fa6b65876f01aef2b27a8c4a04",
-      "stars": 20265,
-      "syncedAt": "2026-12-18T05:41:44.195Z",
+      "sha": "32bd7a7fada9444337bc005258fa12ff80a33596",
+      "stars": 20619,
+      "syncedAt": "2026-12-25T06:37:07.464Z",
       "items": 2
     },
     "firecrawl/firecrawl-mcp-server": {
-      "sha": "b46da83d3ad85cdf37cd5e023ba3bf433bd9313e",
-      "stars": 8088,
-      "syncedAt": "2026-12-18T05:41:45.038Z",
+      "sha": "1b5e22414e377e7f6f4b719fd02fd13f08434636",
+      "stars": 8135,
+      "syncedAt": "2026-12-25T06:37:08.898Z",
       "items": 0
     },
     "google-labs-code/stitch-skills": {
-      "sha": "10b1e077b1f59054af29a3bce87988741f4784e3",
-      "stars": 18365,
-      "syncedAt": "2026-12-18T05:41:44.716Z",
+      "sha": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+      "stars": 18947,
+      "syncedAt": "2026-12-25T06:37:08.374Z",
       "items": 16
     },
     "anbeime/skill": {
-      "sha": "e40c7136ad10881df2c208d25d7717c9d190220e",
-      "stars": 10542,
-      "syncedAt": "2026-12-18T05:41:52.434Z",
+      "sha": "73596198b603aedf5bce3133bf2222abac1d7636",
+      "stars": 10747,
+      "syncedAt": "2026-12-25T06:37:18.095Z",
       "items": 493
     },
     "gentleman-programming/gentle-ai": {
-      "sha": "f12d4da2d7fb982bbdb2732723257ff1b37f6029",
-      "stars": 10034,
-      "syncedAt": "2026-12-18T05:41:57.169Z",
+      "sha": "0d90998a9ce87d2857f65f583ae283d1aa3d3cf5",
+      "stars": 10109,
+      "syncedAt": "2026-12-25T06:37:19.909Z",
       "items": 26
     },
     "zenstory-ai/oh-story-claudecode": {
-      "sha": "e8899cb6a552d985b551452fe7aa645cd70ebd54",
-      "stars": 9519,
-      "syncedAt": "2026-12-18T05:41:58.502Z",
+      "sha": "7806f35843c1bd083f0d3f5c138e097f3564e47a",
+      "stars": 9796,
+      "syncedAt": "2026-12-25T06:37:23.544Z",
       "items": 14
     },
     "wenyuchiou/awesome-agentic-ai-zh": {
-      "sha": "d3439742a85cdb15ca2db57db8113f067e803a2e",
-      "stars": 9298,
-      "syncedAt": "2026-12-18T05:41:57.580Z",
-      "items": 1
+      "sha": "cddbb5c5e2136f2332a1d217cdac5fd081c092d2",
+      "stars": 9344,
+      "syncedAt": "2026-12-25T06:37:21.670Z",
+      "items": 2
     },
     "snailsploit/claude-red": {
       "sha": "6196ba7464662de34e8744d359f175d1a7bca530",
-      "stars": 12227,
-      "syncedAt": "2026-12-18T05:41:58.661Z",
+      "stars": 13561,
+      "syncedAt": "2026-12-25T06:37:21.924Z",
       "items": 79
     },
     "deanpeters/product-manager-skills": {
       "sha": "222e27f4101d38146583874a92720593679dd809",
-      "stars": 8409,
-      "syncedAt": "2026-12-18T05:41:59.334Z",
+      "stars": 8465,
+      "syncedAt": "2026-12-25T06:37:22.149Z",
       "items": 97
     },
     "parthjadhav/app-store-screenshots": {
-      "sha": "70ead1e5a599b3d3ad5cd1e76464e7ca6034bb7f",
-      "stars": 8320,
-      "syncedAt": "2026-12-18T05:41:59.181Z",
+      "sha": "4214aa67f1648c58da137b09f69288c23d97fe18",
+      "stars": 8367,
+      "syncedAt": "2026-12-25T06:37:24.447Z",
       "items": 1
     },
     "career-ops-hq/career-ops": {
-      "sha": "789b459cc801bb5f65dca021b42ebcce284de12e",
-      "stars": 89240,
-      "syncedAt": "2026-12-18T05:42:00.653Z",
+      "sha": "9f657a7a14e95df7462d3cc645533befdd6a2f8d",
+      "stars": 90522,
+      "syncedAt": "2026-12-25T06:37:26.365Z",
       "items": 15
     },
     "latent-spaces/brag": {
-      "sha": "9768adf0ed262f6459ef9e824b56534385733a5f",
-      "stars": 24435,
-      "syncedAt": "2026-12-18T05:41:59.905Z",
+      "sha": "51a7c5adb8d8dbd766882b12aa35dd167dfa358f",
+      "stars": 24830,
+      "syncedAt": "2026-12-25T06:37:34.418Z",
       "items": 2
     },
     "tech-leads-club/agent-skills": {
       "sha": "790fa0e270b08398d381de1d759c1883d7daf810",
-      "stars": 7294,
-      "syncedAt": "2026-12-18T05:42:00.819Z",
+      "stars": 7312,
+      "syncedAt": "2026-12-25T06:37:36.836Z",
       "items": 87
     },
     "devin-axis/ipollowork": {
-      "sha": "ced505f6c8c428bd0a6cc772ee6bcc60bcfbd894",
-      "stars": 7418,
-      "syncedAt": "2026-12-18T05:42:00.982Z",
-      "items": 62
+      "sha": "f34f4ea2ec67ddcfc76f4c77f759d0e52e4cc7b9",
+      "stars": 7572,
+      "syncedAt": "2026-12-25T06:37:36.619Z",
+      "items": 70
     },
     "gosom/google-maps-scraper": {
-      "sha": "1a83deeb304fb83afe33057e4f9c60b5a9134ee3",
-      "stars": 8824,
-      "syncedAt": "2026-12-18T05:42:02.392Z",
+      "sha": "0c97c9234ead3cbd1f4d7c7326916129fae9a95f",
+      "stars": 8970,
+      "syncedAt": "2026-12-25T06:37:37.778Z",
       "items": 1
     },
     "jacob-bd/gemini-notebook-mcp-cli": {
-      "sha": "57a921fc769c101de023d9afddc6eb9fb0cced03",
-      "stars": 6749,
-      "syncedAt": "2026-12-18T05:42:02.838Z",
+      "sha": "e0dd1c4539e2d53384c41bf3b9af7fbbe85cd475",
+      "stars": 6782,
+      "syncedAt": "2026-12-25T06:37:38.963Z",
       "items": 1
     },
     "internet-court/internet-court-skill": {
       "sha": "7b47cc1d79e1644903b331c55e63c1ae504664b2",
-      "stars": 7363,
-      "syncedAt": "2026-12-18T05:42:02.235Z",
+      "stars": 7385,
+      "syncedAt": "2026-12-25T06:37:34.848Z",
       "items": 128
     },
     "browser-act/skills": {
       "sha": "593316aa0f8ccd88bdf745c92b24a50641701973",
-      "stars": 6459,
-      "syncedAt": "2026-12-18T05:42:03.568Z",
+      "stars": 6480,
+      "syncedAt": "2026-12-25T06:37:40.164Z",
       "items": 102
     },
     "google/agents-cli": {
-      "sha": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
-      "stars": 6599,
-      "syncedAt": "2026-12-18T05:42:04.487Z",
-      "items": 9
+      "sha": "e03bee121cbfe5761964b3ddbdc1ac252f45b756",
+      "stars": 6640,
+      "syncedAt": "2026-12-25T06:37:40.979Z",
+      "items": 16
     },
     "q00/ouroboros": {
-      "sha": "962a8cc9c9609209d8835726d32cb0c23ee53a6f",
-      "stars": 6451,
-      "syncedAt": "2026-12-18T05:42:03.414Z",
+      "sha": "8bc53cc6bb75f17e545a09f41b979038586c7874",
+      "stars": 6457,
+      "syncedAt": "2026-12-25T06:37:39.929Z",
       "items": 26
     },
     "xingkongliang/skills-manager": {
-      "sha": "a1083f8f8fa754164d53b67762f44ed1423c34b4",
-      "stars": 8158,
-      "syncedAt": "2026-12-18T05:42:04.192Z",
+      "sha": "15bd5d4aa7c77f48188171168e8dc7152d7be6b3",
+      "stars": 8246,
+      "syncedAt": "2026-12-25T06:37:43.584Z",
       "items": 1
     },
     "rehan-remade/universal-modder": {
       "sha": "a34eae75732d7fd5e7810abde188063e72829525",
-      "stars": 10222,
-      "syncedAt": "2026-12-18T05:42:04.335Z",
+      "stars": 10340,
+      "syncedAt": "2026-12-25T06:37:43.806Z",
       "items": 13
     },
     "zebbern/claude-code-guide": {
-      "sha": "1aa968cfceb7ed877afcd502cfe697f8a897ccd1",
-      "stars": 4752,
-      "syncedAt": "2026-12-18T05:42:05.288Z",
+      "sha": "5b2b2b1678f5d2e8640fedda84224b1f9d4c21af",
+      "stars": 4760,
+      "syncedAt": "2026-12-25T06:37:42.152Z",
       "items": 78
     },
     "brycewang-stanford/auto-empirical-research-skills": {
-      "sha": "4d917aa8e3d2b168e1e7c815f54662db96584327",
-      "stars": 5631,
-      "syncedAt": "2026-12-18T05:42:13.898Z",
+      "sha": "c03625519050dc9889333a722b9c63e98d2afb00",
+      "stars": 5693,
+      "syncedAt": "2026-12-25T06:37:56.238Z",
       "items": 1262
     },
     "ryze-ai-adgent/open-seo-mcp-skills": {
       "sha": "8a417253da24e8378b609f71fd68411e42d7da7f",
-      "stars": 12468,
-      "syncedAt": "2026-12-18T05:42:17.089Z",
+      "stars": 13151,
+      "syncedAt": "2026-12-25T06:38:01.583Z",
       "items": 8
     },
     "ivanmurzak/unity-mcp": {
-      "sha": "24b9bbd810c822295f64349f0c29024b8bb4edf5",
-      "stars": 4868,
-      "syncedAt": "2026-12-18T05:42:14.425Z",
+      "sha": "bf9d0cba2ae747ae294051152a938659fb4293cd",
+      "stars": 4893,
+      "syncedAt": "2026-12-25T06:37:57.469Z",
       "items": 0
     },
     "nowork-studio/notfair-plugin": {
       "sha": "9a489f5120dc3f69cde9d2b2c9e5ce9ed1dc4190",
-      "stars": 4418,
-      "syncedAt": "2026-12-18T05:42:14.907Z",
+      "stars": 4441,
+      "syncedAt": "2026-12-25T06:37:57.714Z",
       "items": 46
     },
     "irinabuht12-oss/marketing-skills": {
-      "sha": "07b47516f77d92e174a1069629e15297bdb07b58",
-      "stars": 9722,
-      "syncedAt": "2026-12-18T05:42:16.627Z",
-      "items": 49
+      "sha": "401a57013da497525d83d044824510c62a2d079e",
+      "stars": 10192,
+      "syncedAt": "2026-12-25T06:37:58.805Z",
+      "items": 54
     },
     "dexhunter/seedance2-skill": {
       "sha": "516284d5bab58361bfdfed3cc96cee3e837d4c44",
-      "stars": 4690,
-      "syncedAt": "2026-12-18T05:42:14.060Z",
+      "stars": 4708,
+      "syncedAt": "2026-12-25T06:37:56.656Z",
       "items": 2
     },
     "luoluoluo22/jianying-editor-skill": {
@@ -1345,300 +1345,300 @@
       "items": 1
     },
     "morluto/rea": {
-      "sha": "6386501a65cd9a820f138343312b6c68b8598555",
-      "stars": 503155,
-      "syncedAt": "2026-12-18T05:42:16.009Z",
+      "sha": "db2842763bfd2d5183c69adfe41d6a2b25fa46fe",
+      "stars": 510180,
+      "syncedAt": "2026-12-25T06:38:00.201Z",
       "items": 8
     },
     "gotalab/cc-sdd": {
       "sha": "e2a0c671aef37a482404905b409ab5c27092b25b",
-      "stars": 3813,
-      "syncedAt": "2026-12-18T05:42:17.229Z",
+      "stars": 3819,
+      "syncedAt": "2026-12-25T06:38:03.281Z",
       "items": 18
     },
     "feder-cr/invisible_dots": {
-      "sha": "59a8d31bc89f876b97e8ac1a922c25ca58e5b964",
+      "sha": "83eec15b2cea01b5b7ce46945575a74581211b48",
       "stars": 71,
-      "syncedAt": "2026-12-18T05:42:17.933Z",
+      "syncedAt": "2026-12-25T06:38:03.030Z",
       "items": 1
     },
     "ericosiu/ai-marketing-skills": {
       "sha": "def96745ae292b3616bab86ecceca5369703d582",
-      "stars": 3962,
-      "syncedAt": "2026-12-18T05:42:18.627Z",
+      "stars": 3997,
+      "syncedAt": "2026-12-25T06:38:03.544Z",
       "items": 55
     },
     "nvidia/skills": {
-      "sha": "1c25de31e8c7b7beadace9a26f6d733c0cb90b43",
-      "stars": 4494,
-      "syncedAt": "2026-12-18T05:42:29.187Z",
-      "items": 727
+      "sha": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+      "stars": 4612,
+      "syncedAt": "2026-12-25T06:38:19.638Z",
+      "items": 739
     },
     "jangviktor-web/nihaixia": {
       "sha": "136ee0a0cb8f936769500cd9488cb0b911f3c1e2",
-      "stars": 4578,
-      "syncedAt": "2026-12-18T05:42:29.630Z",
+      "stars": 4623,
+      "syncedAt": "2026-12-25T06:38:20.098Z",
       "items": 1
     },
     "fireredteam/firered-openstoryline": {
       "sha": "c9e945215586f45c12a61c1951ee9a8e9c43a027",
-      "stars": 3835,
-      "syncedAt": "2026-12-18T05:42:29.780Z",
+      "stars": 3855,
+      "syncedAt": "2026-12-25T06:38:20.359Z",
       "items": 7
     },
     "ljagiello/ctf-skills": {
-      "sha": "2454bf231ce42316a78aa31d6f677519ffc8aad1",
-      "stars": 3900,
-      "syncedAt": "2026-12-18T05:42:30.875Z",
+      "sha": "4d8e6e7807b56c1f2e2735afcff495e7aae7c9ab",
+      "stars": 3926,
+      "syncedAt": "2026-12-25T06:38:22.201Z",
       "items": 12
     },
     "samber/cc-skills-golang": {
       "sha": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
-      "stars": 4166,
-      "syncedAt": "2026-12-18T05:42:29.900Z",
+      "stars": 4204,
+      "syncedAt": "2026-12-25T06:38:20.601Z",
       "items": 46
     },
     "scrapecreators/social-media-research-skills": {
       "sha": "20905eda7cf7f77c806479e74f0cc7f98be41258",
-      "stars": 9685,
-      "syncedAt": "2026-12-18T05:42:31.317Z",
+      "stars": 10103,
+      "syncedAt": "2026-12-25T06:38:22.619Z",
       "items": 13
     },
     "wheresryan22/anatomy": {
       "sha": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
-      "stars": 31758,
-      "syncedAt": "2026-12-18T05:42:33.200Z",
+      "stars": 33056,
+      "syncedAt": "2026-12-25T06:38:26.594Z",
       "items": 1
     },
     "paperclipai/paperclip": {
-      "sha": "8a32a7d10ba13af849bbf5a36fd2941f4938bb0c",
-      "stars": 122748,
-      "syncedAt": "2026-12-18T05:42:33.063Z",
-      "items": 90
+      "sha": "fc2ec345e0a8b29aa22fb7cd164a3e4bc60f1f6d",
+      "stars": 124222,
+      "syncedAt": "2026-12-25T06:38:26.321Z",
+      "items": 89
     },
     "wesammustafa/claude-code-everything-you-need-to-know": {
       "sha": "287b474b2cb34356cf032a43676f859c3144c4c1",
-      "stars": 3783,
-      "syncedAt": "2026-12-18T05:42:34.054Z",
+      "stars": 3789,
+      "syncedAt": "2026-12-25T06:38:32.929Z",
       "items": 34
     },
     "giancarloerra/socraticode": {
       "sha": "5bca5be756459e3c19bfa7d454aa77ef2ee19a7e",
-      "stars": 3403,
-      "syncedAt": "2026-12-18T05:42:34.428Z",
+      "stars": 3402,
+      "syncedAt": "2026-12-25T06:38:27.023Z",
       "items": 2
     },
     "rebelytics/one-skill-to-rule-them-all": {
-      "sha": "a93f141768b7d1b69a7e6b6442d2fdfa9817fd75",
-      "stars": 4218,
-      "syncedAt": "2026-12-18T05:42:34.955Z",
+      "sha": "dc737c8bc563b3752044f3192075a2a4a0c58457",
+      "stars": 4264,
+      "syncedAt": "2026-12-25T06:38:28.677Z",
       "items": 1
     },
     "bergside/awesome-design-skills": {
       "sha": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
-      "stars": 4100,
-      "syncedAt": "2026-12-18T05:42:35.088Z",
+      "stars": 4176,
+      "syncedAt": "2026-12-25T06:38:28.908Z",
       "items": 67
     },
     "sharpai/deepcamera": {
       "sha": "933dcc7c90226cd1f92dc6ea7cee3b3c94790ad0",
-      "stars": 3166,
-      "syncedAt": "2026-12-18T05:42:35.232Z",
+      "stars": 3173,
+      "syncedAt": "2026-12-25T06:38:29.330Z",
       "items": 24
     },
     "agentchengfeng/chengfeng-videocut-skills": {
       "sha": "a33b43e08c34fa8beeb5e78498e852f4e80975a5",
-      "stars": 3333,
-      "syncedAt": "2026-12-18T05:42:35.363Z",
+      "stars": 3343,
+      "syncedAt": "2026-12-25T06:38:29.999Z",
       "items": 8
     },
     "kaankiziltug/logo-design-skill": {
       "sha": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
-      "stars": 9561,
-      "syncedAt": "2026-12-18T05:42:35.501Z",
+      "stars": 9960,
+      "syncedAt": "2026-12-25T06:38:29.770Z",
       "items": 1
     },
     "ciembor/agent-rules-books": {
       "sha": "893a88a6fce3a80c565bf39ac65021b43a8b2990",
-      "stars": 3522,
-      "syncedAt": "2026-12-18T05:42:35.712Z",
+      "stars": 3566,
+      "syncedAt": "2026-12-25T06:38:30.246Z",
       "items": 14
     },
     "aaron-he-zhu/aaron-marketing-skills": {
-      "sha": "8ad17864802edea5f8dae4e16c970436b1207151",
-      "stars": 3283,
-      "syncedAt": "2026-12-18T05:42:36.833Z",
+      "sha": "d4fc4c1afaaf14cf01cf8f5d9621e4db76e0f6cf",
+      "stars": 3305,
+      "syncedAt": "2026-12-25T06:38:31.720Z",
       "items": 120
     },
     "oldcircle/geo-sleuth": {
       "sha": "4f62919e0df45241148ccdd681bf51521a644534",
-      "stars": 8710,
-      "syncedAt": "2026-12-18T05:42:35.836Z",
+      "stars": 8965,
+      "syncedAt": "2026-12-25T06:38:33.163Z",
       "items": 1
     },
     "zenstory-ai/drama-skills": {
-      "sha": "9b25bffe7b40afc7b6f166fc6732cb63b7785ee1",
-      "stars": 5931,
-      "syncedAt": "2026-12-18T05:42:37.613Z",
-      "items": 13
+      "sha": "fd7aaa78515c11b13c53f8fffd3ad07f5dd19a25",
+      "stars": 6236,
+      "syncedAt": "2026-12-25T06:38:34.410Z",
+      "items": 12
     },
     "rohitg00/pro-workflow": {
-      "sha": "489c5ed6b14264380a767b550bad2664ad864014",
-      "stars": 2993,
-      "syncedAt": "2026-12-18T05:42:38.597Z",
-      "items": 41
+      "sha": "4332e5f8edf8b96090634812fef9738881ba857e",
+      "stars": 2995,
+      "syncedAt": "2026-12-25T06:38:35.733Z",
+      "items": 43
     },
     "elementalsouls/claude-osint": {
       "sha": "c359ec1b44d01d324ba98698277e96ccbcd3e890",
-      "stars": 3307,
-      "syncedAt": "2026-12-18T05:42:37.768Z",
+      "stars": 3337,
+      "syncedAt": "2026-12-25T06:38:36.677Z",
       "items": 10
     },
     "cclank/lanshu-create-ai-presenter-video": {
-      "sha": "03efc604d3672c59537918101ca95b2dd1afe13a",
-      "stars": 3136,
-      "syncedAt": "2026-12-18T05:42:37.908Z",
+      "sha": "c24ba2fe7e338155319aad7d36e1d116013d27dd",
+      "stars": 3165,
+      "syncedAt": "2026-12-25T06:38:36.450Z",
       "items": 1
     },
     "haojae/scipilot-figure-skill": {
       "sha": "43098ddb9e6a6d142218540c114f9ed38922fc42",
-      "stars": 3107,
-      "syncedAt": "2026-12-18T05:42:38.047Z",
+      "stars": 3203,
+      "syncedAt": "2026-12-25T06:38:37.108Z",
       "items": 1
     },
     "oxsecurity/megalinter": {
-      "sha": "ed7c62d267365d298a3ff3c5caa316447b6d6ddb",
-      "stars": 2677,
-      "syncedAt": "2026-12-18T05:42:39.439Z",
+      "sha": "ccb09f2b25b458427e65562e9bb3d1d803536c4d",
+      "stars": 2684,
+      "syncedAt": "2026-12-25T06:38:38.359Z",
       "items": 26
     },
     "oil-oil/oil-motion": {
       "sha": "e89f2344c6f532d3da2c71e66ddf84c801cc1662",
-      "stars": 3366,
-      "syncedAt": "2026-12-18T05:42:39.579Z",
+      "stars": 3418,
+      "syncedAt": "2026-12-25T06:38:39.956Z",
       "items": 1
     },
     "alexgreensh/token-optimizer": {
-      "sha": "356c23e4bc0ee90a4024466579c8efb8666c4254",
-      "stars": 3361,
-      "syncedAt": "2026-12-18T05:42:41.150Z",
+      "sha": "201e8ab6c545a3d83bb42ff7f8490c73c5627fb7",
+      "stars": 3402,
+      "syncedAt": "2026-12-25T06:38:42.993Z",
       "items": 17
     },
     "wiltodelta/remove-ai-watermarks": {
-      "sha": "0e3511b633e156b7759e60367efe82dc5a2620c2",
-      "stars": 6789,
-      "syncedAt": "2026-12-18T05:42:41.685Z",
+      "sha": "50141876c2e7c1ea704dff513d707c54801803e4",
+      "stars": 6855,
+      "syncedAt": "2026-12-25T06:38:39.542Z",
       "items": 3
     },
     "lemomo-ai/lemo-opuscar": {
       "sha": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
-      "stars": 30676,
-      "syncedAt": "2026-12-18T05:42:41.799Z",
+      "stars": 33094,
+      "syncedAt": "2026-12-25T06:38:43.212Z",
       "items": 1
     },
     "michael-denyer/pstack-claude": {
-      "sha": "e7a33843782be4657b28b1207c24a51cb722d96e",
-      "stars": 5706,
-      "syncedAt": "2026-12-18T05:42:42.667Z",
+      "sha": "6c45794659d458f30857cb78880a4f926cda7a75",
+      "stars": 5846,
+      "syncedAt": "2026-12-25T06:38:46.179Z",
       "items": 70
     },
     "0xsline/openchatcut": {
-      "sha": "b9826abd70102e014f4cc8e10ecb233874378174",
-      "stars": 3663,
-      "syncedAt": "2026-12-18T05:42:43.751Z",
+      "sha": "bc6aaaf4f94914d997b1c20452a11bba00301091",
+      "stars": 3786,
+      "syncedAt": "2026-12-25T06:38:47.433Z",
       "items": 32
     },
     "vincentwei1021/anything2explainer": {
-      "sha": "3bb0679f550e5ae1f3802112223c83268ef04e5e",
-      "stars": 4147,
-      "syncedAt": "2026-12-18T05:42:43.078Z",
+      "sha": "107d6dc8d94584129e8c3c6fb2ae57b88d959ae9",
+      "stars": 4276,
+      "syncedAt": "2026-12-25T06:38:44.008Z",
       "items": 1
     },
     "nolangz/pixel2motion": {
-      "sha": "79e1304f1e6f8bebcb89ea31ca014c4ff0964d4c",
-      "stars": 2809,
-      "syncedAt": "2026-12-18T05:42:44.357Z",
+      "sha": "ac0077c429d44b415ad16fe8ab463f892d00d413",
+      "stars": 2827,
+      "syncedAt": "2026-12-25T06:38:49.625Z",
       "items": 1
     },
     "amelnagdy/delegate-skills": {
-      "sha": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
-      "stars": 2869,
-      "syncedAt": "2026-12-18T05:42:46.405Z",
-      "items": 22
+      "sha": "5963d05336c3d017ee9b025ad6954173ad8279e2",
+      "stars": 2935,
+      "syncedAt": "2026-12-25T06:38:51.458Z",
+      "items": 23
     },
     "agricidaniel/claude-blog": {
       "sha": "c513e548d083446c50807536ca6bdf907c127ce1",
-      "stars": 3146,
-      "syncedAt": "2026-12-18T05:42:45.220Z",
+      "stars": 3216,
+      "syncedAt": "2026-12-25T06:38:51.887Z",
       "items": 33
     },
     "hawk86104/three-vue-tres": {
-      "sha": "8668a1d294c4142db72be51b9c2890fd03dc5db0",
+      "sha": "9d0a5848c9f52a52f6012a5ff7b7efc2e7c0a507",
       "stars": 2494,
-      "syncedAt": "2026-12-18T05:42:44.223Z",
+      "syncedAt": "2026-12-25T06:38:48.397Z",
       "items": 1
     },
     "weizhena/deep-research-skills": {
       "sha": "6ce38f60e3f8b22502c29873f96503a4e0c5addb",
-      "stars": 2728,
-      "syncedAt": "2026-12-18T05:42:46.254Z",
+      "stars": 2756,
+      "syncedAt": "2026-12-25T06:38:50.109Z",
       "items": 5
     },
     "gamedev-skills/awesome-gamedev-agent-skills": {
-      "sha": "70affc740b0922045f13f673e582c9605b3e7069",
-      "stars": 16193,
-      "syncedAt": "2026-12-18T05:42:46.111Z",
+      "sha": "2edd54a2af7234030770e862b155057df79988be",
+      "stars": 17903,
+      "syncedAt": "2026-12-25T06:38:53.113Z",
       "items": 83
     },
     "jakeschincariol/linkedin-agent-skill": {
       "sha": "add2c23882fe79180737d242ff80a5da205eda6a",
-      "stars": 4618,
-      "syncedAt": "2026-12-18T05:42:46.523Z",
+      "stars": 4856,
+      "syncedAt": "2026-12-25T06:38:53.762Z",
       "items": 11
     },
     "alisa0808/vox-director": {
       "sha": "6a85a7c341610442a6a5b1885e6e0217ab82a11f",
-      "stars": 3651,
-      "syncedAt": "2026-12-18T05:42:46.662Z",
+      "stars": 3744,
+      "syncedAt": "2026-12-25T06:38:53.344Z",
       "items": 1
     },
     "gnipbao/story-to-handdrawn-video": {
       "sha": "198aefa9b298af3a20d3bd757c93433623d38ccd",
-      "stars": 2627,
-      "syncedAt": "2026-12-18T05:42:46.963Z",
+      "stars": 2643,
+      "syncedAt": "2026-12-25T06:38:53.975Z",
       "items": 1
     },
     "jakeschincariol/instagram-agent-skill": {
       "sha": "d03c56bb598be770c60b201f94237e5d1a4268a6",
-      "stars": 13647,
-      "syncedAt": "2026-12-18T05:42:46.797Z",
+      "stars": 14307,
+      "syncedAt": "2026-12-25T06:38:53.556Z",
       "items": 13
     },
     "tourmind-com/tourmind-booking-skills": {
       "sha": "e9a5bbf81b63c8760a2eb013ceb095d18d8d48a9",
-      "stars": 2450,
-      "syncedAt": "2026-12-18T05:42:47.518Z",
+      "stars": 2455,
+      "syncedAt": "2026-12-25T06:38:54.496Z",
       "items": 2
     },
     "learnprompt/awesome-seedance": {
-      "sha": "42cf6db1650830b43af2ef69bbf7fd6d372ec630",
-      "stars": 2871,
-      "syncedAt": "2026-12-18T05:42:47.374Z",
+      "sha": "e8ebfe8d35180018be575f5424126845c350c9b1",
+      "stars": 2926,
+      "syncedAt": "2026-12-25T06:38:55.463Z",
       "items": 15
     },
     "appeeky/aso-skills": {
       "sha": "ed3ede48e242866a85b9bb88c5bcdb1771cbc655",
-      "stars": 2435,
-      "syncedAt": "2026-12-18T05:42:47.648Z",
+      "stars": 2455,
+      "syncedAt": "2026-12-25T06:38:54.280Z",
       "items": 40
     },
     "juneyaooo/nihaisha-nishi-tcm": {
       "sha": "0349bfe5704174f103e24233d1be438b21fc2e00",
-      "stars": 2338,
-      "syncedAt": "2026-12-18T05:42:53.407Z",
+      "stars": 2346,
+      "syncedAt": "2026-12-25T06:38:55.889Z",
       "items": 1
     }
   },
   "pipelineVersion": 4,
-  "lastRun": "2026-12-18T05:43:06.917Z"
+  "lastRun": "2026-12-25T06:39:25.023Z"
 }

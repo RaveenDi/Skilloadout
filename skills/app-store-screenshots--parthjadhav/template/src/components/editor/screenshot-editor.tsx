@@ -3,15 +3,16 @@ import * as React from "react";
 import { Toaster, toast } from "sonner";
 import { useAppearance } from "@/lib/use-appearance";
 import { DEFAULT_SCREENSHOT_FONT_ID, IMPORTED_FONT_FAMILY, hasTheme, screenshotFontFamily, themeById } from "@/lib/constants";
-import { copySlide, updateDeck, updateSlide as updateSlideIn, withLocale, withoutElement, withoutLocale, withElementTransform } from "@/lib/deck";
-import { canvasSize, deviceForOrientation, validOrientation } from "@/lib/devices";
-import { ELEMENT_CLIPBOARD_TYPE, copyElement, duplicateElement, isCopyable, parseElement, pasteElement, placementBounds, serializeElement, type CopiedElement, type PlacementBounds } from "@/lib/element-edits";
+import { copySlide, openDevice, updateDeck, updateSlide as updateSlideIn, withLocale, withoutElement, withoutLocale, withElementTransform } from "@/lib/deck";
+import { newSlide } from "@/lib/defaults";
+import { DEVICES, canvasSize, deviceForOrientation, validOrientation } from "@/lib/devices";
+import { ELEMENT_CLIPBOARD_TYPE, copyElement, duplicateElement, isCopyable, parseElement, pasteElement, placementBounds, restack, serializeElement, type CopiedElement } from "@/lib/element-edits";
 import { preloadPaths } from "@/lib/export-assets";
 import { setFrameAssets, type FrameFile, type MeasuredFrame } from "@/lib/frame-assets";
-import { preloadImages, useImageCache } from "@/lib/image-cache";
+import { preloadImages, refreshImages, useImageCache } from "@/lib/image-cache";
 import { getElementTransform, isFeatureGraphic } from "@/lib/layouts";
 import { localeName, pickText, writeLocalized } from "@/lib/locale";
-import { canLeaveScreen, nudgeStep, nudged } from "@/lib/placement";
+import { alignedToScreen, canLeaveScreen, nudgeStep, nudged, type PlacementBounds, type ScreenAlignment } from "@/lib/placement";
 import { useProject } from "@/lib/storage";
 import { usePhoneLayout } from "@/lib/use-media-query";
 import { cn } from "@/lib/utils";
@@ -19,6 +20,7 @@ import type { Device, ElementId, ElementTransform, ImportedFont, Orientation, Sc
 import { Inspector } from "./inspector";
 import { InspectorPanel } from "./inspector-panel";
 import { PreviewStage } from "./preview-stage";
+import { importImage } from "./screenshot-picker";
 import { ScreenFinder } from "./screen-finder";
 import { Sidebar } from "./sidebar";
 import { StyleLab } from "./style-lab";
@@ -27,13 +29,16 @@ import { TranslationReview } from "./translation-review";
 import { useDeckExport } from "./use-deck-export";
 
 export function ScreenshotEditor() {
-  const { state, setState, hydrated, savedAt, saveError, retrySave, conflict, resolveConflict, diskLoads, reset, resetDevice, undo, redo, canUndo, canRedo } = useProject();
   // Keep each deck's place for this session, including when Undo changes devices.
   const [activeIds, setActiveIds] = React.useState<Partial<Record<Device, string | null>>>({});
+  const revealScreen = React.useCallback((device: Device, id: string | null) => {
+    setActiveIds((prev) => prev[device] === id ? prev : { ...prev, [device]: id });
+  }, []);
+  const { state, setState, hydrated, savedAt, saveError, retrySave, conflict, resolveConflict, diskLoads, reset, resetDevice, undo, redo, canUndo, canRedo } = useProject(revealScreen);
   const activeSlideId = activeIds[state.device] ?? null;
   const setActiveSlideId = React.useCallback((id: string | null) => {
-    setActiveIds((prev) => prev[state.device] === id ? prev : { ...prev, [state.device]: id });
-  }, [state.device]);
+    revealScreen(state.device, id);
+  }, [revealScreen, state.device]);
   // Screen and element IDs are unique within a deck only.
   const [selectedElement, setSelection] = React.useState<(SelectedElement & { device: Device }) | null>(null);
   const setSelectedElement = React.useCallback((element: SelectedElement | null) => {
@@ -122,6 +127,25 @@ export function ScreenshotEditor() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrated, framesLoaded, assetSig]);
 
+  // Captures are often retaken under the same name while another app is in front.
+  React.useEffect(() => {
+    if (!ready) return;
+    let refreshing = false;
+    const refresh = async () => {
+      if (refreshing || document.hidden || exportRunningRef.current) return;
+      refreshing = true;
+      await refreshImages(assetPaths);
+      refreshing = false;
+    };
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- assetSig stands in for assetPaths, as above
+  }, [ready, assetSig, exportRunningRef]);
+
   React.useEffect(() => {
     if (saveError) {
       toast.error("Couldn't load or save project file", {
@@ -141,7 +165,8 @@ export function ScreenshotEditor() {
   }, [diskLoads]);
 
   const updateSlide = React.useCallback(
-    (id: string, update: (slide: Slide) => Partial<Slide>) => setState((prev) => updateSlideIn(prev, id, update)),
+    (id: string, update: (slide: Slide) => Partial<Slide>, editKey?: string) =>
+      setState((prev) => updateSlideIn(prev, id, update), { screen: id, editKey }),
     [setState],
   );
 
@@ -161,16 +186,19 @@ export function ScreenshotEditor() {
       const snap = slides[idx];
       const fallback = slides[idx + 1] || slides[idx - 1] || null;
 
-      setState((prev) => updateDeck(prev, dev, (cur) => cur.filter((s) => s.id !== id)), { coalesce: false });
+      setState((prev) => updateDeck(prev, dev, (cur) => cur.filter((s) => s.id !== id)), { screen: { undo: id, redo: fallback?.id ?? null } });
       setActiveIds((cur) => cur[dev] === id ? { ...cur, [dev]: fallback?.id ?? null } : cur);
 
       toast("Screen deleted", {
         action: {
           label: "Undo",
           onClick: () => {
+            const current = latestState.current;
+            const deck = current.slidesByDevice[dev] ?? [];
+            if (deck.some((s) => s.id === snap.id)) return;
             setState((prev) => updateDeck(prev, dev, (cur) =>
-              cur.some((s) => s.id === snap.id) ? cur : [...cur.slice(0, idx), snap, ...cur.slice(idx)],
-            ), { coalesce: false });
+              [...cur.slice(0, idx), snap, ...cur.slice(idx)],
+            ), { screen: current.device === dev ? { undo: latestActiveSlideId.current, redo: id } : undefined });
             setActiveIds((cur) => ({ ...cur, [dev]: snap.id }));
           },
         },
@@ -180,25 +208,24 @@ export function ScreenshotEditor() {
     [setState],
   );
 
-  const addSlide = React.useCallback(
-    (slide: Slide) => {
-      setState((prev) => updateDeck(prev, prev.device, (slides) => [...slides, slide]), { coalesce: false });
-      setActiveSlideId(slide.id);
-    },
-    [setState, setActiveSlideId],
-  );
+  function appendScreens(added: Slide[]) {
+    setState((prev) => updateDeck(prev, state.device, (slides) => [...slides, ...added]), {
+      screen: { undo: latestActiveSlideId.current, redo: added[0].id },
+    });
+    setActiveSlideId(added[0].id);
+  }
 
   const patchLocalized = React.useCallback(
     (slideId: string, key: "label" | "headline", value: string) =>
       setState((prev) => updateSlideIn(prev, slideId, (slide) => ({
         [key]: writeLocalized(slide[key], prev.locale, value),
-      })), { editKey: JSON.stringify([slideId, key]) }),
+      })), { screen: slideId, editKey: JSON.stringify([slideId, key]) }),
     [setState],
   );
 
   const patchElementTransform = React.useCallback(
     (slideId: string, elementId: ElementId, transform: ElementTransform) =>
-      setState((prev) => updateSlideIn(prev, slideId, (slide) => withElementTransform(slide, elementId, transform))),
+      setState((prev) => updateSlideIn(prev, slideId, (slide) => withElementTransform(slide, elementId, transform)), { screen: slideId }),
     [setState],
   );
 
@@ -208,21 +235,21 @@ export function ScreenshotEditor() {
         textElements: (slide.textElements || []).map((element) =>
           element.id === textId ? { ...element, text: writeLocalized(element.text, prev.locale, value) } : element,
         ),
-      })), { editKey: JSON.stringify([slideId, "overlay", textId]) }),
+      })), { screen: slideId, editKey: JSON.stringify([slideId, "overlay", textId]) }),
     [setState],
   );
 
   const duplicateSlide = React.useCallback(
     (id: string) => {
-      let newId: string | null = null;
+      const project = latestState.current;
+      const source = project.slidesByDevice[project.device]?.find((s) => s.id === id);
+      if (!source) return;
+      const copy = copySlide(source);
       setState((prev) => updateDeck(prev, prev.device, (slides) => {
-        const idx = slides.findIndex((s) => s.id === id);
-        if (idx === -1) return slides;
-        const copy = copySlide(slides[idx]);
-        newId = copy.id;
-        return [...slides.slice(0, idx + 1), copy, ...slides.slice(idx + 1)];
-      }), { coalesce: false });
-      if (newId) setActiveSlideId(newId);
+        const index = slides.findIndex((s) => s.id === id);
+        return [...slides.slice(0, index + 1), copy, ...slides.slice(index + 1)];
+      }), { screen: { undo: latestActiveSlideId.current, redo: copy.id } });
+      setActiveSlideId(copy.id);
     },
     [setState, setActiveSlideId],
   );
@@ -236,7 +263,7 @@ export function ScreenshotEditor() {
   const removeElement = React.useCallback((id: ElementId) => {
     if (!currentSlideId || id === "caption" || exportRunningRef.current) return;
     setState(prev => updateSlideIn(prev, currentSlideId, slide =>
-      withoutElement(slide, id, prev.device, prev.orientation)), { coalesce: false });
+      withoutElement(slide, id, prev.device, prev.orientation)), { screen: currentSlideId });
     setSelectedElement(null);
   }, [currentSlideId, exportRunningRef, setState, setSelectedElement]);
 
@@ -255,7 +282,7 @@ export function ScreenshotEditor() {
       if (!result) return prev;
       made.id = result.id;
       return updateSlideIn(prev, slideId, () => result.patch);
-    }, { coalesce: false });
+    }, { screen: slideId });
     if (made.id) setSelectedElement({ slideId, elementId: made.id });
     return !!made.id;
   }, [exportRunningRef, setState, setSelectedElement]);
@@ -275,11 +302,9 @@ export function ScreenshotEditor() {
   // text selected on the page, keep the browser's own behaviour.
   React.useEffect(() => {
     const selected = selectedElement && selectedElement.slideId === currentSlideId ? selectedElement : null;
-    const ownsClipboard = (event: ClipboardEvent) =>
-      !exportRunningRef.current && !isTextEditable(event.target as HTMLElement | null) && !(event.target as HTMLElement | null)?.closest?.('[role="dialog"]');
 
     function onCopy(event: ClipboardEvent) {
-      if (!selected || !isCopyable(selected.elementId) || !ownsClipboard(event) || !event.clipboardData) return;
+      if (!selected || !isCopyable(selected.elementId) || exportRunningRef.current || !ownsClipboard(event) || !event.clipboardData) return;
       if (window.getSelection()?.isCollapsed === false) return;
       const project = latestState.current;
       const slide = (project.slidesByDevice[project.device] || []).find((s) => s.id === selected.slideId);
@@ -292,37 +317,138 @@ export function ScreenshotEditor() {
       if (event.type === "cut") removeElement(selected.elementId);
     }
 
-    function onPaste(event: ClipboardEvent) {
-      if (!ownsClipboard(event)) return;
-      const raw = event.clipboardData?.getData(ELEMENT_CLIPBOARD_TYPE);
-      const copied = raw ? parseElement(raw) : null;
-      if (!copied) return;
-      event.preventDefault();
-      pasteCopiedElement(copied);
-    }
-
     document.addEventListener("copy", onCopy);
     document.addEventListener("cut", onCopy);
-    document.addEventListener("paste", onPaste);
     return () => {
       document.removeEventListener("copy", onCopy);
       document.removeEventListener("cut", onCopy);
-      document.removeEventListener("paste", onPaste);
     };
-  }, [selectedElement, currentSlideId, exportRunningRef, removeElement, pasteCopiedElement]);
+  }, [selectedElement, currentSlideId, exportRunningRef, removeElement]);
 
-  // Arrow keys move the selected element by about one preview pixel (ten with Shift).
-  const nudgeElement = React.useCallback((slideId: string, elementId: ElementId, dx: number, dy: number) => {
+  // A pending upload belongs to the original project and destination. Do not
+  // redirect it to another deck or screen while waiting for the server.
+  const importGeneration = React.useRef(0);
+  const [progress, setProgress] = React.useState<string | null>(null);
+  const batch = React.useRef<symbol | null>(null);
+  const cancelImport = React.useCallback(() => {
+    batch.current = null;
+    setProgress(null);
+  }, []);
+  const busy = !!exportStatus;
+  React.useLayoutEffect(() => () => {
+    importGeneration.current++;
+    cancelImport();
+  }, [diskLoads, state.device, state.orientation, busy, cancelImport]);
+
+  async function importScreens(files: File[]) {
+    if (batch.current || exportRunningRef.current || state.device === "feature-graphic") return;
+    const token = Symbol();
+    batch.current = token;
+    const current = () => batch.current === token && !exportRunningRef.current;
+    const added: Slide[] = [];
+    const skipped: string[] = [];
+    try {
+      // Decode one capture at a time, then record the whole batch as one edit.
+      for (const [index, file] of files.entries()) {
+        setProgress(`${index + 1}/${files.length}`);
+        try {
+          const image = await importImage(file, current);
+          if (image) added.push({ ...newSlide(DEVICES[state.device].newSlideLayout, state.locales), screenshot: image.src });
+        } catch (error) {
+          skipped.push(`${file.name} — ${error instanceof Error ? error.message : "Image import failed"}`);
+        }
+        if (!current()) return;
+      }
+      if (added.length) appendScreens(added);
+      const summary = `Added ${added.length} screen${added.length === 1 ? "" : "s"}`;
+      if (skipped.length) {
+        toast.warning(`${summary} · skipped ${skipped.length}`, {
+          description: skipped.slice(0, 3).join(" · "), duration: 8000,
+        });
+      } else toast.success(summary);
+    } finally {
+      if (batch.current === token) cancelImport();
+    }
+  }
+
+  const placeImage = React.useCallback(async (file: File, slideId: string, point?: { x: number; y: number }) => {
+    if (exportRunningRef.current) return;
+    const generation = importGeneration.current;
+    const project = latestState.current;
+    const slide = project.slidesByDevice[project.device]?.find((s) => s.id === slideId);
+    if (!slide || isFeatureGraphic(slide, project.device)) return void toast("This screen doesn't take image layers.");
+    const current = () => generation === importGeneration.current && !exportRunningRef.current &&
+      latestActiveSlideId.current === slideId && latestState.current.orientation === project.orientation;
+    try {
+      const image = await importImage(file, current);
+      if (!image || !current()) return;
+      const canvas = canvasSize(project.device, project.orientation);
+      const { cW, cH } = canvas;
+      const scale = Math.min(1, 0.8 * cW / image.w, 0.8 * cH / image.h);
+      const width = image.w * scale;
+      const height = image.h * scale;
+      const x = (point?.x ?? cW / 2) - width / 2;
+      const y = (point?.y ?? cH / 2) - height / 2;
+      addCopy(slideId, (target, device, orientation, within) => pasteElement(target, {
+        kind: "image", canvas,
+        element: { id: "", src: image.src, fit: "contain", transform: { x, y, width, height } },
+      }, device, orientation, within));
+    } catch (error) {
+      if (current()) toast.error(error instanceof Error ? error.message : "Image import failed");
+    }
+  }, [addCopy, exportRunningRef]);
+
+  React.useEffect(() => {
+    function onPaste(event: ClipboardEvent) {
+      if (exportRunningRef.current || !ownsClipboard(event) || event.defaultPrevented || !event.clipboardData) return;
+      const raw = event.clipboardData.getData(ELEMENT_CLIPBOARD_TYPE);
+      const copied = raw ? parseElement(raw) : null;
+      if (copied) {
+        event.preventDefault();
+        pasteCopiedElement(copied);
+        return;
+      }
+      const files = event.clipboardData.files;
+      if (!currentSlideId || !files.length || !files[0].type.startsWith("image/")) return;
+      event.preventDefault();
+      if (files.length > 1) return void toast.error("Paste one image at a time");
+      void placeImage(files[0], currentSlideId);
+    }
+
+    // Chrome otherwise navigates away from the project on a missed drop.
+    // Picker and canvas handlers run first. Text and internal drags stay native.
+    function preventFileNavigation(event: DragEvent) {
+      if (event.defaultPrevented || !event.dataTransfer?.types.includes("Files")) return;
+      event.preventDefault();
+      if (event.type === "dragover") event.dataTransfer.dropEffect = "none";
+      else toast("Drop on Screens to add screens, on the canvas for a layer, or on a screenshot picker");
+    }
+    document.addEventListener("paste", onPaste);
+    window.addEventListener("dragover", preventFileNavigation);
+    window.addEventListener("drop", preventFileNavigation);
+    return () => {
+      document.removeEventListener("paste", onPaste);
+      window.removeEventListener("dragover", preventFileNavigation);
+      window.removeEventListener("drop", preventFileNavigation);
+    };
+  }, [currentSlideId, exportRunningRef, pasteCopiedElement, placeImage]);
+
+  const moveElement = React.useCallback((
+    slideId: string, elementId: ElementId, move: ScreenAlignment | { dx: number; dy: number },
+  ) => {
     setState((prev) => {
       const slides = prev.slidesByDevice[prev.device] || [];
       const index = slides.findIndex((slide) => slide.id === slideId);
       const slide = slides[index];
       const current = slide && getElementTransform(slide, prev.device, prev.orientation, elementId);
       if (!slide || !current) return prev;
-      const next = nudged(current, dx, dy, placementBounds(prev, index, canLeaveScreen(elementId, prev.connectedCanvas)));
+      const bounds = placementBounds(prev, index, canLeaveScreen(elementId, prev.connectedCanvas));
+      const next = typeof move === "string"
+        ? alignedToScreen(current, move, canvasSize(prev.device, prev.orientation).cW, bounds)
+        : nudged(current, move.dx, move.dy, bounds);
       if (next.x === current.x && next.y === current.y) return prev;
       return updateSlideIn(prev, slideId, (s) => withElementTransform(s, elementId, next));
-    });
+    }, typeof move === "string" ? { screen: slideId } : { screen: slideId, editKey: JSON.stringify(["nudge", slideId, elementId]) });
   }, [setState]);
 
   React.useEffect(() => {
@@ -360,12 +486,24 @@ export function ScreenshotEditor() {
 
       if (!currentSlides.length) return;
       const selected = selectedElement && selectedElement.slideId === activeSlide?.id ? selectedElement : null;
+      if (selected && mod && !e.shiftKey && !e.isComposing && !e.getModifierState("AltGraph") &&
+          (e.code === "BracketLeft" || e.code === "BracketRight")) {
+        e.preventDefault();
+        const forward = e.code === "BracketRight";
+        const direction = e.altKey ? (forward ? "front" : "back") : (forward ? "up" : "down");
+        setState((prev) => {
+          const slide = prev.slidesByDevice[prev.device]?.find((s) => s.id === selected.slideId);
+          const patch = slide && restack(slide, prev.device, prev.orientation, selected.elementId, direction);
+          return patch ? updateSlideIn(prev, selected.slideId, () => patch) : prev;
+        }, { screen: selected.slideId });
+        return;
+      }
       if (selected && !mod && !e.altKey && e.key.startsWith("Arrow")) {
         e.preventDefault();
         const step = nudgeStep(canvasSize(state.device, state.orientation).cW, e.shiftKey);
         const dx = e.key === "ArrowLeft" ? -step : e.key === "ArrowRight" ? step : 0;
         const dy = e.key === "ArrowUp" ? -step : e.key === "ArrowDown" ? step : 0;
-        nudgeElement(selected.slideId, selected.elementId, dx, dy);
+        moveElement(selected.slideId, selected.elementId, { dx, dy });
         return;
       }
       const idx = activeSlide ? currentSlides.findIndex((s) => s.id === activeSlide.id) : -1;
@@ -396,15 +534,15 @@ export function ScreenshotEditor() {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [activeSlide, currentSlides, setActiveSlideId, setSelectedElement, duplicateSlide, duplicateSelectedElement, deleteSlide, selectedElement, removeElement, nudgeElement, state.device, state.orientation, exportRunningRef, undo, redo]);
+  }, [activeSlide, currentSlides, setActiveSlideId, setSelectedElement, duplicateSlide, duplicateSelectedElement, deleteSlide, selectedElement, removeElement, moveElement, setState, state.device, state.orientation, exportRunningRef, undo, redo]);
 
   // The toolbar is memoised: these stay the same functions between edits, so
   // typing on the canvas doesn't re-render its menus.
   const toolbarActions = React.useMemo(() => ({
-    setAppName: (appName: string) => setState((p) => ({ ...p, appName })),
+    setAppName: (appName: string) => setState((p) => ({ ...p, appName }), { editKey: "appName" }),
     setThemeId: (themeId: string) => setState((p) => ({ ...p, themeId })),
     setConnectedCanvas: (connectedCanvas: boolean) => setState((p) => ({ ...p, connectedCanvas })),
-    setScene: (scene: Scene | undefined) => setState((p) => ({ ...p, scene })),
+    setScene: (scene: Scene | undefined) => setState((p) => ({ ...p, scene }), { editKey: "scene" }),
     setFontId: (fontId: ScreenshotFontId) => setState((p) => ({ ...p, fontId })),
     setImportedFont: (importedFont: ImportedFont) => setState((p) => ({ ...p, fontId: "self-hosted", importedFont })),
     setLocale: (locale: string) => setState((p) => ({ ...p, locale }), { history: false }),
@@ -416,8 +554,7 @@ export function ScreenshotEditor() {
       setState((p) => withoutLocale(p, code), { coalesce: false });
       toast(`Removed ${localeName(code)}`, { description: "Its copy went with it. Undo brings both back." });
     },
-    setDevice: (device: Device) =>
-      setState((p) => ({ ...p, device, orientation: validOrientation(device, p.orientation) }), { history: false }),
+    setDevice: (device: Device) => setState((p) => openDevice(p, device), { history: false }),
     // A Duo orientation is its own deck: switching opens it rather than
     // re-laying out the current one, so both compositions survive.
     setOrientation: (orientation: Orientation) =>
@@ -431,17 +568,19 @@ export function ScreenshotEditor() {
       else toast.error("No screen selected");
     },
     onResetAll: () => {
+      cancelImport();
       reset();
       setActiveIds({});
       toast.success("Reset all devices to defaults");
     },
     onResetDevice: () => {
       const { device } = latestState.current;
+      cancelImport();
       resetDevice(device);
       setActiveIds((prev) => ({ ...prev, [device]: null }));
       toast.success(`Reset ${device} to defaults`);
     },
-  }), [setState, exportDeck, reset, resetDevice]);
+  }), [setState, exportDeck, reset, resetDevice, cancelImport]);
 
   if (!hydrated || !ready || !framesLoaded) {
     return (
@@ -453,8 +592,6 @@ export function ScreenshotEditor() {
       </div>
     );
   }
-
-  const busy = !!exportStatus;
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-background">
@@ -514,7 +651,7 @@ export function ScreenshotEditor() {
                 onOpenChange={setFinderOpen}
                 onSelect={(device, id) => {
                   setSelectedElement(null);
-                  setActiveIds((prev) => ({ ...prev, [device]: id }));
+                  revealScreen(device, id);
                   if (device !== state.device) toolbarActions.setDevice(device);
                 }}
               />
@@ -535,7 +672,10 @@ export function ScreenshotEditor() {
             onSelect={setActiveSlideId}
             onDelete={deleteSlide}
             onDuplicate={duplicateSlide}
-            onAdd={addSlide}
+            onAdd={() => appendScreens([newSlide(DEVICES[state.device].newSlideLayout, state.locales)])}
+            progress={progress}
+            onCancelImport={cancelImport}
+            onImport={importScreens}
           />
         </aside>
 
@@ -561,6 +701,7 @@ export function ScreenshotEditor() {
               scene={state.scene}
               selectedElement={selectedElement}
               onActiveSlideChange={setActiveSlideId}
+              onDropImage={placeImage}
               onLabelChange={patchLabel}
               onHeadlineChange={patchHeadline}
               onTextElementTextChange={patchTextElementText}
@@ -592,9 +733,11 @@ export function ScreenshotEditor() {
                 selectedElement?.slideId === activeSlide.id ? selectedElement.elementId : null
               }
               onChange={(patch) => setState(prev => updateSlideIn(prev, activeSlide.id, () => patch),
-                { coalesce: patch.layout === undefined })}
-              onUpdate={(update) => updateSlide(activeSlide.id, update)}
+                { screen: activeSlide.id, editKey: JSON.stringify([selectedElement?.elementId, Object.keys(patch)]),
+                  coalesce: patch.layout === undefined && patch.layoutZ === undefined })}
+              onUpdate={(update, key) => updateSlide(activeSlide.id, update, key)}
               onRemoveElement={removeElement}
+              onAlignElement={(id, direction) => moveElement(activeSlide.id, id, direction)}
               onDuplicateElement={duplicateSelectedElement}
               onSelectElement={(elementId) =>
                 setSelectedElement(
@@ -645,6 +788,11 @@ export function ScreenshotEditor() {
 // and deletion. Sliders, colour pickers, checkboxes and buttons have no text
 // history of their own, so the editor's shortcuts still apply while they're focused.
 const NON_TEXT_INPUT_TYPES = new Set(["range", "color", "checkbox", "radio", "button", "submit", "reset", "file"]);
+
+function ownsClipboard(event: ClipboardEvent) {
+  const target = event.target as HTMLElement | null;
+  return !isTextEditable(target) && !target?.closest?.('[role="dialog"], [role="alertdialog"]');
+}
 
 function isTextEditable(target: HTMLElement | null) {
   if (!target) return false;

@@ -2,7 +2,7 @@
 
 - **Item:** Frontend (`frontend`)
 - **Original source:** https://github.com/code-yeongyu/oh-my-openagent/tree/dev/packages/shared-skills/skills/frontend
-- **Repository:** https://github.com/code-yeongyu/oh-my-openagent @ `376cd92e6ddd`
+- **Repository:** https://github.com/code-yeongyu/oh-my-openagent @ `076986e12e4a`
 - **License:** Apache-2.0 (resolved via skill)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

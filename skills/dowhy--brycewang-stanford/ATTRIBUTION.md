@@ -2,7 +2,7 @@
 
 - **Item:** Dowhy (`dowhy`)
 - **Original source:** https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/tree/main/skills/63-tondevrel-scientific-agent-skills/dowhy
-- **Repository:** https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills @ `4d917aa8e3d2`
+- **Repository:** https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills @ `c03625519050`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

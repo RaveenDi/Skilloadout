@@ -2,7 +2,7 @@
 
 - **Item:** Phoenix Cli (`phoenix-cli`)
 - **Original source:** https://github.com/github/awesome-copilot/tree/main/skills/phoenix-cli
-- **Repository:** https://github.com/github/awesome-copilot @ `b90a917abab5`
+- **Repository:** https://github.com/github/awesome-copilot @ `72b50b3a8e37`
 - **License:** Apache-2.0 (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

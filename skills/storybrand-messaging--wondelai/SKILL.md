@@ -1,10 +1,10 @@
 ---
 name: storybrand-messaging
-description: 'Clarify brand messaging using narrative structure that positions the customer as hero. Use when the user mentions "brand message", "website copy", "elevator pitch", "one-liner", "brand script", "StoryBrand framework", "customer as hero", or "my messaging isnt resonating". Also trigger when rewriting homepage copy, crafting email nurture sequences, or creating consistent messaging across sales and marketing collateral. Covers landing page copy, marketing collateral, and consistent communication. For memorable messaging, see made-to-stick. For product positioning, see obviously-awesome.'
+description: 'Load before you write or review website copy, a one-liner, an elevator pitch or welcome emails, even when the user supplies all the facts. Use for "people don''t understand what we do", "rewrite my homepage" or "our copy is all about us". To pick a market category: obviously-awesome.'
 license: MIT
 metadata:
   author: wondelai
-  version: "1.5.0"
+  version: "1.7.0"
 ---
 
 # StoryBrand Messaging Framework
@@ -15,9 +15,30 @@ Clarify your message so customers will listen. Customers don't buy the best prod
 
 **The customer is the hero, not your brand.** Your brand is the guide who helps the hero win. Position yourself as the hero and you compete with your customer; position yourself as the guide and you serve them.
 
+## Working a Case
+
+Work in this order. Unless the user asks for a BrandScript, keep the framework out of the reply: no hero, guide, villain or stakes, only plain words, and only the parts the user asked for.
+
+1. **Name what is really broken.** People don't understand the offer, don't believe it, or see no reason to act. Use the user's own evidence to say which. If someone in the request blames the wrong one, say so kindly, with the numbers.
+2. **Judge existing copy by what it led to.** Compare sales or bookings per person reached, then the rate at each step before that, then what share of the people who responded could buy. Opens and clicks show attention only. Say what the numbers can't prove, such as which change did it when several changed together.
+3. **Choose the reader and rank their worries.** Answer the biggest worry in the first piece that asks for action. If the reader approves or recommends but doesn't use the service, open on everything that goes wrong for that reader. The end customer's story comes second and stays short.
+4. **Look for proof in the asides.** A detail someone mentions in passing often answers the main worry best. Keep it whole and carry it through every piece. Use the customers' own words and worries in the copy, not only in your analysis.
+5. **Write the plain sentence first:** what the business does and for whom, in words a customer would use. "We tune and repair pianos for music teachers" beats "Bringing harmony home". A stranger who sees only the headline must be able to name the offer. The short version keeps both the what and the whom.
+6. **Give each block or message one new job.** Don't repeat the top line further down, and don't pack the leftovers into the last one.
+7. **Make the ask easy to do on the spot.** The button says what happens next. If a call, a wait or a form follows, say so beside it. A spoken ask needs something to hand over or send.
+8. **Rule on every claim,** including slogans, adjectives and button labels. Give the reason, the true figure and a line they can use instead. If a figure covers only some customers, also give the figure for all of them.
+
+Before you send, check:
+- **Length.** Plan the whole reply, and every piece with its own limit, at about 85% of the limit. Decide what to leave out before you write. Greeting, headings, button text and sign-off all count. For speech, allow two words a second unless the user gives a pace, and finish early. If you state a word count, count each sentence and add them up.
+- **Promises.** Headings promise too. If a line depends on something nobody has confirmed, name who must confirm it and write the replacement line.
+- **Evidence.** One customer's remark is not "we hear this a lot". Quotes and stories need permission. A weak result stays in your note to the user, while the copy tells customers plainly what to expect.
+- **Gaps.** List in a few lines what a buyer would still need to know, such as the area covered or what the price includes. Never fill a gap with a guess.
+- **Next test.** Change one thing. Name one number, the level to beat and why that level, how long to wait for late results, and what to do if it doesn't move. Call a good result a strong sign, not proof.
+- **People.** Every name, date, absence and odd remark is dealt with, and the person most likely to object gets a short, fair answer.
+
 ## Scoring
 
-**Goal: 10/10.** Score any marketing copy or brand messaging by the Quick Diagnostic: 1 point per satisfied row (7 rows) plus up to 3 points for a one-liner that passes the cocktail party test (clear + repeatable in one hearing). Bands: 9-10 = customer is the hero, all three problem levels named, empathy + authority both shown, a 3-step plan, one obvious Direct CTA, and both success and failure stakes painted; 5-6 = SB7 partly applied but the internal problem, stakes, or CTA is missing; <=3 = brand-as-hero, feature-led, or no clear ask. Always state the current score and the specific changes needed to reach 10/10.
+**Goal: 10/10.** Score any marketing copy or brand messaging by the Quick Diagnostic: 1 point per satisfied row (7 rows) plus up to 3 points for a one-liner that passes the cocktail party test (clear + repeatable in one hearing). Bands: 9-10 = at most one point lost: customer is the hero, the internal problem named, empathy + authority both shown, a 3-4 step plan, one obvious Direct CTA, both success and failure stakes painted, and a repeatable one-liner; 7-8 = two or three points lost across the rows and the one-liner; 4-6 = SB7 partly applied but the internal problem, stakes, or CTA is missing; <=3 = brand-as-hero, feature-led, or no clear ask. When the user asked for a score, a rating or an audit, state the current score and the specific changes needed to reach 10/10, in plain words. For any other request, use the score to check your own work and leave it out of the reply.
 
 ## The SB7 Framework
 
@@ -39,7 +60,7 @@ Every compelling story follows the same pattern. Use this structure for all mess
 
 | Context | Application | Example |
 |---------|-------------|---------|
-| Homepage headline | Desire as outcome | "You want a beautiful smile" (not "our dentistry is excellent") |
+| Homepage headline | Name the offer, with the outcome if it fits | "Straighter teeth without metal braces" (not "our dentistry is excellent" or "Smile brighter") |
 | Landing page | One desire per page | "You want to retire early" |
 | Segmentation | Tailor desire per segment | CEO: "Scale without chaos" vs. IC: "Do your best work without friction" |
 
@@ -81,7 +102,7 @@ See: [references/brand-script.md](references/brand-script.md) — fill out the B
 **Why it works:** Customers are looking for a guide, not another hero — think Yoda, not Luke. Empathy makes them feel seen, authority (testimonials, logos, statistics) makes them feel safe, and together they create trust.
 
 **Key insights:**
-- Show empathy with "we understand" language; show authority with testimonials, client logos, statistics, awards
+- Show empathy by describing the customer's situation in their own words, which says more than "we understand"; show authority with testimonials, client logos, statistics, awards
 - Never make your origin story the centerpiece — that is hero behavior; brief, relevant credentials suffice
 
 **Product applications:**
@@ -96,6 +117,8 @@ See: [references/brand-script.md](references/brand-script.md) — fill out the B
 - "We understand what it's like to [empathy statement]..."
 - "We've helped [number] [customers] achieve [result]..."
 - "You don't have to figure this out alone..."
+
+**Ethical boundary:** Authority must be real. Take client counts, results, logos, and quotes from the user; when they haven't given any, write a labelled gap such as `[client count: ask]` instead of a plausible number. Every figure in this skill's examples is illustrative.
 
 See: [references/sales-conversations.md](references/sales-conversations.md) — open when scripting a sales call or discovery session; covers discovery questions, objection handling, and full SB7 sales scripts.
 
@@ -116,7 +139,6 @@ See: [references/sales-conversations.md](references/sales-conversations.md) — 
 |---------|-------------|---------|
 | Website plan section | 3-step process with icons | "1. Book a demo. 2. Get onboarded. 3. See results in 30 days." |
 | Pricing page | Agreement plan reduces anxiety | "No contracts. Cancel anytime. 30-day money-back guarantee." |
-| Email CTA | Reference the plan | "Getting started is simple — just three steps." |
 
 **Copy patterns:**
 - "Here's how it works: Step 1... Step 2... Step 3..."
@@ -138,7 +160,7 @@ See: [references/sales-conversations.md](references/sales-conversations.md) — 
 
 | Context | Application | Example |
 |---------|-------------|---------|
-| Homepage | Direct CTA above the fold, repeated | "Get Started Free" in header and after each section |
+| Homepage | Direct CTA above the fold, repeated | "Schedule a Call" in the header and further down the page |
 | Blog post | Transitional CTA at the end | "Download our free checklist" |
 | Email | Single Direct CTA per message | One "Schedule Your Call" button |
 
@@ -167,11 +189,9 @@ See: [references/website-wireframe.md](references/website-wireframe.md) — open
 | Context | Application | Example |
 |---------|-------------|---------|
 | Landing page stakes section | Brief failure scenario before CTA | "Without a clear message, you'll keep losing customers to competitors they understand faster." |
-| Email subject line | Light urgency | "Are you leaving revenue on the table?" |
 | Sales conversation | Name cost of inaction | "What happens to your team if nothing changes in 6 months?" |
 
 **Copy patterns:**
-- "Don't let [negative outcome] happen when [solution] is this simple."
 - "How long will you wait before [addressing the problem]?"
 - "Every day without [solution], you're [cost of inaction]."
 
@@ -201,13 +221,13 @@ See: [references/website-wireframe.md](references/website-wireframe.md) — open
 
 ## The One-Liner
 
-A single sentence that explains what you do. Use it everywhere.
+One or two short sentences that explain what you do. Use it everywhere.
 
 **Formula:** `[Problem] + [Solution] + [Result]`
 
-**Structure:** "We help [CHARACTER] who struggle with [PROBLEM] to [SOLUTION] so they can [RESULT]."
+**Structure:** "Most [CHARACTER] struggle with [PROBLEM]. We [SOLUTION], so they can [RESULT]." Open with the problem: it is the hook that makes the listener want the rest. When people mistake what you do, or space is tight, start with the plain version instead: "We [do what] for [whom]."
 
-**Example:** "We help small business owners who feel overwhelmed by marketing create a clear message so they can grow their revenue."
+**Example:** "Most small business owners feel overwhelmed by marketing. We help them create a clear message, so they can grow their revenue."
 
 **Test:** Can someone repeat it after hearing it once? (the cocktail party test)
 
@@ -234,17 +254,17 @@ See: [references/multi-channel-consistency.md](references/multi-channel-consiste
 | Feature-focused | Customers buy transformation | Lead with outcomes |
 | No clear CTA | No direction = no action | Ask for the sale |
 | No stakes | No urgency = no motivation | Paint failure picture |
-| Starting with "We" | Self-focused | Start with customer's problem |
+| Starting with a boast about "us" | Self-focused | Start with the customer's problem, or say plainly what you do for whom |
 
 ## Quick Diagnostic
 
 | Question | If No | Action |
 |----------|-------|--------|
-| Can a caveman grasp the offer in 5 seconds? | Message too complex | Simplify to one desire, one outcome |
+| Can a stranger say within 5 seconds what you offer, how it makes their life better, and what to do to get it? | Message too complex | Simplify to one desire, one outcome, one next step |
 | Is the customer clearly the hero? | Brand competes with customer | Rewrite from customer's perspective |
 | Is the internal problem named, not just external? | Missing the emotional driver | Add "how it feels" language |
-| Do you show empathy AND authority? | Trust gap | Add "we understand" + proof points |
-| Is there a clear 3-step plan? | Path feels risky | Add Process + Agreement plans |
+| Do you show empathy AND authority? | Trust gap | Describe their situation in their words + proof points |
+| Is there a clear 3-4 step plan? | Path feels risky | Add Process + Agreement plans |
 | Is there one obvious CTA? | Nobody acts | Add prominent, repeated Direct CTA |
 | Do you show success AND failure stakes? | No narrative tension | Paint both outcome pictures |
 
@@ -252,7 +272,8 @@ See: [references/multi-channel-consistency.md](references/multi-channel-consiste
 
 For the complete methodology and worksheets:
 
-- [*"Building a StoryBrand: Clarify Your Message So Customers Will Listen"*](https://www.amazon.com/Building-StoryBrand-Clarify-Message-Customers/dp/0718033329?tag=wondelai00-20) by Donald Miller
+- [*"Building a StoryBrand: Clarify Your Message So Customers Will Listen"*](https://www.amazon.com/Building-StoryBrand-Clarify-Message-Customers/dp/0718033329) by Donald Miller
+- [*"Building a StoryBrand 2.0"*](https://www.amazon.com/dp/1400248876) by Donald Miller (2025 revised edition)
 
 ## About the Author
 

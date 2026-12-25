@@ -1,10 +1,10 @@
 ---
 name: ios-hig-design
-description: 'Design native iOS interfaces following Apple Human Interface Guidelines. Use when the user mentions "iPhone app", "iPad layout", "SwiftUI", "UIKit", "Dynamic Island", "safe areas", "HIG compliance", "SF Symbols", "haptic feedback", "iOS accessibility", "make my app feel native", or "follow Apple design guidelines". Also trigger when building tab bars, navigation stacks, sheets, or modals for iOS, implementing dark mode, or adapting layouts across screen sizes. Covers navigation patterns, accessibility, SF Symbols, and platform conventions. For general UI polish, see refactoring-ui. For affordance design, see design-everyday-things.'
+description: 'Load before you design or review a native iPhone or iPad screen, choose tabs, sheets or navigation, or plan widgets, icons, permission prompts or accessibility, even with all the facts given. Use for "make my app feel native" or "review my SwiftUI screen". For web: refactoring-ui.'
 license: MIT
 metadata:
   author: wondelai
-  version: "1.5.1"
+  version: "1.7.0"
 ---
 
 # iOS Human Interface Guidelines Design Skill
@@ -13,13 +13,33 @@ Framework for designing native iOS interfaces that feel intuitive, consistent, a
 
 ## Core Principle
 
-Apple's iOS design philosophy rests on three pillars: **clarity** (every element legible and purposeful), **deference** (the interface never overshadows the content it presents), and **depth** (layering, transitions, and realistic motion convey hierarchy and spatial relationships).
+Apple's HIG names eight design principles: purpose, agency, responsibility, familiarity, flexibility, simplicity, craft, and delight. Since iOS 26 they take shape in **Liquid Glass**: bars, tab bars, and other controls float in a translucent layer above the content, and content runs edge to edge beneath them. Let system components draw the glass, keep it out of the content layer, tint only the primary action, and don't put custom backgrounds behind bars.
 
-**The foundation:** The best iOS apps internalize this philosophy rather than following HIG rules mechanically. Native components, system conventions, and platform consistency aren't constraints---they're the reason iOS users trust and enjoy apps that feel like they belong.
+## Working a Case
+
+Work through a real request in this order. Keep the steps, this skill's terms and any section nobody asked for out of the reply.
+
+1. **Test what you were told.** Read code for what it does, not for what the user says it does. Check every figure, quoted remark and belief about iOS. Correct the wrong ones with the evidence, the user's own included.
+2. **Picture the moment of use.** Note the device, the oldest iOS version, the place, the light, the connection and the text size. Let them overrule a default: a stargazing app stays dark even on a phone in light mode, so lock its appearance instead of following the system.
+3. **Rank by harm, not by complaints.** A fault that silently gives a wrong result comes before one people notice and report.
+4. **Decide.** Give one recommendation and the reason for each part of it. If the evidence shows people first look for something in another place, put a direct link to it there as well.
+5. **Put open decisions first.** Say who must decide, mark what you assumed as provisional, and write the exact words for each outcome.
+6. **Walk every way in.** A link, a notification, a widget, a restored screen and a one-time pop-up can all skip or cover the first screen. Any rule someone called fixed must hold from each of them, in the narrowest window too. Links must work signed in and signed out, in the old and new versions, with the tab bar in place.
+7. **Walk every state.** Cover normal, changed, refused, offline, out of date and finished, with the exact words for each. A widget or Live Activity says when its information was last confirmed, claims only what was confirmed, and shows the old value beside a changed one. Plan a refresh only if there is a source to fetch from.
+8. **Plan the release.** Use phased release, since people can't go back to the old version. If time is short, name what to cut first and what never to cut.
+
+Before sending, check:
+- **Length:** plan the reply at about 85% of any limit, tables and drafts included. Choose what to leave out before writing. Give each message its own limit in the same way.
+- **Figures:** every percentage names the group it counts. If two groups are plausible, give each its own figure, and say which figure nobody has.
+- **Agreement:** the timing, wording and fallback in one part match every other part, and the plan respects your own caveats.
+- **Permissions:** the screen before a system prompt has one neutral button and doesn't tell people which answer to pick. A warning to someone who refused must not depend on another permission they may have refused. Changing access in Settings can restart the app, so bring them back to where they were.
+- **Code:** it runs on the oldest version named, and every line is a form you know compiles, such as an explicit `Binding(get:set:)`. If work can be lost, for example because it lives only in `@State`, fix that or give the exact step and what it depends on. A final confirmation names what is about to be sent or deleted.
+- **Tests:** try each failure on its own, never two at once. Keep test data out of live systems. Set the pass mark as a number, and say what happens if it is missed.
+- **Messages to others:** say the no plainly with its strongest fact, offer something real, and promise nothing that isn't agreed.
 
 ## Scoring
 
-**Goal: 10/10.** Score 1 point per satisfied row of the Quick Diagnostic (6 rows), plus up to 4 points for native idiom: +1 semantic colors/text styles throughout (no hardcoded values), +1 system controls over custom reimplementations, +1 standard gestures and meaningful haptics, +1 SF Symbols and correct app-icon shape. Bands: **9-10** = native, accessible, adapts to Dark Mode and Dynamic Type, zero foreign patterns; **5-6** = works but leaks Android idioms or hardcodes color/size; **<=3** = fails safe areas, touch targets, or VoiceOver. Always state the score and the specific improvements needed to reach 10/10.
+**Goal: 10/10.** Score 1 point per satisfied row of the Quick Diagnostic (6 rows), plus up to 4 points for native idiom: +1 semantic colors/text styles throughout (no hardcoded values), +1 system controls over custom reimplementations, +1 standard gestures and meaningful haptics, +1 SF Symbols and correct app-icon shape. Bands: **9-10** = native, accessible, adapts to Dark Mode and Dynamic Type, zero foreign patterns; **7-8** = native and accessible with two or three named gaps; **5-6** = works but leaks Android idioms or hardcodes color/size; **<=4** = fails safe areas, touch targets, or VoiceOver. When the user asked for a score, a rating or an audit, state the score and the specific improvements needed to reach 10/10, in plain words. For any other request, use the score to check your own work and leave it out of the reply.
 
 ## iOS Design Framework
 
@@ -37,10 +57,10 @@ Apple's iOS design philosophy rests on three pillars: **clarity** (every element
 
 | Context | Layout Pattern | Example |
 |---------|---------------|---------|
-| **Status bar** | 20pt classic, 44-54pt on Dynamic Island devices | Time, signal, battery area |
-| **Navigation bar** | 44pt standard row + ~52pt large title (~96pt total) | Back button, title, actions |
+| **Status bar** | Height varies by device; read the safe area, never hardcode | Time, signal, battery area |
+| **Navigation bar** | Large title collapses on scroll; items float on Liquid Glass | Back button, title, actions |
 | **Content area** | Flexible, scrollable, respects safe area | Main app content |
-| **Tab bar** | 49pt height, translucent with blur | 2-5 primary destinations |
+| **Tab bar** | Floats above content on Liquid Glass; the system sets its size | 2-5 primary destinations |
 | **Home indicator** | 34pt inset at bottom | System gesture area |
 
 **Copy patterns:**
@@ -48,17 +68,17 @@ Apple's iOS design philosophy rests on three pillars: **clarity** (every element
 - Use `.ignoresSafeArea()` only for backgrounds and decoration, never interactive content
 - Test on multiple sizes, including iPhone SE and Pro Max
 
-See [references/navigation.md](references/navigation.md) when laying out chrome---exact nav bar and tab bar dimensions, large-title behavior, and split-view rules.
+See [references/navigation.md](references/navigation.md) when laying out chrome---tab bar and navigation bar behavior, search placement, sheets, and iPad split-view rules.
 
 ### 2. Typography & Dynamic Type
 
 **Core concept:** iOS uses the San Francisco (SF Pro) typeface with semantic text styles that automatically scale for accessibility via Dynamic Type. Semantic styles give consistent platform hierarchy; Dynamic Type lets users read at their preferred size without breaking layouts.
 
 **Key insights:**
-- Large Title: 34pt Bold; Title: 17pt Medium; Body: 17pt Regular; Caption: 12-13pt; secondary text: 15pt at 60% opacity
+- Default sizes: Large Title 34, Title 28, Title 2 22, Title 3 20, Headline 17 Semibold, Body 17, Callout 16, Subheadline 15, Footnote 13, Caption 12, Caption 2 11 (pt, Regular unless noted)
 - Minimum text size 11pt (captions/secondary only)
 - Line height at least 1.3x font size; optimal line length 35-50 characters on mobile
-- Always left-aligned, non-justified text
+- Leading-aligned (`.leading`, so it mirrors in right-to-left languages), never justified
 
 **Product applications:**
 
@@ -73,7 +93,7 @@ See [references/navigation.md](references/navigation.md) when laying out chrome-
 **Copy patterns:**
 - Use `.font(.title)`, `.font(.body)`, `.font(.caption)` instead of hardcoded sizes; `@ScaledMetric` for custom spacing that scales
 - Prefer weight and color variation over extreme size differences for hierarchy
-- Test all layouts at the largest Dynamic Type size
+- Test all layouts at the largest Dynamic Type size: stack side-by-side controls when `dynamicTypeSize.isAccessibilitySize`, let content wrap instead of shrinking it, and cap only pinned bars, for example `.dynamicTypeSize(...DynamicTypeSize.accessibility1)`, so the content keeps the space
 
 See [references/typography.md](references/typography.md) when matching a design to exact specs---per-style hex values and the Dark Mode text-color mapping.
 
@@ -82,8 +102,8 @@ See [references/typography.md](references/typography.md) when matching a design 
 **Core concept:** iOS provides semantic system colors that automatically adapt between light and dark appearances while preserving contrast and hierarchy.
 
 **Key insights:**
-- Use `Color(.label)`, `Color(.secondaryLabel)`, `Color(.systemBackground)` instead of hardcoded colors
-- `Color(.systemBlue)` is the default tint; `.systemRed` for destructive actions; `.systemGreen` for success
+- Use `Color(.label)`, `Color(.secondaryLabel)`, `Color(.systemBackground)` instead of hardcoded colors. They follow the phone's appearance, so if the place of use needs one appearance, lock it with `.preferredColorScheme` on the screen and its sheets
+- `Color(.systemBlue)` is the default tint; `.systemRed` for destructive actions; `.systemGreen` for success. Never set red against green as the two sides of a choice; use a pair such as blue and red, each with a word and its own symbol
 - Dark Mode inverts text colors and shifts backgrounds darker while keeping relative hierarchy; accent colors need lower brightness and higher saturation to pop
 - Maintain 4.5:1 contrast in both modes; preview both during development
 
@@ -109,11 +129,11 @@ See [references/colors-depth.md](references/colors-depth.md) when checking contr
 **Core concept:** iOS uses a layered navigation model: tab bars for primary destinations, navigation stacks for hierarchical drilling, and modals for focused tasks. Users rely on these patterns to know where they are and how to get back; reinventing them makes the app feel foreign.
 
 **Key insights:**
-- Tab bar: 2-5 primary destinations, always visible, remembers state per tab
+- Tab bar: 2-5 primary destinations, no "More" tab, present outside modals (may minimize on scroll), remembers state per tab; near the top on iPad
 - Navigation bar: back button (top-left), title (center or large), actions (top-right); large title collapses on scroll
 - Modals for focused tasks; dismiss via swipe-down or explicit close button
 - Never use hamburger menus---iOS users expect tab bars
-- Search bar can sit below the nav bar, hidden until pulled down
+- Search goes in a search tab or the bottom toolbar, within thumb reach; use the top only when bottom content must stay clear
 
 **Product applications:**
 
@@ -122,11 +142,11 @@ See [references/colors-depth.md](references/colors-depth.md) when checking contr
 | **App structure** | Tab bar with 3-5 tabs | Home, Search, Profile |
 | **Content hierarchy** | Push navigation (drill-down) | List > Detail > Edit |
 | **Focused tasks** | Modal presentation | Compose, settings, filters |
-| **Search** | Pull-down search bar | Spotlight-style search |
+| **Search** | Search tab or bottom toolbar field | Music (tab), Mail and Notes (bottom) |
 | **Split view** | iPad sidebar + detail | Mail, Notes on iPad |
 
 **Copy patterns:**
-- Back button text should be the previous screen's title, not "Back"
+- Keep the system back button and its symbol; don't add a text label or build your own
 - Tab labels are single words ("Home", "Search"); modal titles describe the task ("New Message", "Edit Profile")
 - Use `NavigationStack` (not deprecated `NavigationView`) in SwiftUI
 
@@ -164,7 +184,7 @@ See [references/components.md](references/components.md) when building a specifi
 
 ### 6. Accessibility
 
-**Core concept:** iOS has world-class accessibility features (VoiceOver, Dynamic Type, Switch Control, Voice Control), and every app must support them as a first-class concern. App Store review can reject apps that are unusable with assistive technologies.
+**Core concept:** iOS has world-class accessibility features (VoiceOver, Dynamic Type, Switch Control, Voice Control), and every app must support them as a first-class concern. App Store product pages can show Accessibility Nutrition Labels, which tell people before they download whether they can complete common tasks with features such as VoiceOver or Larger Text.
 
 **Key insights:**
 - Every interactive element needs an `.accessibilityLabel`; use `.accessibilityValue` for state and `.accessibilityHint` for effect
@@ -192,12 +212,12 @@ See [references/accessibility.md](references/accessibility.md) before sign-off--
 
 ### 7. Icons & Images
 
-**Core concept:** iOS uses SF Symbols as the standard icon system and requires app icons in specific sizes with the signature superellipse ("squircle") mask applied automatically. SF Symbols align optically with San Francisco text and scale with Dynamic Type, so they stay aligned and crisp at every weight and size.
+**Core concept:** iOS uses SF Symbols as the standard icon system and one layered 1024px app icon that the system masks, scales, and adapts to each appearance. SF Symbols align optically with San Francisco text and scale with Dynamic Type, so they stay aligned and crisp at every weight and size.
 
 **Key insights:**
 - Use SF Symbols (`Image(systemName:)`) for all standard icons---they scale with text
-- App icons: export 1024x1024px square; iOS applies the squircle mask (corner radius = side x 0.222 with 61% smoothing)
-- iOS 18+ supports light, dark, and tinted icon variants
+- App icons: one square 1024x1024px icon, layered in Icon Composer (ships with Xcode); the system applies the mask
+- Check the default, dark, clear, and tinted appearances
 - Avoid text in app icons; keep designs simple with recognizable silhouettes
 
 **Product applications:**
@@ -216,7 +236,7 @@ See [references/accessibility.md](references/accessibility.md) before sign-off--
 
 **Ethical boundary:** Never use icons that suggest functionality that doesn't exist or contradict iOS conventions (trash = delete, not archive).
 
-See [references/app-icons.md](references/app-icons.md) when exporting the app icon---per-context size table, exact squircle math, and the iOS 18 light/dark/tinted variant requirements.
+See [references/app-icons.md](references/app-icons.md) when exporting the app icon---the layered Icon Composer format, layer rules, and the default/dark/clear/tinted appearances.
 
 ### 8. Gestures & Haptics
 
@@ -287,7 +307,6 @@ For the complete guidelines, platform-specific guidance, and latest updates:
 - [SF Symbols](https://developer.apple.com/sf-symbols/) --- Apple's icon system, 5,000+ configurable symbols
 - [Apple Design Resources](https://developer.apple.com/design/resources/) --- official Figma/Sketch templates and UI kits
 - [WWDC Design Sessions](https://developer.apple.com/videos/design/) --- videos on design principles and new features
-- *"Designed by Apple in California"* --- photo book of Apple's design process (out of print; Apple no longer sells it)
 - [*"The Design of Everyday Things"*](https://www.amazon.com/Design-Everyday-Things-Revised-Expanded/dp/0465050654?tag=wondelai00-20) by Don Norman --- the human-centered design text that influenced Apple
 - [*"Universal Principles of Design"*](https://www.amazon.com/Universal-Principles-Design-Revised-Updated/dp/1592535879?tag=wondelai00-20) by William Lidwell, Kritina Holden, and Jill Butler --- 125 principles applicable to iOS
 

@@ -191,7 +191,7 @@ boolean canExecute()
 
 ### Python
 - `snake_case` for functions and variables: `calculate_total`, `user_count`
-- `PascalCase` for classes: `UserAccount`, `OrderProcessor`
+- `PascalCase` for classes: `UserAccount`, `OrderRepository`
 - `UPPER_SNAKE_CASE` for constants: `MAX_RETRIES`, `DEFAULT_TIMEOUT`
 - `_leading_underscore` for private: `_internal_cache`
 - `__dunder__` for magic methods: `__init__`, `__str__`
@@ -277,4 +277,4 @@ When renaming a variable, function, or class, follow this checklist to ensure th
 6. **Is the length proportional to scope?** Short names for tiny scopes, long names for large scopes.
 7. **Does it use domain language?** Prefer business terminology over generic programming terms.
 
-**Remember:** Renaming is one of the most powerful refactorings. Modern IDEs make it safe and fast. Never hesitate to rename something that is unclear -- your future self and your teammates will thank you.
+**Remember:** Renaming is one of the most powerful refactorings. Modern IDEs make it fast, but they don't find names that files, other systems or outside callers rely on, so check for those first. Then don't hesitate to rename something that is unclear -- your future self and your teammates will thank you.

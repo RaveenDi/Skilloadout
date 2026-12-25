@@ -1,10 +1,10 @@
 ---
 name: refactoring-ui
-description: 'Audit and fix visual hierarchy, spacing, color, and depth in web UIs. Use when the user mentions "my UI looks off" (or amateur/unprofessional), "fix the design", "Tailwind styling", "color palette", "visual hierarchy", "design system", "spacing scale", or "component styling". Also trigger when building consistent design tokens, creating dark mode themes, improving data-visualization clarity, or polishing UI details before launch. Covers grayscale-first workflow, constrained design scales, shadows, and component styling. For typeface selection, see web-typography. For usability audits, see ux-heuristics.'
+description: 'Load before you restyle, build or review a web screen, fix its layout, spacing, contrast or clutter, choose or repair its colors, or add dark mode, even with all the facts given. Use for "make this look better", "my UI looks off" or "tidy this dashboard". People get lost: ux-heuristics.'
 license: MIT
 metadata:
   author: wondelai
-  version: "1.5.1"
+  version: "1.7.0"
 ---
 
 # Refactoring UI Design System
@@ -17,9 +17,30 @@ A practical, opinionated approach to UI design. Apply these principles when gene
 
 **The foundation:** Great UI isn't about talent — it's about systems. Constrained scales for spacing, type, color, and shadows produce consistently professional results. Start with too much white space and remove; leave details (icons, shadows, micro-interactions) until layout and hierarchy work.
 
+## Working a Case
+
+Work through this order on any real request. Keep the steps, this framework and its terms out of the reply.
+
+1. **Check what you were told.** Redo the user's sums, counts, sample data and contrast figures before designing on them. Read quoted rules and approvals word by word. If one covers less than someone claims, tell the user so directly, not only inside a draft. If a source got one thing wrong, say the rest of it needs a recheck.
+2. **List the fixed points.** Every limit, date, person, frozen part and odd remark must change the design or get a sentence. Note who looks at the screen, on what device, in what light and from how far.
+3. **Find what competes.** Count how many elements are bold, filled, boxed or colored before you add emphasis. Quiet the rest first, through size, weight, position and softer text that still passes contrast. On a poor screen, leave text color alone.
+4. **Make the layout match the order.** Name what is seen first, second and third, then read your own layout top to bottom. Nothing minor may sit between first and second, and third must not be buried or larger than second.
+5. **Give each color one job.** The action color does not also mark a status. Every state, the calm ones included, needs a word, symbol or shape besides its hue. That cue can come from markup, an icon or CSS generated content.
+6. **Measure every pairing.** Check text on each surface it can land on, including links and small text inside colored panels. Check fills and state colors against what surrounds them: the most urgent state should stand out most, the calm one should still be recognizable. Show those figures too. Leave some margin above the minimum, give two decimals near a limit, and never round up to a pass.
+7. **Build it to hold.** Derive counts, labels, totals and sort order from one set of data, and handle the boundary cases (cutoff times, month ends, zero, one). Give restyled controls hover and focus states. Decide what long text does and how people reach the full version. Put overrides after the rules they override.
+8. **Make handed-over parts stand alone.** Include the formula or limit used, the exceptions, and every change your table contains. In a bulk cleanup, give each old value one new value or a written rule for choosing, name the properties and areas to leave alone, and capture the screens before the first edit.
+9. **Plan for no.** Give the next best option that still meets the rules, with its cost, in case someone refuses or time runs out. Say what gets dropped first.
+10. **Test the costliest complaint.** The check goes to the problem that did most harm, on the worst screen in use, with a clear pass mark and a way to set the situation up if it doesn't occur by itself. Try it before release while a fix is still possible.
+
+Before sending:
+- **Length:** plan the whole reply at about 85% of the user's limit, tables and drafts included, and each draft at 85% of its own limit. Choose what to leave out before writing. Cut background first, never a requested part or a correction.
+- **Opening:** start with the answer or the correction, not a caveat. Say once, in one line, what you have not run or seen rendered.
+- **Drafts to send:** name the item in each sentence instead of "it". Mention every change the reader must accept, keep what a rule requires apart from what you chose, and end with one clear request.
+- **Own faults:** check that no ring, border, hover state or label brings back a problem you just diagnosed, and that no advice ignores your own caveat.
+
 ## Scoring
 
-**Goal: 10/10.** Score by counting satisfied rows in the [Quick Diagnostic](#quick-diagnostic) (8 yes/no checks): `score = round(satisfied / 8 × 10)`. Bands follow directly: **10** = all 8 pass (hierarchy reads blurred and in grayscale, every value on a scale); **9** = exactly 1 gap (usually weak hierarchy or thin white space); **6-8** = 2-3 gaps; **<=5** = 4+ gaps (arbitrary spacing, color doing the work hierarchy should, or failing contrast). Always state the current score and the specific diagnostic rows to fix to reach 10/10.
+**Goal: 10/10.** Score by counting satisfied rows in the [Quick Diagnostic](#quick-diagnostic) (8 yes/no checks): `score = round(satisfied / 8 × 10)`. Bands follow directly: **10** = all 8 pass (hierarchy reads blurred and in grayscale, every value on a scale); **9** = exactly 1 gap (usually weak hierarchy or thin white space); **6-8** = 2-3 gaps; **<=5** = 4+ gaps (arbitrary spacing, color doing the work hierarchy should, or failing contrast). When the user asked for a score, a rating or an audit, state the current score and the specific diagnostic rows to fix to reach 10/10, in plain words. For any other request, use the score to check your own work and leave it out of the reply.
 
 ## The Refactoring UI Framework
 
@@ -111,23 +132,23 @@ See [references/advanced-patterns.md](references/advanced-patterns.md) when desi
 **Key insights:**
 - Each color needs 5-9 shades from near-white to near-black (50-900); darkest is not pure black — use `#111827`, not `#000000`
 - Pure grays look lifeless — tint them (cool UI: blue like `#64748b`; warm UI: yellow/brown like `#78716c`)
-- HSL: lighter = raise lightness, lower saturation, hue toward 60°; darker = the reverse, hue toward 0°/240°
-- Contrast minimums: 4.5:1 body text, 3:1 large text (18px+); use `#374151` (gray-700) on white, not lighter grays
+- HSL shades: raise saturation as lightness moves away from 50%, or tints and shades wash out. To lighten, rotate hue toward the nearest of 60°/180°/300°; to darken, toward 0°/120°/240°; 20-30° at most
+- Contrast minimums: 4.5:1 body text, 3:1 large text (24px+, or ~19px+ bold); on white the lightest text gray is `#6b7280` (gray-500, 4.8:1), on gray-100 surfaces `#4b5563` (gray-600)
 
 **Product applications:**
 
 | Context | Color Strategy | Example |
 |---------|---------------|---------|
-| **Primary palette** | 9 shades (50-900) of brand color | Blue-500 buttons, Blue-100 backgrounds |
-| **Semantic colors** | Success/warning/error with shade ranges | Green-500 success, Red-500 errors |
-| **Text colors** | Three levels: dark, medium, light | `text-gray-900`, `text-gray-600`, `text-gray-400` |
+| **Primary palette** | 9 shades (50-900) of brand color | Blue-600 buttons (white text passes 4.5:1), Blue-100 backgrounds |
+| **Semantic colors** | Success/warning/error with shade ranges, always with a word or icon | Green-700 text on Green-50, Red-700 text on Red-50 |
+| **Text colors** | Three levels: dark, medium, light | `text-gray-900`, `text-gray-600`, `text-gray-500` |
 
 **CSS patterns:**
-- `text-gray-900`(dark) `text-gray-600`(medium) `text-gray-400`(light)
-- `bg-blue-50` for subtle backgrounds, `bg-blue-500` for primary actions
+- `text-gray-900`(dark) `text-gray-600`(medium) `text-gray-500`(light); `text-gray-400` is for disabled or decorative only
+- `bg-blue-50` for subtle backgrounds, `bg-blue-600` for primary actions with white text
 - `border-gray-200` for subtle borders, `border-gray-300` for stronger
 
-See [references/theming-dark-mode.md](references/theming-dark-mode.md) when building a dark theme — hex shade scales, why darkest is `#111827` not black (halation), and conveying elevation via lightness instead of shadow. See [references/accessibility-depth.md](references/accessibility-depth.md) when contrast, focus rings, keyboard nav, or screen-reader support is in scope — full WCAG 2.1 AA checklist and fixes.
+See [references/theming-dark-mode.md](references/theming-dark-mode.md) when building a dark theme — hex shade scales, why darkest is `#111827` not black (halation), and conveying elevation via lightness instead of shadow. See [references/accessibility-depth.md](references/accessibility-depth.md) when contrast, focus rings, keyboard nav, or screen-reader support is in scope — WCAG 2.2 AA checklist and fixes.
 
 ### 5. Depth & Shadows
 
@@ -145,12 +166,12 @@ See [references/theming-dark-mode.md](references/theming-dark-mode.md) when buil
 
 | Context | Shadow Level | Example |
 |---------|-------------|---------|
-| **Buttons** | `shadow-sm` (subtle raise) | Slightly elevated above surface |
+| **Buttons** | `shadow-xs` (subtle raise) | Slightly elevated above surface |
 | **Dropdowns** | `shadow-lg` (floating) | Menu clearly above content |
 | **Modals** | `shadow-xl` (highest) | Overlay detached from page |
 
 **CSS patterns:**
-- `shadow-sm`: `0 1px 2px rgba(0,0,0,0.05)`
+- `shadow-xs`: `0 1px 2px rgba(0,0,0,0.05)` (named `shadow-sm` in Tailwind v3)
 - `shadow-md`: `0 4px 6px rgba(0,0,0,0.1)`
 - `shadow-lg`: `0 10px 15px rgba(0,0,0,0.1)`
 - `shadow-xl`: `0 20px 25px rgba(0,0,0,0.15)`
@@ -180,7 +201,7 @@ See [references/animation-microinteractions.md](references/animation-microintera
 **CSS patterns:**
 - `object-fit: cover` with fixed `aspect-ratio` for consistent display
 - Icon sizing: `w-4 h-4` inline, `w-6 h-6` navigation, `w-8 h-8` feature icons
-- Overlay: `bg-gradient-to-t from-black/60 to-transparent` for text on images
+- Overlay: `bg-linear-to-t from-black/60 to-transparent` for text on images (`bg-gradient-to-t` in Tailwind v3)
 
 ### 7. Layout & Composition
 
@@ -230,11 +251,11 @@ Audit any UI design:
 |----------|-------|--------|
 | Does hierarchy read when squinting (blur test)? | Elements competing | Increase primary/secondary contrast |
 | Does it work in grayscale? | Color is a crutch | Strengthen size/weight/spacing hierarchy |
-| Is there enough white space? | Probably not — most designs are too dense | Increase spacing, especially between groups |
+| Is there enough white space? | Groups run together | Increase spacing between groups; on dense work screens, tighten inside groups instead |
 | Are labels de-emphasized vs. values? | Labels competing with data | Smaller, lighter, or uppercase-small labels |
 | Does spacing follow a consistent scale? | Arbitrary spacing = visual noise | Use 4/8/16/24/32/48/64 only |
 | Is text width constrained? | Long lines fatigue readers | Apply `max-w-prose` (~65ch) |
-| Do colors have sufficient contrast? | Accessibility failure | WCAG-check; use gray-700+ on white |
+| Do colors have sufficient contrast? | Accessibility failure | WCAG-check; gray-500 or darker on white, gray-600 on tinted surfaces |
 | Are shadows appropriate for elevation? | Elements float at wrong level | Match shadow scale to element purpose |
 
 ## Further Reading
@@ -242,8 +263,8 @@ Audit any UI design:
 For the complete system with visual before/after examples:
 
 - [*"Refactoring UI"*](https://refactoringui.com/) by Adam Wathan & Steve Schoger (the full book with hundreds of visual examples)
-- [*"The Design of Everyday Things"*](https://www.amazon.com/Design-Everyday-Things-Revised-Expanded/dp/0465050654?tag=wondelai00-20) by Don Norman (foundational design thinking and usability)
-- [*"Don't Make Me Think"*](https://www.amazon.com/Dont-Make-Think-Revisited-Usability/dp/0321965515?tag=wondelai00-20) by Steve Krug (web usability principles that complement Refactoring UI)
+- [*"The Design of Everyday Things"*](https://www.amazon.com/Design-Everyday-Things-Revised-Expanded/dp/0465050654) by Don Norman (foundational design thinking and usability)
+- [*"Don't Make Me Think"*](https://www.amazon.com/Dont-Make-Think-Revisited-Usability/dp/0321965515) by Steve Krug (web usability principles that complement Refactoring UI)
 - [Refactoring UI](https://www.refactoringui.com/) — Official site with resources and examples
 
 ## About the Authors

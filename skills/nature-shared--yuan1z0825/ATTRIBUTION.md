@@ -2,7 +2,7 @@
 
 - **Item:** Nature Shared (`nature-shared`)
 - **Original source:** https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-shared
-- **Repository:** https://github.com/Yuan1z0825/nature-skills @ `53cecc0d65c9`
+- **Repository:** https://github.com/Yuan1z0825/nature-skills @ `f8896bc3cd76`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

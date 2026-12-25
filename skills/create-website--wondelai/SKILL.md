@@ -1,19 +1,46 @@
 ---
 name: create-website
-description: 'Guided journey from a blank page to a live, high-converting website, built message-first, then design, then conversion. Orchestrates ten skills phase by phase - one-page-marketing, storybrand-messaging, made-to-stick, top-design, web-typography, refactoring-ui, ux-heuristics, cro-methodology, scorecard-marketing, steve-jobs-design-review - asking the user questions at every decision point and recording results in the project docs/ folder (POSITIONING.md, WEBSITE.md, CREATE-WEBSITE-PLAN.md) so the journey resumes across sessions. Use when the user wants to build a new website or landing page from scratch, turn a validated idea into a page that converts, or says ''build me a landing page for my SaaS''. Site already exists: use improve-website site-wide, conversion-optimization for one flow, or grow-website for traffic; building a software product, not a marketing site: create-app; no positioning yet: create-business first, or the positioning phase here. For one framework in isolation, invoke that skill directly.'
+description: 'Load before you plan a new website, write its message, design a landing page or review a draft before launch, even when the user supplies all the facts. Use for "build me a landing page", "we have no site yet" or "a page that sells". Site already exists: improve-website.'
 license: MIT
 metadata:
   author: wondelai
-  version: "1.0.2"
+  version: "1.2.0"
 ---
 
 # Create a Website
 
-A blank page becomes a live, high-converting website through ten phases run in one dependency-respecting order: message, then design, then conversion, then a brutal review. This journey is interactive — the agent asks before every decision and never designs before the message is settled — and resumable, because every decision and artifact lives in the project's `docs/` folder. You drive the phases; the constituent skills carry the method.
+There are two ways to use this skill. Pick one before you start, and mention the choice only if the user asks.
+
+- **Direct answer.** The user describes a situation and asks for finished things: page text, a form, a file, a decision, a plan. Follow "Working a Case" and deliver everything in one reply. Skip the intake, tracker, phases and sign-offs.
+- **Project run.** The user wants to build a site together over several sessions, in a codebase. Run the ten phases below in order: message, design, conversion, review. Ask before each decision and keep the results in the project's `docs/` folder.
 
 ## Core Principle
 
-**Message before design, design before conversion — in that order; looks-fine is the floor, not the goal.** A visitor decides in five seconds whether to stay, and that decision rides on whether they instantly understand what you do and why it matters to *them* — so clarity comes first and design serves it. This skill sequences the phases, asks the questions, and records the decisions; the constituent skills carry the frameworks. Invoke them rather than improvising their method.
+**Message before design, design before conversion — in that order; looks-fine is the floor, not the goal.** A visitor decides in five seconds whether to stay, and that decision rides on whether they instantly understand what you do and why it matters to *them* — so clarity comes first and design serves it. In a project run, the constituent skills carry the frameworks. Invoke them rather than improvising their method.
+
+## Working a Case
+
+Work in this order, then make the checks before you send.
+
+1. **List the material first.** Note every person, date, price, limit, permission and odd remark. Each one changes the page, gets a line in the reply, or is left out on purpose. Later messages beat older drafts. Take "today" from the actual date, or from the newest message or past event in the material, never from a future launch, event or deadline. Schedule no work before today.
+2. **Find what makes visitors act.** Weigh what people did above what they said, and both above what the owner assumes. Open with that trouble or worry in the visitors' own words. If the owner is wrong, say so and show the evidence. Claim no cause the data can't show.
+3. **Rebuild every figure.** Check its base, period, unit and group. Work from totals, not from averaged percentages. Put the strongest claim that holds on the page itself, with what it covers, not only in your notes to the owner.
+4. **Test the plan behind the page.** Compare the target, after tax and fees, with a realistic result and with what the owners can deliver. Look past launch day to the next bill or bottleneck. If the plan fails there, say it near the top.
+5. **Write the first phone screen.** Business name, headline, who it is for, the price or first cost, one button, and the condition a visitor would feel tricked to learn later. Pictures go below the headline, never above it. Then give proof, how it works, full terms, and the button again.
+6. **Follow one visitor past the button.** Headline, button, form, confirmation and follow-up must make the same promise. Ask only for what changes the next step, and allow "not sure" or "it varies". The confirmation says what has not happened yet, when they will hear, and that places or stock may run out if that is likely. Do not assume they want the next step.
+7. **Walk the calendar.** Try someone who arrives late, on the last day, or while another deadline is running. Give the date from which the normal wording or amount stops working, for every offer, and what replaces it. Leave time for payments to clear.
+8. **Write the other outcomes.** For yes, no, late and the result in between, give the trigger, the action and the exact words people get. The trigger must fire while there is still time to act. When the page changes state, keep every warning that is still true.
+9. **If you deliver code,** name each fault that would break the old version, not only the first. Match the form to exactly what the receiving service accepts. Flag addresses that look like placeholders. Give steps that work on any computer, with target sizes. Say what you could not test, and leave days, not hours, to repair a failed check.
+
+Checks before sending:
+
+- **Length.** Page text, tables, forms and messages all count unless the user excludes them. You can't count while writing and will run over, so plan the whole reply at about 85% of the limit and decide first what to leave out. Cut repeated facts, openers and closing remarks before you cut a warning.
+- **Promises.** Every line on the page is something the facts support or the owners have agreed to. If a line needs a new promise, point to that line and ask them to confirm it before launch.
+- **Missing terms.** Look for what nobody mentioned: cancellation, refunds, disruption, tax on the price, who comes first when demand is too high. Name it as the owners' decision and recommend an answer. Never publish an invented rule as theirs.
+- **Law.** Check what the visitors' country requires on payment, cancellation, delivery, privacy and company details. If a rule may limit the offer, change the page and button to fit, and say who should confirm it.
+- **Permission.** Someone who refused to be quoted may count in a total, never in a row or a story that points to them.
+- **Loose ends.** If people already heard something the new page contradicts, say whom the owner must correct.
+- **Voice.** Use the user's numbering and plain words. Leave this skill, its phases and its methods out unless the user asks about them. Add no score and no extra section beyond a short list of what to settle before launch.
 
 ## Journey Map
 
@@ -32,6 +59,8 @@ A blank page becomes a live, high-converting website through ten phases run in o
 
 ## Operating Rules
 
+Rules 1 to 7, the intake and the phases apply only to the full guided journey. For a direct request, follow [Working a Case](#working-a-case); rule 8 still applies.
+
 1. **Resume first.** Before anything else, read `docs/CREATE-WEBSITE-PLAN.md` and every artifact in the Journey Map. If the tracker exists, summarize the journey state in 3-5 lines and ask which phase to enter. Done when the user has confirmed an entry point. A journey with a tracker is resumed, never restarted.
 2. **Intake on first run only.** No tracker: run the Intake below, then create `docs/CREATE-WEBSITE-PLAN.md` with every phase statused `pending | in-progress | awaiting-evidence | done | deferred: reason | skipped: reason`. Done when the tracker exists and the user has confirmed the phase plan.
 3. **Phase entry.** Announce: what the phase does, the decision it forces, the artifact it produces, rough effort. Offer proceed / skip / defer — phases marked GATE may be deferred, never skipped. Mark the phase `in-progress` on proceed. Done when the user chose.
@@ -43,19 +72,17 @@ A blank page becomes a live, high-converting website through ten phases run in o
 
 ## Intake
 
-Ask these before creating the tracker:
+In a project run, ask these before creating the tracker:
 
 1. What is the product or service, and who is it for? (Gates Phase 1's niche and avatar, and every word of the message.)
 2. Do `docs/POSITIONING.md` or `docs/CUSTOMER.md` already exist from a create-business run? (If yes, lighten Phases 1-2 and reuse them; if positioning is thin, add the obviously-awesome optional phase.)
 3. What is the single primary conversion goal — start a trial, book a demo, purchase, or take a quiz? (Gates every CTA decision in Phases 1, 8, 9.)
-4. Full multi-page site or a single landing page? (Gates sitemap scope and whether Phases 8-9 apply.)
+4. Full multi-page site or a single landing page? (Gates sitemap scope and whether Phase 9 applies.)
 5. What is the tech stack and where does the code live? (So design and copy land in real files, not a hand-off doc.)
 6. What proof assets exist today — testimonials, results, logos, guarantees? (Gates the Phase 8 persuasion audit and Rule 8.)
 7. How much does craft matter — competing on design, or a functional site? (Gates whether Phases 4-5 run fully or lightly.)
 
 Skip heuristics: skip Phase 1 when a prior run already fixed the niche, avatar, and USP; run Phases 4-5 lightly for an internal or throwaway page where craft does not sell (never skip refactoring-ui); skip Phase 9 when one direct CTA suffices and there is no nurture motion; skip Phase 3 only under a brutal timeline — and warn that clear-but-forgettable copy evaporates. Then create the tracker from the template and confirm the plan.
-
-Done when `docs/CREATE-WEBSITE-PLAN.md` exists with every phase statused and the user has confirmed the plan.
 
 ## Phases
 
@@ -109,11 +136,11 @@ Done when `docs/CREATE-WEBSITE-PLAN.md` exists with every phase statused and the
 
 **Invoke:** Use the `top-design` skill with POSITIONING.md and the WEBSITE.md page briefs. Ask for the signature hero design, a custom color system (no AI purple-to-blue gradient), and a scored audit across typography, composition, motion, color, and details.
 
-**Decide with the user:** What is the signature moment worth screenshotting? Approve the color system. Custom cursor — yes, or native (recommend native unless craft is the product)?
+**Decide with the user:** What is the signature moment worth screenshotting? Approve the color direction (mood, one accent, light or dark); the exact palette is locked in Phase 6. Custom cursor — yes, or native (recommend native unless craft is the product)?
 
 **Artifact:** Create docs/DESIGN.md with `## Design Direction` (signature moment, personality, references). Update the tracker.
 
-**Done when:** DESIGN.md names the signature moment and color system, the top-design audit scores are recorded, and the user approved the direction.
+**Done when:** DESIGN.md names the signature moment and color direction, the top-design audit scores are recorded, and the user approved the direction.
 
 ### Phase 5 — Choose and tune the type (web-typography)
 
@@ -133,15 +160,15 @@ Done when `docs/CREATE-WEBSITE-PLAN.md` exists with every phase statused and the
 
 **Purpose:** Add the consistency that keeps the wow from collapsing on the second and third sections.
 
-**Brief (fallback):** Design in grayscale first, add color last. Systems over talent: constrained scales for spacing (4, 8, 16, 24, 32, 48, 64), type, color, and shadow. Hierarchy from combining levers (large OR bold OR dark), saving all three for one element. Space between groups exceeds space within. Near-black (`#111827`) not pure `#000`, tinted grays. Two-layer shadows mapped to elevation. Run the blur test.
+**Brief (fallback):** Check hierarchy in grayscale first, then turn the Phase 4 color direction into the final palette. Systems over talent: constrained scales for spacing (4, 8, 16, 24, 32, 48, 64), type, color, and shadow. Hierarchy from combining levers (large OR bold OR dark), saving all three for one element. Space between groups exceeds space within. Near-black (`#111827`) not pure `#000`, tinted grays. Two-layer shadows mapped to elevation. Run the blur test.
 
-**Invoke:** Use the `refactoring-ui` skill with DESIGN.md. Ask for a grayscale hierarchy audit, a constrained token set (spacing, a 9-shade palette with tinted grays, a type scale, a shadow scale), and refactored button/form/card components with one primary action per section.
+**Invoke:** Use the `refactoring-ui` skill with DESIGN.md. Ask for a grayscale hierarchy audit, a constrained token set (spacing, a 9-shade palette with tinted grays, a type scale, a shadow scale), and refactored button/form/card components with one primary action per section. Then build every page in the WEBSITE.md sitemap in the codebase from intake, using the approved copy, type, and tokens — Phases 7-10 audit the built pages.
 
-**Decide with the user:** Approve the token scales; confirm the primary/secondary/tertiary button hierarchy.
+**Decide with the user:** Approve the token scales and the final palette; confirm the primary/secondary/tertiary button hierarchy.
 
 **Artifact:** Extend docs/DESIGN.md `## Tokens` (spacing, palette, shadows) and `## Components` (per-component decisions). Update the tracker.
 
-**Done when:** DESIGN.md defines the token scales and component decisions, buttons show one clear primary per section, and the user approved the tokens.
+**Done when:** DESIGN.md defines the token scales and component decisions, buttons show one clear primary per section, the user approved the tokens, and every page in the sitemap is built and viewable.
 
 ### Phase 7 — Make it effortless to use (ux-heuristics)
 
@@ -175,7 +202,7 @@ Done when `docs/CREATE-WEBSITE-PLAN.md` exists with every phase statused and the
 
 **Purpose:** Capture the ~97% not ready to buy today with a lower-commitment offer.
 
-**Brief (fallback):** Everything is downstream from lead generation; a quiz converts 30-50% versus 3-10% for a static PDF. Four steps: a landing page (concept hook + the 3 Cs — Clarity, Credibility, Connection), a questionnaire that captures the email *before* the questions, a tiered results page, and a segmented follow-up. "Moving toward" hooks beat fear-based ones. Keep it to 8-15 questions for cold traffic.
+**Brief (fallback):** Everything is downstream from lead generation; a quiz usually out-converts a static PDF because each visitor gets a personal result; measure your own baseline before promising a rate. Four steps: a landing page (concept hook + the 3 Cs — Clarity, Credibility, Connection), a questionnaire that captures the email *before* the questions, a tiered results page, and a segmented follow-up. "Moving toward" hooks beat fear-based ones. Keep it to 8-15 questions for cold traffic.
 
 **Invoke:** Use the `scorecard-marketing` skill with the primary goal and avatar. Ask for a concept hook and landing page, 10-12 scored questions in 3-4 categories, three result tiers with dynamic copy and a CTA each, and a follow-up sequence segmented by tier.
 
@@ -216,11 +243,8 @@ Optional phases follow the same operating rules — load and use each listed ski
 | Mistake | Fix |
 |---|---|
 | Designing before you have a message | Run Phase 2 (storybrand) and Phase 3 before Phase 4 (top-design); design serves the words, never the reverse. |
-| Making your brand the hero | In storybrand, open with the customer's problem and desired outcome; if the first sentence starts with "We," rewrite it. |
 | Stacking competing calls to action | Keep one direct CTA and one transitional; refactoring-ui and the Jobs review both enforce one primary action per section. |
-| Confusing clear with sticky | Run the made-to-stick pass — concrete numbers, one unexpected hook, one customer story — so the message survives the closed tab. |
 | Testing button colors instead of objections | Build the Objection/Counter table in cro-methodology first; "meek tweaks" rarely move conversion. |
-| Polished happy path, broken everywhere else | In the Jobs review, walk the empty state, form error, 404, confirmation email, and mobile cold-start — the back of the fence. |
 
 ## Completing the Journey
 
@@ -231,4 +255,4 @@ Exit checklist:
 - [ ] The Steve Jobs review returned INSANELY GREAT — not "pretty good" — and the cut list is applied
 - [ ] Every scarcity claim, testimonial, and guarantee on the page is true
 
-Close the tracker: every phase `done` or `skipped: reason`, with any remaining Next Actions carried into the artifacts as checkboxes. Then route forward: when the site is live and conversion data starts arriving, continue with the `improve-website` skill to turn today's assumptions into tested wins. When the website sells a product that now needs building, continue with the `create-app` skill.
+Close the tracker: every phase `done`, `skipped: reason`, or `deferred: reason`, with any remaining Next Actions carried into the artifacts as checkboxes. Then route forward: when the site is live and conversion data starts arriving, continue with the `improve-website` skill to turn today's assumptions into tested wins. When the website sells a product that now needs building, continue with the `create-app` skill.

@@ -2,7 +2,7 @@
 
 - **Item:** Run Experiment (`run-experiment`)
 - **Original source:** https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/main/skills/run-experiment
-- **Repository:** https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep @ `cc50a8d9471d`
+- **Repository:** https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep @ `d2d74840ad3f`
 - **License:** MIT (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

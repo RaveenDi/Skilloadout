@@ -1,10 +1,10 @@
 ---
 name: hooked-ux
-description: 'Design habit-forming product loops using the Hook Model (Trigger, Action, Variable Reward, Investment). Use when the user mentions "users arent coming back", "habit formation", "engagement loops", "habit zone", or "the manipulation matrix". Also trigger when designing notification or re-engagement strategies, building streaks or progress systems, or analyzing why users stop after signup. Covers ethics evaluation and onboarding for habits. For friction reduction and B=MAP, see improve-retention. For viral sharing, see contagious.'
+description: 'Load before you design a habit loop, plan notifications, streaks, feeds or rewards, or judge if they are manipulative, even with all the facts given. Use for "they only come back if reminded" or "is this manipulative". Users quit in signup or first days: improve-retention.'
 license: MIT
 metadata:
   author: wondelai
-  version: "1.5.1"
+  version: "1.7.0"
 ---
 
 # Hook Model Framework
@@ -21,9 +21,32 @@ Trigger → Action → Variable Reward → Investment
     └──────────────────────────────────────┘
 ```
 
+## Working a Case
+
+Use the four phases to think, not to talk. Keep their names, the matrix and the score out of the reply unless the user asks for them. Answer the parts requested, in that order.
+
+1. **Set the length first.** With a word limit, plan for about 85% of it (425 words for a limit of 500), with tables, drafts and notes to the sender inside it. You can't count while you write, so plan in blocks: a table row is about 10 words, a bullet 20, a short paragraph 40. Add the blocks up before writing and drop whole blocks until they fit. First to go: a second quote or figure for the same point, optional features, and long reasons for what you will not build. Never state a word count in the reply.
+2. **Separate activity from outcome.** Opens, taps, minutes and streaks are activity. The outcome is what the user came to get done. Work out both per person over the same period, and split prompted visits from unprompted ones. If the sender reads activity as habit or success, correct it in the first lines with their own figures.
+3. **Look behind the average.** Take the heaviest users out and rework the figure for everyone else. If the finding still holds, say that limiting the heaviest users will not fix the problem. Judge every group you compare by outcome as well as by activity.
+4. **Claim only what the comparison allows.** Groups picked at random can show cause. Before and after, or groups that formed by themselves, show only that two things went together. A feature used by a small, self-chosen group will probably do worse when everyone gets it, and an action after a tap may have happened anyway. Say so where you recommend it.
+5. **Size the need before judging a frequency goal.** Work out how often the need arises per person, then the largest share of users who could have a reason to come on an average day. If the goal is above that, replace it with a share of real needs met. Build a new target from its steps, keep each step near the best level already seen, and call it a target, not a forecast.
+6. **Ask whether the reward should exist.** If nothing shows that points, bonuses or chance improved the outcome, drop them, even if people enjoy them. Let a useful answer or visible progress be the reason to return. Popularity and money already spent are no reason to keep a mechanic.
+7. **Try to break each new rule.** Find the cheapest way to earn credit without the useful behavior, and see what happens to an honest user who has a bad week. Check that the system can see what the rule needs. If the product ranks content, rank by the share of people it helped, with a minimum number of tries, not by raw or net counts, which favor whatever is old and much seen. On the day rules change, nobody should find less than they had the day before, including anything they paid for.
+8. **Fit the team and the date.** Choose the version with the fewest new settings, detectors and schedules, and decide on it instead of offering extras. If the material gives a team and a number of weeks and asks for something to build, add the build order in three or four short lines and name what gets cut first.
+9. **Walk through an ordinary user.** Start with someone who lacks the setup the plan depends on. Show how they get it at a moment they already reach, not by doing something users have told you they don't do. Each visit leaves something the next visit visibly uses. Every screen or feature in the story is in the list of changes, and its sample figures add up. End with a visit nobody prompted, and name the step you are least sure of.
+10. **Put past harm right.** Anything dangerous, false or unfair stops today, not at the release. Check what is already in the product, not only what gets added. Contact everyone who may have been affected, not only those who complained or the account that pays. Give back all they lost, and show how you worked out the amount.
+11. **Make the test able to fail.** Use a comparison group running at the same time, since seasons move numbers too. Give both groups any change that only makes recording easier, so it can't produce the win. Pick a main number the plan acts on directly and that does not rise just because you send more. Count it exactly as today's value was counted, or say today's value must be worked out again. Set the stop line close to the comparison group, not halfway to the bad result, but wide enough that chance alone won't cross it. Call it your judgment and ask for a check that the groups are large enough. Add an early check, who holds the data, and what happens if it fails. "No worse" is not enough to expand. Warn which headline number will fall at first.
+
+Before sending, check:
+- Every figure, quote, limit, date and odd remark in the material is used, answered or left out on purpose.
+- Nothing rejected in one part returns in another, and whatever one part keeps does appear in the next. Reminders carry no pressure, guilt or threat of loss.
+- Text to be sent is true at the moment of sending. List what must be done first. Fill sample alerts with realistic values marked as examples, and keep placeholders for real names and contact details you were not given.
+- Anything nobody has confirmed has a fallback, and the plan still offers something useful on day one, before any history exists.
+- Add up the blocks again. If the draft is near the limit, cut a whole block rather than trimming words.
+
 ## Scoring
 
-**Goal: 10/10.** When reviewing or creating product engagement mechanics, score the loop by the four Quick Diagnostic rows (internal trigger, dead-simple action, variable reward, investment loads next trigger): each row earns 2 (fully satisfied), 1 (partial), or 0 (absent), then `score = round(total / 8 × 10)`. Then apply the ethics gate: if the Manipulation Matrix places the product as Dealer (or it hits any "When NOT to Use" condition), cap the score at 3 regardless of mechanics. Bands: 9-10 = complete loop, internal trigger identified, ethics clear; 5-6 = loop runs but leans on external triggers or predictable rewards; <=3 = broken loop or extractive design. Always state the current score and the specific diagnostic rows blocking 10/10.
+**Goal: 10/10.** When reviewing or creating product engagement mechanics, score the loop by the four Quick Diagnostic rows (internal trigger, dead-simple action, variable reward, investment loads next trigger): each row earns 2 (fully satisfied), 1 (partial), or 0 (absent), then `score = round(total / 8 × 10)`. Then apply the ethics gate: if the Manipulation Matrix places the product as Dealer (or it hits any "When NOT to Use" condition), cap the score at 3 regardless of mechanics. Bands: 9-10 = complete loop, internal trigger identified, ethics clear; 7-8 = two rows partial, or one missing and the rest full; 5-6 = loop runs but leans on external triggers or predictable rewards; <=4 = broken loop or extractive design. When the user asked for a score, a rating or an audit, state the current score and the specific diagnostic rows blocking 10/10, in plain words. For any other request, use the score to check your own work and leave it out of the reply.
 
 ## The Four Phases
 
@@ -36,7 +59,7 @@ Trigger → Action → Variable Reward → Investment
 **Key insights:**
 - Map your product to the specific negative emotion it resolves (boredom, loneliness, confusion, FOMO)
 - Effective external triggers are well-timed, actionable, and lead to the simplest possible next action
-- If users still need external prompts after ~30 days, no internal trigger has formed
+- If users still need external prompts after about two months of regular use, suspect that no internal trigger has formed (one study put habit formation at roughly 66 days, range 18-254)
 
 **Product applications:**
 
@@ -47,7 +70,7 @@ Trigger → Action → Variable Reward → Investment
 | **Re-engagement** | External triggers bridge gaps until habit forms | Push: "Your friend just posted a photo" |
 
 **Copy patterns:**
-- "Don't miss what happened while you were away" (FOMO trigger)
+- "3 teammates replied while you were away" (names a real event)
 - "Your friend just..." (social trigger bridging to internal)
 - "Pick up where you left off" (routine trigger)
 
@@ -85,13 +108,13 @@ See [references/product-applications.md](references/product-applications.md) whe
 
 ### 3. Variable Reward
 
-**Core concept:** The phase that keeps users coming back. Anticipation of reward — not the reward itself — creates dopamine, and rewards must be variable (unpredictable) to sustain engagement.
+**Core concept:** The phase that keeps users coming back. A reward the user fully expects stops pulling, so each visit should bring something new. In a product people use to get something done, that is a fresh answer, a reply or their own progress, not chance.
 
-**Why it works:** The brain's dopamine system responds most strongly to anticipation of uncertain rewards — the slot machine effect. Three reward types — tribe (social), hunt (resources), self (mastery) — tap fundamental human drives.
+**Why it works:** Dopamine neurons signal the gap between the reward expected and the reward received; uncertain rewards keep that gap open — the slot machine effect. Three reward types — tribe (social), hunt (resources), self (mastery) — tap fundamental human drives.
 
 **Key insights:**
 - Tribe = social validation; Hunt = search for resources/information; Self = personal mastery
-- Predictable rewards lose power; finite variability eventually becomes predictable — aim for infinite variability
+- Finite variability eventually becomes predictable. Look for variation that does not run out, such as other people or the user's changing situation. Add random bonuses only if a test shows they improve the user's outcome
 - Autonomy is critical: users must feel in control; forced engagement backfires
 
 **Product applications:**
@@ -99,17 +122,16 @@ See [references/product-applications.md](references/product-applications.md) whe
 | Context | Application | Example |
 |---------|-------------|---------|
 | **Social features (Tribe)** | Variable social validation | Instagram likes — you never know how many |
-| **Content feeds (Hunt)** | Unpredictable resource stream | Infinite scroll with algorithmically varied content |
-| **Gamification (Self)** | Accomplishment with variable difficulty | Duolingo streaks + surprise bonus challenges |
+| **Content feeds (Hunt)** | Unpredictable resource stream | Algorithmically varied feed that ends ("You're all caught up") |
+| **Gamification (Self)** | Accomplishment with variable difficulty | A chess app whose puzzles get harder as you improve |
 
 **Copy patterns:**
 - "See what's new" (implies variability)
 - "3 people responded to your post" (tribe reward, variable quantity)
-- "You've unlocked a new achievement!" (self reward, unexpected)
 
 **Ethical boundary:** If users consistently feel worse after engaging (regret, time loss, anxiety), the reward system is extractive — avoid infinite scroll without natural stopping points.
 
-See [references/rewards.md](references/rewards.md) when designing a reward — tribe/hunt/self patterns, the four reinforcement schedules, and reward timing. For the dopamine/anticipation mechanism behind variable rewards, see [references/neuroscience-foundations.md](references/neuroscience-foundations.md).
+See [references/rewards.md](references/rewards.md) when designing a reward — tribe/hunt/self patterns, the four reinforcement schedules, and reward timing. For the dopamine prediction-error mechanism behind variable rewards, see [references/neuroscience-foundations.md](references/neuroscience-foundations.md).
 
 ### 4. Investment
 
@@ -144,13 +166,13 @@ Two axes determine if a product can become a habit:
 | | Low Frequency | High Frequency |
 |--|---------------|----------------|
 | **High Perceived Value** | Viable product (needs ads/marketing) | **HABIT ZONE** |
-| **Low Perceived Value** | Failure | Failure |
+| **Low Perceived Value** | Failure | Weak: enough repetition can still form a habit, but a better alternative displaces it easily |
 
 Ask: how often do users need to engage, what's the perceived value of each engagement, and is frequency high enough to form automatic behavior?
 
 ## Habit Testing
 
-The 5% rule: a habit has formed when at least 5% of users show unprompted, habitual usage.
+The 5% rule: when at least 5% of users show unprompted, habitual usage, a habit may be forming. It is a rule of thumb for when to start studying those users, not proof of a healthy product.
 
 **Three questions:**
 1. **Who are the habitual users?** Which users engage most frequently, and what do they share?
@@ -172,7 +194,7 @@ Ask: would I use this myself? Does it genuinely help users achieve their goals? 
 
 ### When NOT to Use the Hook Model
 
-- Your product doesn't genuinely improve lives
+- You're a Dealer: the product doesn't improve lives and you wouldn't use it yourself (honest entertainment is an Entertainer and passes)
 - You're targeting vulnerable populations (children, addiction-prone users)
 - The business model depends on user regret
 - Engagement conflicts with user wellbeing
@@ -181,7 +203,7 @@ See [references/ethical-boundaries.md](references/ethical-boundaries.md) when th
 
 ### Regulatory Context
 
-Watch emerging regulation: children's apps (COPPA, GDPR-K), dark patterns (rising FTC enforcement), "addictive" notification practices, and loot boxes (expanding gaming rules).
+Engagement mechanics are now regulated directly: addictive design such as infinite scroll (EU Digital Services Act), algorithmic feeds for minors (New York, California), children's data (COPPA), and hard cancellation (FTC). See the dated list in [references/ethical-boundaries.md](references/ethical-boundaries.md) and check current status before relying on it.
 
 ## Onboarding Audit Checklist
 
@@ -196,7 +218,7 @@ Optimizing onboarding for habit formation:
 - [ ] UI familiar (no new learning required)
 
 ### First Reward
-- [ ] Immediate feedback with a variable element (surprise, delight)
+- [ ] Immediate feedback that is useful on its own
 - [ ] Reward connects to an internal trigger
 
 ### First Investment
@@ -211,9 +233,9 @@ Optimizing onboarding for habit formation:
 
 | Mistake | Why It Fails | Fix |
 |---------|-------------|------|
-| **Relying on external triggers indefinitely** | You're renting attention, not building habits | Map product to an emotion; transition to internal triggers within 30 days |
+| **Relying on external triggers indefinitely** | You're renting attention, not building habits | Map product to an emotion; cut external triggers step by step as unprompted sessions rise |
 | **Making the core action too complex** | Users drop off before the reward | Simplify to minimum viable action; apply the six ability factors |
-| **Using predictable rewards** | Dopamine response fades with novelty | Add variability across tribe, hunt, and self rewards |
+| **Using predictable rewards** | The response fades once the reward is expected | Bring something new and useful each visit; do not bolt on chance |
 | **Asking for investment before reward** | Users haven't received value yet | Sequence: trigger, action, reward, THEN investment |
 | **Ignoring the ethics of your hook** | User regret, backlash, regulatory risk | Use the Manipulation Matrix; be a Facilitator, not a Dealer |
 
@@ -225,7 +247,7 @@ Audit any product feature:
 |----------|-------|--------|
 | What's the internal trigger? | Users need reminders to use it | Research user emotions |
 | Is the action dead simple? | Users start but don't complete | Remove friction |
-| Is the reward variable? | Users get bored | Add unpredictability |
+| Is the reward variable? | Users get bored | Give each visit a new, useful answer or visible progress |
 | Does investment load next trigger? | Users don't return | Connect investment to triggers |
 
 ## Further Reading

@@ -54,7 +54,7 @@ A frequently performed action "captures" and overrides the intended less-frequen
 
 | Subtype | Mechanism | Example | Design Prevention |
 |---------|-----------|---------|-------------------|
-| **Habit capture** | Habitual sequence overrides intended deviation | Driving to old workplace instead of new one on autopilot | Insert interruptions at decision points in habitual sequences |
+| **Habit capture** | Habitual sequence overrides intended deviation | Driving to old workplace instead of new one on autopilot | Make the two sequences clearly different from the first step |
 | **Routine capture** | A daily routine overrides a one-time variation | Opening email client instead of the report you intended to work on | Use reminders, task lists, and calendar blocks to interrupt routines |
 
 ---
@@ -273,7 +273,7 @@ For every critical action, ensure at least 3 layers of defense. If any single la
 
 ### Recovery
 
-- [ ] Undo is available for all non-destructive actions.
+- [ ] Undo is available for every reversible action, destructive ones first (delete, overwrite, bulk edit).
 - [ ] Deleted items go to a recoverable trash/archive.
 - [ ] Form data is preserved on error (fields are not cleared).
 - [ ] Autosave prevents data loss from crashes and timeouts.

@@ -72,6 +72,7 @@ from pipeline_common import (
     explain_empty_universe,
     is_common_stock,
     load_config,
+    quality_probe_income_statement_enabled,
 )
 from pipeline_discover import (
     execute_pipeline,
@@ -98,6 +99,7 @@ from pipeline_enrichment import (
 )
 from pipeline_snapshot import (
     _attach_snapshot_attempts,
+    _require_every_listing_request,
     _snapshot_lane_rows,
     execute_collect_estimates,
     execute_screen_full_snapshot,
@@ -114,6 +116,7 @@ from pipeline_universe import (
     _cell_key,
     _count_listing_field_usage,
     _coverage_count,
+    _incomplete_listings,
     _metric_from_bulk,
     _normalize_taxonomy_text,
     _stable_tie_break,
@@ -124,12 +127,15 @@ from pipeline_universe import (
     diversified_seed,
     economic_scope_complete,
     enrich_listing_from_bulk,
+    failed_listing_bands,
     infer_sector_profile_type,
     market_cap_bucket,
     merge_bulk_rows,
     normalize_estimate_frame,
     normalize_listing,
     pre_enrichment_score,
+    quality_probe_reserve_calls,
+    reserved_call_budget,
 )
 from screen_universe import DEFAULTS as SCREEN_DEFAULTS  # noqa: F401
 from screen_universe import (  # noqa: F401
@@ -151,6 +157,7 @@ __all__ = [
     "EmptyUniverseError",
     "explain_empty_universe",
     "_count_listing_field_usage",
+    "_incomplete_listings",
     "_ordered_unique_symbols",
     "_empty_universe_message",
     "_OperationTrackingClient",
@@ -168,6 +175,7 @@ __all__ = [
     "_require_fresh_screen_output_dir",
     "_path_is_within",
     "load_config",
+    "quality_probe_income_statement_enabled",
     "is_common_stock",
     "INDUSTRY_PROFILE_MAP",
     "_INDUSTRY_PREFIX_RULES",
@@ -192,7 +200,10 @@ __all__ = [
     "_ECONOMIC_SEED_FIELDS",
     "diversified_seed",
     "compute_effective_seed_limit",
+    "quality_probe_reserve_calls",
+    "reserved_call_budget",
     "economic_scope_complete",
+    "failed_listing_bands",
     "_SECTOR_METRIC_FIELDS",
     "_BLOCKED_SECTOR_PROFILES",
     "mark_sector_profile_exhaustion",
@@ -216,6 +227,7 @@ __all__ = [
     "validate_current_snapshot_collection",
     "_snapshot_lane_rows",
     "_attach_snapshot_attempts",
+    "_require_every_listing_request",
     "execute_screen_full_snapshot",
     "execute_collect_estimates",
     "parse_args",
@@ -370,7 +382,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             raw_store_dir = output_dir / "provider-raw"
         if args.stage == "screen-full-snapshot" and _path_is_within(raw_store_dir, output_dir):
             raise ValueError("screen-full-snapshot raw store must be outside the new run directory")
-        max_calls = args.max_api_calls or int(config["max_api_calls"])
+        max_calls = (
+            args.max_api_calls if args.max_api_calls is not None else int(config["max_api_calls"])
+        )
         with FMPClient(
             api_key=args.api_key,
             max_api_calls=max_calls,

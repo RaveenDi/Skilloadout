@@ -34,28 +34,6 @@ usage() {
     printf "Usage: %s <phase-number> <pending|in_progress|complete>\n" "$0" >&2
 }
 
-resolve_plan_file() {
-    plan_dir=""
-    if [ -f "${RESOLVER}" ]; then
-        plan_dir="$(sh "${RESOLVER}" 2>/dev/null)"
-    fi
-    if [ -n "${plan_dir}" ] && [ -f "${plan_dir}/task_plan.md" ]; then
-        printf "%s\n" "${plan_dir}/task_plan.md"
-        return 0
-    fi
-    # Explicit selectors are bindings, not hints (issue #237). This script
-    # WRITES a phase status into the plan it picks, so a cwd fallback after a
-    # rejected selector edits a different plan than the operator named.
-    if [ -n "${PLAN_ID:-}" ] || [ -n "${PWF_PLAN_ROOT:-}" ]; then
-        return 1
-    fi
-    if [ -f "./task_plan.md" ]; then
-        printf "%s\n" "./task_plan.md"
-        return 0
-    fi
-    return 1
-}
-
 PHASE_NUM="${1:-}"
 NEW_STATUS="${2:-}"
 
@@ -81,16 +59,12 @@ case "${NEW_STATUS}" in
         ;;
 esac
 
-PLAN_FILE="$(resolve_plan_file)" || {
-    if [ -n "${PLAN_ID:-}" ] || [ -n "${PWF_PLAN_ROOT:-}" ]; then
-        printf "[phase-status] An explicit PLAN_ID or PWF_PLAN_ROOT did not resolve to a plan; nothing was written and no other plan was substituted.\n" >&2
-    else
-        printf "[phase-status] No task_plan.md found. Create a plan first.\n" >&2
-    fi
+PLAN_DIR="$(sh "$RESOLVER" --writer=phase-status)" || PLAN_DIR=""
+if [ -z "$PLAN_DIR" ]; then
+    printf '[phase-status] No safe, unambiguous task_plan.md. Check PLAN_ID and PWF_PLAN_ROOT. Nothing was written.\n' >&2
     exit 1
-}
-
-PLAN_DIR="$(dirname "${PLAN_FILE}")"
+fi
+PLAN_FILE="${PLAN_DIR}/task_plan.md"
 LOCK_ROOT="${PLAN_DIR}/.pwf-locks"
 LOCK_DIR="${LOCK_ROOT}/phase-status.lock"
 LOCK_TOKEN=""
@@ -101,6 +75,7 @@ release_lock() {
         return 0
     fi
     owner_file="${LOCK_DIR}/.owner"
+    [ ! -L "$LOCK_ROOT" ] && [ ! -L "$LOCK_DIR" ] && [ ! -L "$owner_file" ] && [ -f "$owner_file" ] || return 0
     owner_value="$(cat "${owner_file}" 2>/dev/null || true)"
     if [ "${owner_value}" = "${LOCK_TOKEN}" ]; then
         rm -f "${owner_file}" 2>/dev/null || true
@@ -126,7 +101,7 @@ claim_lock_owner() {
 }
 
 acquire_lock() {
-    mkdir -p "${LOCK_ROOT}" 2>/dev/null || {
+    [ ! -L "$LOCK_ROOT" ] && mkdir -p "${LOCK_ROOT}" 2>/dev/null || {
         printf "[phase-status] Cannot create lock root %s.\n" "${LOCK_ROOT}" >&2
         return 1
     }
@@ -136,8 +111,13 @@ acquire_lock() {
     while :; do
         # Directory creation is intentionally idempotent. The exclusive owner
         # file below, not this external utility's exit status, grants the lock.
+        if [ -L "$LOCK_ROOT" ] || [ -L "$LOCK_DIR" ] || [ -L "$LOCK_DIR/.owner" ] ||
+           { [ -e "$LOCK_DIR/.owner" ] && [ ! -f "$LOCK_DIR/.owner" ]; }; then
+            printf '[phase-status] Unsafe phase lock path.\n' >&2
+            return 1
+        fi
         mkdir "${LOCK_DIR}" 2>/dev/null || true
-        if [ -d "${LOCK_DIR}" ] && claim_lock_owner; then
+        if [ -d "${LOCK_DIR}" ] && [ ! -L "$LOCK_DIR" ] && claim_lock_owner; then
             return 0
         fi
         attempts=$((attempts + 1))
@@ -162,13 +142,9 @@ if [ "${lock_rc}" -ne 0 ]; then
 fi
 
 # Confirm the phase heading exists while holding the same lock as the rewrite.
-if ! grep -q "### Phase[[:blank:]]\+${PHASE_NUM}\b" "${PLAN_FILE}" 2>/dev/null; then
-    # Fall back to a looser match for headings like "### Phase 1:" where \b may
-    # not be honored by a minimal grep.
-    if ! grep -Eq "### Phase[[:blank:]]+${PHASE_NUM}([^0-9]|$)" "${PLAN_FILE}" 2>/dev/null; then
-        printf "[phase-status] Phase %s not found in %s.\n" "${PHASE_NUM}" "${PLAN_FILE}" >&2
-        exit 1
-    fi
+if ! grep -qE "###[[:blank:]]+Phase[[:blank:]]+${PHASE_NUM}([^0-9]|$)" "${PLAN_FILE}" 2>/dev/null; then
+    printf "[phase-status] Phase %s not found in %s.\n" "${PHASE_NUM}" "${PLAN_FILE}" >&2
+    exit 1
 fi
 
 # Rewrite only the FIRST "**Status:**" line that follows the "### Phase N"
@@ -178,7 +154,11 @@ rewrite() {
     src="$1"
     dst="$2"
     LC_ALL=C awk -v target="${PHASE_NUM}" -v newstatus="${NEW_STATUS}" '
-        BEGIN { BINMODE = 3 }  # Preserve CRLF records on Windows awk.
+        BEGIN {
+            BINMODE = 3  # Preserve CRLF records on Windows awk.
+            # Match the requested number, never a prefix of 20, 2a or 2.1.
+            target_heading = "^ ? ? ?###[ \t]+Phase[ \t]+" target "([^0-9A-Za-z_.-]|[.-]([^0-9]|$)|$)"
+        }
         # Mask inline HTML comments while preserving offsets for the phase writer.
         function visible_text(line,    result, pos, rest, close_at, hidden, ticks, code, take, slash) {
             if (!html_comment && !index(line, "<!--")) return line
@@ -277,13 +257,8 @@ rewrite() {
             if (scan_plan_line(line)) { print; next }
             line = visible_line
             if (line ~ /^ ? ? ?(###|##|#)([ \t]|$)/) {
-                in_block = 0
-                if (!done && line ~ /^ ? ? ?### Phase[ \t]+[0-9]+([^0-9]|$)/) {
-                    number = line
-                    sub(/^ ? ? ?### Phase[ \t]+/, "", number)
-                    sub(/[^0-9].*$/, "", number)
-                    in_block = (number == target)
-                }
+                in_block = (line ~ target_heading)
+                if (in_block) targets++
             }
             if (in_block && newstatus == "complete" && open_task && !first_open_line) first_open_line = NR
             if (in_block && !done && match(line, /\*\*Status:\*\*/)) {
@@ -294,6 +269,10 @@ rewrite() {
             print
         }
         END {
+            if (targets > 1) {
+                printf "[phase-status] Phase %s occurs more than once. No plan changes were made.\n", target > "/dev/stderr"
+                exit 4
+            }
             if (first_open_line) {
                 printf "[phase-status] Phase %s has an unchecked checklist item at line %d. Verify it before marking the phase complete.\n", target, first_open_line > "/dev/stderr"
                 exit 4
@@ -303,12 +282,16 @@ rewrite() {
     ' "${src}" > "${dst}"
 }
 
-TMP_FILE="${PLAN_FILE}.tmp.$$"
+# mktemp creates an exclusive sibling; never overwrite or remove a
+# pre-existing PID-based temporary file.
+TMP_FILE="$(mktemp "${PLAN_FILE}.tmp.XXXXXXXX")" || {
+    printf '[phase-status] Could not create a private temporary file.\n' >&2
+    exit 1
+}
 
 do_write() {
     rewrite "${PLAN_FILE}" "${TMP_FILE}" || {
         rewrite_status=$?
-        rm -f "${TMP_FILE}" 2>/dev/null
         if [ "$rewrite_status" -ne 4 ]; then
             printf "[phase-status] No **Status:** line found for Phase %s.\n" "${PHASE_NUM}" >&2
         fi

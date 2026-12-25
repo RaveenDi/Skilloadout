@@ -2,7 +2,7 @@
 
 - **Item:** Html Ppt Zhangzara Stencil Tablet (`html-ppt-zhangzara-stencil-tablet`)
 - **Original source:** https://github.com/nexu-io/open-design/tree/main/design-templates/html-ppt-zhangzara-stencil-tablet
-- **Repository:** https://github.com/nexu-io/open-design @ `a23b2a34d55d`
+- **Repository:** https://github.com/nexu-io/open-design @ `43b970b4769f`
 - **License:** MIT (resolved via skill)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

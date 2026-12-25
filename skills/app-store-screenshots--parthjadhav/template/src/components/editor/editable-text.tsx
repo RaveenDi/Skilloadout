@@ -1,8 +1,8 @@
 "use client";
 import * as React from "react";
 
-/** Marks canvas text for Movable: a press on it edits the text instead of starting a drag. */
-export const EDITABLE_TEXT_SELECTOR = '[contenteditable="plaintext-only"]';
+/** Rnd checks this on touchstart and mousedown, before the browser focuses the text. */
+export const TEXT_DRAG_CANCEL_SELECTOR = '[contenteditable="plaintext-only"]:not([data-drag-text])';
 
 type Props = {
   value: string;
@@ -40,7 +40,13 @@ export function EditableText({ value, editable, onChange, style, multiline = fal
     if (!onChange) return;
     // A cleared contenteditable keeps a placeholder <br>, which innerText
     // reports as "\n"; that would save a blank line instead of clearing.
-    const raw = e.currentTarget.textContent ? e.currentTarget.innerText : "";
+    // innerText also applies text-transform, which would save "Track runs" as
+    // "TRACK RUNS" for good, so the style is lifted while reading.
+    const el = e.currentTarget;
+    const { textTransform } = el.style;
+    el.style.textTransform = "none";
+    const raw = el.textContent ? el.innerText : "";
+    el.style.textTransform = textTransform;
     const text = (raw || "").replace(/\u00a0/g, " ");
     typing.current = true;
     onChange(multiline ? text : text.replace(/\n/g, ""));
@@ -79,20 +85,18 @@ export function EditableText({ value, editable, onChange, style, multiline = fal
           e.currentTarget.blur();
         }
       }}
-      onMouseDown={(e) => {
-        // Allow text editing without starting an Rnd drag.
-        if (editable) {
-          e.stopPropagation();
-          onFocus?.();
-        }
-      }}
       onPointerDown={(e) => {
-        if (editable) e.stopPropagation();
+        if (!editable) return;
+        e.stopPropagation();
+        // Only an unfocused mouse press can move a layer. Touch always edits,
+        // including on a laptop where the primary pointer is a mouse.
+        const el = e.currentTarget;
+        el.toggleAttribute("data-drag-text", e.pointerType === "mouse" && e.button === 0 && el !== document.activeElement);
       }}
       style={{
         outline: "none",
         whiteSpace: multiline ? "pre-wrap" : "nowrap",
-        cursor: editable ? "text" : "default",
+        cursor: editable ? undefined : "default",
         ...style,
       }}
     />

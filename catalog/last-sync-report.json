@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-18T05:43:06.917Z",
-  "durationSec": 199,
-  "written": 7273,
+  "date": "2026-12-25T06:39:25.023Z",
+  "durationSec": 344,
+  "written": 6854,
   "report": [
     {
       "repo": "openai/skills",
@@ -14,18 +14,28 @@
       "reused": false
     },
     {
-      "repo": "anthropics/skills",
-      "items": 19,
-      "reused": true
-    },
-    {
       "repo": "anthropics/claude-plugins-official",
       "items": 61,
       "reused": false
     },
     {
+      "repo": "anthropics/skills",
+      "items": 19,
+      "reused": false
+    },
+    {
       "repo": "openai/plugins",
-      "items": 562,
+      "items": 567,
+      "reused": false
+    },
+    {
+      "repo": "google/skills",
+      "items": 251,
+      "reused": false
+    },
+    {
+      "repo": "firebase/agent-skills",
+      "items": 15,
       "reused": false
     },
     {
@@ -34,14 +44,14 @@
       "reused": false
     },
     {
-      "repo": "google/skills",
-      "items": 250,
+      "repo": "github/awesome-copilot",
+      "items": 506,
       "reused": false
     },
     {
-      "repo": "firebase/agent-skills",
-      "items": 15,
-      "reused": false
+      "repo": "microsoft/skills",
+      "items": 213,
+      "reused": true
     },
     {
       "repo": "googleapis/genai-toolbox",
@@ -59,29 +69,14 @@
       "reused": true
     },
     {
-      "repo": "microsoft/skills",
-      "items": 216,
-      "reused": false
-    },
-    {
-      "repo": "github/awesome-copilot",
-      "items": 496,
-      "reused": false
-    },
-    {
       "repo": "cloudflare/skills",
       "items": 25,
-      "reused": false
+      "reused": true
     },
     {
       "repo": "supabase/agent-skills",
       "items": 2,
       "reused": true
-    },
-    {
-      "repo": "stripe/agent-toolkit",
-      "items": 77,
-      "reused": false
     },
     {
       "repo": "hashicorp/agent-skills",
@@ -91,16 +86,11 @@
     {
       "repo": "expo/skills",
       "items": 25,
-      "reused": false
+      "reused": true
     },
     {
       "repo": "getsentry/skills",
-      "items": 32,
-      "reused": false
-    },
-    {
-      "repo": "remotion-dev/skills",
-      "items": 14,
+      "items": 33,
       "reused": false
     },
     {
@@ -109,14 +99,24 @@
       "reused": true
     },
     {
-      "repo": "phaserjs/phaser",
-      "items": 33,
-      "reused": true
+      "repo": "stripe/agent-toolkit",
+      "items": 77,
+      "reused": false
+    },
+    {
+      "repo": "remotion-dev/skills",
+      "items": 14,
+      "reused": false
     },
     {
       "repo": "huggingface/skills",
-      "items": 28,
-      "reused": false
+      "items": 23,
+      "reused": true
+    },
+    {
+      "repo": "phaserjs/phaser",
+      "items": 33,
+      "reused": true
     },
     {
       "repo": "prisma/skills",
@@ -130,8 +130,8 @@
     },
     {
       "repo": "mongodb/agent-skills",
-      "items": 27,
-      "reused": false
+      "items": 10,
+      "reused": true
     },
     {
       "repo": "posthog/skills",
@@ -140,8 +140,8 @@
     },
     {
       "repo": "figma/mcp-server-guide",
-      "items": 20,
-      "reused": false
+      "items": 17,
+      "reused": true
     },
     {
       "repo": "shadcn-ui/ui",
@@ -161,7 +161,7 @@
     {
       "repo": "pmndrs/koota",
       "items": 1,
-      "reused": true
+      "reused": false
     },
     {
       "repo": "mcp-use/mcp-use",
@@ -176,6 +176,11 @@
     {
       "repo": "obra/superpowers",
       "items": 15,
+      "reused": true
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "items": 53,
       "reused": false
     },
     {
@@ -184,8 +189,8 @@
       "reused": false
     },
     {
-      "repo": "coreyhaines31/marketingskills",
-      "items": 53,
+      "repo": "wshobson/agents",
+      "items": 186,
       "reused": false
     },
     {
@@ -194,19 +199,14 @@
       "reused": true
     },
     {
-      "repo": "wshobson/agents",
-      "items": 186,
-      "reused": false
-    },
-    {
       "repo": "Orchestra-Research/AI-research-SKILLs",
       "items": 98,
       "reused": true
     },
     {
       "repo": "muratcankoylan/Agent-Skills-for-Context-Engineering",
-      "items": 26,
-      "reused": true
+      "items": 30,
+      "reused": false
     },
     {
       "repo": "Jeffallan/claude-skills",
@@ -220,7 +220,7 @@
     },
     {
       "repo": "MengTo/Skills",
-      "items": 301,
+      "items": 310,
       "reused": false
     },
     {
@@ -230,13 +230,13 @@
     },
     {
       "repo": "wondelai/skills",
-      "items": 66,
-      "reused": true
+      "items": 202,
+      "reused": false
     },
     {
-      "repo": "oso95/scroll-world",
-      "items": 1,
-      "reused": true
+      "repo": "CloudAI-X/threejs-skills",
+      "items": 18,
+      "reused": false
     },
     {
       "repo": "majidmanzarpour/threejs-game-skills",
@@ -244,8 +244,8 @@
       "reused": true
     },
     {
-      "repo": "CloudAI-X/threejs-skills",
-      "items": 13,
+      "repo": "oso95/scroll-world",
+      "items": 1,
       "reused": true
     },
     {
@@ -259,13 +259,13 @@
       "reused": true
     },
     {
-      "repo": "iart-ai/webgl-animation-skills",
-      "items": 3,
+      "repo": "woliveiras/web-graphics-skills",
+      "items": 2,
       "reused": true
     },
     {
-      "repo": "woliveiras/web-graphics-skills",
-      "items": 2,
+      "repo": "iart-ai/webgl-animation-skills",
+      "items": 3,
       "reused": true
     },
     {
@@ -275,6 +275,11 @@
     },
     {
       "repo": "zubair-trabzada/scroll-cinematic-claude",
+      "items": 1,
+      "reused": true
+    },
+    {
+      "repo": "Ilm-Alan/frontend-design",
       "items": 1,
       "reused": true
     },
@@ -289,23 +294,8 @@
       "reused": true
     },
     {
-      "repo": "Ilm-Alan/frontend-design",
-      "items": 1,
-      "reused": true
-    },
-    {
       "repo": "zyliu0/3d-frontend",
       "items": 1,
-      "reused": true
-    },
-    {
-      "repo": "PatrickJS/awesome-cursorrules",
-      "items": 248,
-      "reused": true
-    },
-    {
-      "repo": "anthropics/k12-teacher-skills",
-      "items": 4,
       "reused": true
     },
     {
@@ -314,18 +304,33 @@
       "reused": true
     },
     {
+      "repo": "anthropics/k12-teacher-skills",
+      "items": 4,
+      "reused": true
+    },
+    {
+      "repo": "PatrickJS/awesome-cursorrules",
+      "items": 248,
+      "reused": true
+    },
+    {
       "repo": "heygen-com/hyperframes",
-      "items": 29,
+      "items": 30,
       "reused": false
     },
     {
       "repo": "addyosmani/agent-skills",
       "items": 26,
-      "reused": true
+      "reused": false
     },
     {
       "repo": "DietrichGebert/ponytail",
-      "items": 14,
+      "items": 7,
+      "reused": true
+    },
+    {
+      "repo": "tt-a1i/archify",
+      "items": 6,
       "reused": false
     },
     {
@@ -334,8 +339,13 @@
       "reused": false
     },
     {
-      "repo": "tt-a1i/archify",
-      "items": 6,
+      "repo": "AgriciDaniel/claude-seo",
+      "items": 38,
+      "reused": false
+    },
+    {
+      "repo": "Egonex-AI/Understand-Anything",
+      "items": 10,
       "reused": false
     },
     {
@@ -345,12 +355,7 @@
     },
     {
       "repo": "thedotmack/claude-mem",
-      "items": 55,
-      "reused": false
-    },
-    {
-      "repo": "AgriciDaniel/claude-seo",
-      "items": 38,
+      "items": 60,
       "reused": false
     },
     {
@@ -359,24 +364,19 @@
       "reused": true
     },
     {
+      "repo": "evolsb/claude-legal-skill",
+      "items": 1,
+      "reused": true
+    },
+    {
       "repo": "himself65/finance-skills",
       "items": 26,
       "reused": true
     },
     {
-      "repo": "Egonex-AI/Understand-Anything",
-      "items": 10,
-      "reused": false
-    },
-    {
       "repo": "tradermonty/claude-trading-skills",
-      "items": 195,
+      "items": 199,
       "reused": false
-    },
-    {
-      "repo": "evolsb/claude-legal-skill",
-      "items": 1,
-      "reused": true
     },
     {
       "repo": "Besty0728/Unity-Skills",
@@ -385,13 +385,8 @@
     },
     {
       "repo": "lawve-ai/awesome-legal-skills",
-      "items": 650,
+      "items": 673,
       "reused": false
-    },
-    {
-      "repo": "RKiding/Awesome-finance-skills",
-      "items": 9,
-      "reused": true
     },
     {
       "repo": "gfodor/legal-skills",
@@ -399,8 +394,8 @@
       "reused": true
     },
     {
-      "repo": "JoelLewis/finance_skills",
-      "items": 91,
+      "repo": "RKiding/Awesome-finance-skills",
+      "items": 9,
       "reused": true
     },
     {
@@ -409,18 +404,23 @@
       "reused": true
     },
     {
-      "repo": "iannuttall/seo",
-      "items": 2,
-      "reused": false
+      "repo": "JoelLewis/finance_skills",
+      "items": 91,
+      "reused": true
     },
     {
-      "repo": "RobLe3/cc-blender-skill",
-      "items": 30,
-      "reused": true
+      "repo": "iannuttall/seo",
+      "items": 1,
+      "reused": false
     },
     {
       "repo": "arjun988/blender-skills",
       "items": 95,
+      "reused": true
+    },
+    {
+      "repo": "RobLe3/cc-blender-skill",
+      "items": 30,
       "reused": true
     },
     {
@@ -434,8 +434,8 @@
       "reused": true
     },
     {
-      "repo": "haxqer/godot-skill",
-      "items": 1,
+      "repo": "bitwize-music-studio/claude-ai-music-skills",
+      "items": 62,
       "reused": true
     },
     {
@@ -444,18 +444,18 @@
       "reused": true
     },
     {
-      "repo": "bitwize-music-studio/claude-ai-music-skills",
-      "items": 62,
-      "reused": false
+      "repo": "haxqer/godot-skill",
+      "items": 1,
+      "reused": true
     },
     {
       "repo": "rerun-io/rerun",
-      "items": 14,
+      "items": 16,
       "reused": false
     },
     {
       "repo": "affaan-m/ECC",
-      "items": 1092,
+      "items": 1143,
       "reused": false
     },
     {
@@ -465,12 +465,7 @@
     },
     {
       "repo": "austintgriffith/ethskills",
-      "items": 28,
-      "reused": false
-    },
-    {
-      "repo": "tuanductran/hr-skills",
-      "items": 163,
+      "items": 26,
       "reused": true
     },
     {
@@ -479,19 +474,19 @@
       "reused": true
     },
     {
-      "repo": "maziyarpanahi/openmed",
-      "items": 74,
-      "reused": false
+      "repo": "tuanductran/hr-skills",
+      "items": 163,
+      "reused": true
     },
     {
       "repo": "anthropics/healthcare",
       "items": 11,
-      "reused": false
+      "reused": true
     },
     {
-      "repo": "aipoch/medical-research-skills",
-      "items": 603,
-      "reused": true
+      "repo": "maziyarpanahi/openmed",
+      "items": 74,
+      "reused": false
     },
     {
       "repo": "proficientlyjobs/proficiently-claude-skills",
@@ -499,9 +494,9 @@
       "reused": true
     },
     {
-      "repo": "langgenius/dify",
-      "items": 7,
-      "reused": false
+      "repo": "aipoch/medical-research-skills",
+      "items": 603,
+      "reused": true
     },
     {
       "repo": "Graphify-Labs/graphify",
@@ -509,23 +504,28 @@
       "reused": false
     },
     {
+      "repo": "langgenius/dify",
+      "items": 12,
+      "reused": false
+    },
+    {
       "repo": "JuliusBrussee/caveman",
-      "items": 22,
-      "reused": true
+      "items": 28,
+      "reused": false
     },
     {
       "repo": "ruvnet/RuView",
       "items": 54,
-      "reused": true
+      "reused": false
     },
     {
       "repo": "Leonxlnx/taste-skill",
       "items": 17,
-      "reused": false
+      "reused": true
     },
     {
       "repo": "lobehub/lobehub",
-      "items": 56,
+      "items": 57,
       "reused": false
     },
     {
@@ -545,12 +545,7 @@
     },
     {
       "repo": "CherryHQ/cherry-studio",
-      "items": 41,
-      "reused": false
-    },
-    {
-      "repo": "calesthio/OpenMontage",
-      "items": 141,
+      "items": 48,
       "reused": false
     },
     {
@@ -561,6 +556,11 @@
     {
       "repo": "blader/humanizer",
       "items": 2,
+      "reused": false
+    },
+    {
+      "repo": "calesthio/OpenMontage",
+      "items": 141,
       "reused": false
     },
     {
@@ -584,13 +584,13 @@
       "reused": false
     },
     {
-      "repo": "Yuan1z0825/nature-skills",
-      "items": 25,
+      "repo": "danny-avila/LibreChat",
+      "items": 2,
       "reused": false
     },
     {
-      "repo": "danny-avila/LibreChat",
-      "items": 2,
+      "repo": "Yuan1z0825/nature-skills",
+      "items": 26,
       "reused": false
     },
     {
@@ -606,7 +606,7 @@
     {
       "repo": "JCodesMore/ai-website-cloner-template",
       "items": 1,
-      "reused": false
+      "reused": true
     },
     {
       "repo": "zhaoxuya520/reverse-skill",
@@ -616,7 +616,12 @@
     {
       "repo": "virgiliojr94/book-to-skill",
       "items": 1,
-      "reused": true
+      "reused": false
+    },
+    {
+      "repo": "topoteretes/cognee",
+      "items": 28,
+      "reused": false
     },
     {
       "repo": "iOfficeAI/OfficeCLI",
@@ -626,21 +631,11 @@
     {
       "repo": "googleworkspace/cli",
       "items": 95,
-      "reused": false
-    },
-    {
-      "repo": "topoteretes/cognee",
-      "items": 27,
-      "reused": false
+      "reused": true
     },
     {
       "repo": "nanocoai/nanoclaw",
       "items": 64,
-      "reused": false
-    },
-    {
-      "repo": "OthmanAdi/planning-with-files",
-      "items": 19,
       "reused": false
     },
     {
@@ -654,6 +649,11 @@
       "reused": true
     },
     {
+      "repo": "OthmanAdi/planning-with-files",
+      "items": 19,
+      "reused": false
+    },
+    {
       "repo": "JimLiu/baoyu-skills",
       "items": 23,
       "reused": true
@@ -664,8 +664,18 @@
       "reused": true
     },
     {
+      "repo": "pascalorg/editor",
+      "items": 4,
+      "reused": false
+    },
+    {
       "repo": "titanwings/distilly",
       "items": 1,
+      "reused": true
+    },
+    {
+      "repo": "KKKKhazix/khazix-skills",
+      "items": 7,
       "reused": true
     },
     {
@@ -674,28 +684,13 @@
       "reused": false
     },
     {
-      "repo": "pascalorg/editor",
-      "items": 4,
-      "reused": false
-    },
-    {
-      "repo": "KKKKhazix/khazix-skills",
-      "items": 7,
-      "reused": true
-    },
-    {
       "repo": "teng-lin/notebooklm-py",
       "items": 1,
-      "reused": true
+      "reused": false
     },
     {
       "repo": "NVIDIA/SkillSpector",
       "items": 1,
-      "reused": false
-    },
-    {
-      "repo": "earthtojake/text-to-cad",
-      "items": 9,
       "reused": false
     },
     {
@@ -709,9 +704,14 @@
       "reused": true
     },
     {
+      "repo": "earthtojake/text-to-cad",
+      "items": 9,
+      "reused": false
+    },
+    {
       "repo": "yusufkaraaslan/Skill_Seekers",
       "items": 2,
-      "reused": false
+      "reused": true
     },
     {
       "repo": "nidhinjs/prompt-master",
@@ -725,8 +725,8 @@
     },
     {
       "repo": "kangarooking/cangjie-skill",
-      "items": 21,
-      "reused": true
+      "items": 36,
+      "reused": false
     },
     {
       "repo": "wonderwhy-er/DesktopCommanderMCP",
@@ -734,13 +734,13 @@
       "reused": false
     },
     {
-      "repo": "Vincentwei1021/video-shotcraft",
-      "items": 1,
-      "reused": false
-    },
-    {
       "repo": "AgriciDaniel/claude-ads",
       "items": 34,
+      "reused": true
+    },
+    {
+      "repo": "Vincentwei1021/video-shotcraft",
+      "items": 1,
       "reused": false
     },
     {
@@ -764,23 +764,13 @@
       "reused": false
     },
     {
-      "repo": "nexu-io/html-anything",
-      "items": 432,
-      "reused": false
-    },
-    {
       "repo": "Gentleman-Programming/gentle-ai",
       "items": 26,
       "reused": false
     },
     {
       "repo": "WenyuChiou/awesome-agentic-ai-zh",
-      "items": 1,
-      "reused": false
-    },
-    {
-      "repo": "zenstory-ai/oh-story-claudecode",
-      "items": 14,
+      "items": 2,
       "reused": false
     },
     {
@@ -789,18 +779,18 @@
       "reused": true
     },
     {
-      "repo": "ParthJadhav/app-store-screenshots",
-      "items": 1,
-      "reused": false
-    },
-    {
       "repo": "deanpeters/Product-Manager-Skills",
       "items": 97,
       "reused": true
     },
     {
-      "repo": "latent-spaces/brag",
-      "items": 2,
+      "repo": "zenstory-ai/oh-story-claudecode",
+      "items": 14,
+      "reused": false
+    },
+    {
+      "repo": "ParthJadhav/app-store-screenshots",
+      "items": 1,
       "reused": false
     },
     {
@@ -809,24 +799,34 @@
       "reused": false
     },
     {
+      "repo": "nexu-io/html-anything",
+      "items": 432,
+      "reused": false
+    },
+    {
+      "repo": "latent-spaces/brag",
+      "items": 2,
+      "reused": false
+    },
+    {
+      "repo": "internet-court/internet-court-skill",
+      "items": 128,
+      "reused": true
+    },
+    {
+      "repo": "Devin-AXIS/iPolloWork",
+      "items": 70,
+      "reused": false
+    },
+    {
       "repo": "tech-leads-club/agent-skills",
       "items": 87,
       "reused": true
     },
     {
-      "repo": "Devin-AXIS/iPolloWork",
-      "items": 62,
-      "reused": true
-    },
-    {
-      "repo": "internet-court/internet-court-skill",
-      "items": 128,
-      "reused": false
-    },
-    {
       "repo": "gosom/google-maps-scraper",
       "items": 1,
-      "reused": true
+      "reused": false
     },
     {
       "repo": "jacob-bd/gemini-notebook-mcp-cli",
@@ -844,6 +844,16 @@
       "reused": true
     },
     {
+      "repo": "google/agents-cli",
+      "items": 16,
+      "reused": false
+    },
+    {
+      "repo": "zebbern/claude-code-guide",
+      "items": 78,
+      "reused": false
+    },
+    {
       "repo": "xingkongliang/skills-manager",
       "items": 1,
       "reused": false
@@ -852,16 +862,6 @@
       "repo": "rehan-remade/universal-modder",
       "items": 13,
       "reused": true
-    },
-    {
-      "repo": "google/agents-cli",
-      "items": 9,
-      "reused": true
-    },
-    {
-      "repo": "zebbern/claude-code-guide",
-      "items": 78,
-      "reused": false
     },
     {
       "repo": "brycewang-stanford/Auto-Empirical-Research-Skills",
@@ -881,6 +881,11 @@
     {
       "repo": "nowork-studio/notfair-plugin",
       "items": 46,
+      "reused": true
+    },
+    {
+      "repo": "irinabuht12-oss/marketing-skills",
+      "items": 54,
       "reused": false
     },
     {
@@ -889,13 +894,13 @@
       "reused": false
     },
     {
-      "repo": "irinabuht12-oss/marketing-skills",
-      "items": 49,
+      "repo": "Ryze-AI-Adgent/open-seo-mcp-skills",
+      "items": 8,
       "reused": false
     },
     {
-      "repo": "Ryze-AI-Adgent/open-seo-mcp-skills",
-      "items": 8,
+      "repo": "feder-cr/invisible_dots",
+      "items": 1,
       "reused": false
     },
     {
@@ -904,24 +909,19 @@
       "reused": true
     },
     {
-      "repo": "feder-cr/invisible_dots",
-      "items": 1,
-      "reused": false
-    },
-    {
       "repo": "ericosiu/ai-marketing-skills",
       "items": 55,
-      "reused": false
+      "reused": true
     },
     {
       "repo": "NVIDIA/skills",
-      "items": 727,
+      "items": 739,
       "reused": false
     },
     {
       "repo": "jangviktor-web/nihaixia",
       "items": 1,
-      "reused": false
+      "reused": true
     },
     {
       "repo": "FireRedTeam/FireRed-OpenStoryline",
@@ -939,13 +939,18 @@
       "reused": false
     },
     {
+      "repo": "luoluoluo22/jianying-editor-skill",
+      "error": "repository not found",
+      "keptPrevious": 1
+    },
+    {
       "repo": "ScrapeCreators/social-media-research-skills",
       "items": 13,
-      "reused": false
+      "reused": true
     },
     {
       "repo": "paperclipai/paperclip",
-      "items": 90,
+      "items": 89,
       "reused": false
     },
     {
@@ -954,14 +959,9 @@
       "reused": true
     },
     {
-      "repo": "wesammustafa/Claude-Code-Everything-You-Need-to-Know",
-      "items": 34,
-      "reused": false
-    },
-    {
       "repo": "giancarloerra/SocratiCode",
       "items": 2,
-      "reused": false
+      "reused": true
     },
     {
       "repo": "rebelytics/one-skill-to-rule-them-all",
@@ -979,13 +979,13 @@
       "reused": true
     },
     {
-      "repo": "Agentchengfeng/chengfeng-videocut-skills",
-      "items": 8,
+      "repo": "kaankiziltug/logo-design-skill",
+      "items": 1,
       "reused": true
     },
     {
-      "repo": "kaankiziltug/logo-design-skill",
-      "items": 1,
+      "repo": "Agentchengfeng/chengfeng-videocut-skills",
+      "items": 8,
       "reused": true
     },
     {
@@ -994,9 +994,14 @@
       "reused": true
     },
     {
-      "repo": "luoluoluo22/jianying-editor-skill",
-      "error": "repository not found",
-      "keptPrevious": 1
+      "repo": "aaron-he-zhu/aaron-marketing-skills",
+      "items": 120,
+      "reused": false
+    },
+    {
+      "repo": "wesammustafa/Claude-Code-Everything-You-Need-to-Know",
+      "items": 34,
+      "reused": false
     },
     {
       "repo": "Oldcircle/geo-sleuth",
@@ -1004,13 +1009,18 @@
       "reused": true
     },
     {
-      "repo": "aaron-he-zhu/aaron-marketing-skills",
-      "items": 120,
+      "repo": "zenstory-ai/drama-skills",
+      "items": 12,
       "reused": false
     },
     {
-      "repo": "zenstory-ai/drama-skills",
-      "items": 13,
+      "repo": "rohitg00/pro-workflow",
+      "items": 43,
+      "reused": false
+    },
+    {
+      "repo": "cclank/lanshu-create-ai-presenter-video",
+      "items": 1,
       "reused": false
     },
     {
@@ -1019,23 +1029,18 @@
       "reused": true
     },
     {
-      "repo": "cclank/lanshu-create-ai-presenter-video",
-      "items": 1,
-      "reused": true
-    },
-    {
       "repo": "Haojae/scipilot-figure-skill",
       "items": 1,
       "reused": true
     },
     {
-      "repo": "rohitg00/pro-workflow",
-      "items": 41,
+      "repo": "oxsecurity/megalinter",
+      "items": 26,
       "reused": false
     },
     {
-      "repo": "oxsecurity/megalinter",
-      "items": 26,
+      "repo": "wiltodelta/remove-ai-watermarks",
+      "items": 3,
       "reused": false
     },
     {
@@ -1049,23 +1054,18 @@
       "reused": false
     },
     {
-      "repo": "wiltodelta/remove-ai-watermarks",
-      "items": 3,
-      "reused": false
-    },
-    {
       "repo": "lemomo-ai/lemo-opuscar",
       "items": 1,
       "reused": true
     },
     {
-      "repo": "michael-denyer/pstack-claude",
-      "items": 70,
+      "repo": "Vincentwei1021/anything2explainer",
+      "items": 1,
       "reused": false
     },
     {
-      "repo": "Vincentwei1021/anything2explainer",
-      "items": 1,
+      "repo": "michael-denyer/pstack-claude",
+      "items": 70,
       "reused": false
     },
     {
@@ -1081,16 +1081,6 @@
     {
       "repo": "nolangz/pixel2motion",
       "items": 1,
-      "reused": true
-    },
-    {
-      "repo": "AgriciDaniel/claude-blog",
-      "items": 33,
-      "reused": false
-    },
-    {
-      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
-      "items": 83,
       "reused": false
     },
     {
@@ -1100,13 +1090,18 @@
     },
     {
       "repo": "amElnagdy/delegate-skills",
-      "items": 22,
+      "items": 23,
+      "reused": false
+    },
+    {
+      "repo": "AgriciDaniel/claude-blog",
+      "items": 33,
       "reused": true
     },
     {
-      "repo": "Jakeschincariol/linkedin-agent-skill",
-      "items": 11,
-      "reused": true
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "items": 83,
+      "reused": false
     },
     {
       "repo": "Alisa0808/vox-director",
@@ -1119,18 +1114,13 @@
       "reused": true
     },
     {
-      "repo": "gnipbao/story-to-handdrawn-video",
-      "items": 1,
+      "repo": "Jakeschincariol/linkedin-agent-skill",
+      "items": 11,
       "reused": true
     },
     {
-      "repo": "LearnPrompt/awesome-seedance",
-      "items": 15,
-      "reused": false
-    },
-    {
-      "repo": "tourmind-com/Tourmind-Booking-Skills",
-      "items": 2,
+      "repo": "gnipbao/story-to-handdrawn-video",
+      "items": 1,
       "reused": true
     },
     {
@@ -1139,9 +1129,19 @@
       "reused": true
     },
     {
+      "repo": "tourmind-com/Tourmind-Booking-Skills",
+      "items": 2,
+      "reused": true
+    },
+    {
+      "repo": "LearnPrompt/awesome-seedance",
+      "items": 15,
+      "reused": false
+    },
+    {
       "repo": "JuneYaooo/nihaisha-nishi-tcm",
       "items": 1,
-      "reused": false
+      "reused": true
     },
     {
       "repo": "gemini-cli-extensions/workspace",
@@ -1149,13 +1149,13 @@
       "reused": true
     },
     {
-      "repo": "gemini-cli-extensions/security",
-      "items": 4,
+      "repo": "gemini-cli-extensions/cicd",
+      "items": 1,
       "reused": true
     },
     {
-      "repo": "gemini-cli-extensions/cicd",
-      "items": 1,
+      "repo": "gemini-cli-extensions/security",
+      "items": 4,
       "reused": true
     },
     {
@@ -1219,14 +1219,14 @@
       "reused": true
     },
     {
-      "repo": "gemini-cli-extensions/vertex",
-      "items": 1,
-      "reused": true
-    },
-    {
       "repo": "gemini-cli-extensions/stitch",
       "items": 1,
       "reused": false
+    },
+    {
+      "repo": "gemini-cli-extensions/vertex",
+      "items": 1,
+      "reused": true
     },
     {
       "repo": "gemini-cli-extensions/angular",
@@ -1239,14 +1239,14 @@
       "reused": true
     },
     {
-      "repo": "gemini-cli-extensions/ralph",
-      "items": 1,
-      "reused": false
-    },
-    {
       "repo": "gemini-cli-extensions/developer-knowledge",
       "items": 1,
       "reused": true
+    },
+    {
+      "repo": "gemini-cli-extensions/ralph",
+      "items": 1,
+      "reused": false
     }
   ]
 }

@@ -13,6 +13,8 @@ import json
 from datetime import datetime
 from typing import Optional
 
+from _report_provenance import documented
+
 
 def coverage_lines(coverage: Optional[dict]) -> list[str]:
     """Evaluated / total beside the headline count, with reasons when incomplete."""
@@ -51,7 +53,7 @@ def generate_json_report(
         report["evaluation_coverage"] = evaluation_coverage
 
     with open(output_file, "w", encoding="utf-8") as f:
-        json.dump(report, f, indent=2)
+        json.dump(documented(report), f, indent=2)
 
     print(f"✓ JSON report saved to: {output_file}")
 
@@ -82,6 +84,11 @@ def generate_markdown_report(
     lines.append(f"**Phase:** {metadata['phase']} (Components: {components_str})")
     lines.append(f"**Stocks Analyzed:** {metadata['candidates_analyzed']}")
     lines.extend(coverage_lines(evaluation_coverage))
+    if usage := metadata.get("fmp_requests"):
+        lines.append(
+            f"**FMP requests:** {usage['attempted']} attempted "
+            f"({usage['estimated']} estimated before screening)"
+        )
 
     schema_version = metadata.get("schema_version")
     if schema_version:
@@ -389,7 +396,9 @@ def format_stock_entry(rank: int, stock: dict) -> list[str]:
     # I component
     i_details = stock.get("i_component", {})
     i_score = i_details.get("score", 0)
-    i_holders = i_details.get("num_holders", "N/A")
+    i_holders = i_details.get("num_holders")
+    if i_holders is None:
+        i_holders = "N/A"
     i_ownership = i_details.get("ownership_pct", "N/A")
     i_ownership_str = (
         f"{i_ownership:.1f}%" if isinstance(i_ownership, (int, float)) else str(i_ownership)

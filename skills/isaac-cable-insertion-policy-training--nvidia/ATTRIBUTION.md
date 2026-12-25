@@ -2,7 +2,7 @@
 
 - **Item:** Isaac Cable Insertion Policy Training (`isaac-cable-insertion-policy-training`)
 - **Original source:** https://github.com/NVIDIA/skills/tree/main/skills/isaac-cable-insertion-policy-training
-- **Repository:** https://github.com/NVIDIA/skills @ `1c25de31e8c7`
+- **Repository:** https://github.com/NVIDIA/skills @ `6082b69f5fc9`
 - **License:** Apache-2.0 (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

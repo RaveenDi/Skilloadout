@@ -1,10 +1,10 @@
 ---
 name: monetizing-innovation
-description: 'Design products and pricing around validated willingness to pay, from Ramanujam & Tacke''s "Monetizing Innovation". Use when the user mentions "pricing", "how much should we charge", "willingness to pay", "pricing page", "packaging", "freemium vs free trial", "are we leaving money on the table", "nobody buys at this price", "price increase", or "good-better-best". Also trigger when designing or auditing pricing and packaging, validating willingness to pay before building, segmenting customers by value, or choosing between subscription, usage-based, and freemium models. Covers price-before-product, willingness-to-pay talks, the four failures (feature shock, minivation, hidden gem, undead), leader/filler/killer packaging, and behavioral pricing. For offers and guarantees, see hundred-million-offers. For what customers value, see jobs-to-be-done.'
+description: 'Load before you set or review a price, sort features into plans, choose freemium or a free trial, or test what customers will pay, even with all facts given. Use for "how much should we charge", "should we raise prices". Guarantees, bonuses, offer wording: hundred-million-offers.'
 license: MIT
 metadata:
   author: wondelai
-  version: "1.2.0"
+  version: "1.4.0"
 ---
 
 # Monetizing Innovation
@@ -15,15 +15,42 @@ A framework for designing the product around the price, distilled from Simon-Kuc
 
 **Design the product around the price — have the willingness-to-pay talk early.** 72% of new products miss their revenue targets, and the common root cause is treating price as an afterthought: build first, guess a number at launch. Price is a measure of how much customers value what you are building, which makes it the best early signal of whether to build it at all. Test willingness to pay at the concept stage and let it shape scope, segments, packaging, and the business case.
 
+## Working a Case
+
+Work in this order. Keep the method out of the reply: no framework names, no leader, filler or killer labels, no sections nobody asked for.
+
+1. **List the facts first.** Note every date, contract term, promise, person and odd remark. Each one changes the answer, gets a line in it, or is left out on purpose. Discount praise from anyone with a stake, and any yes to a price the seller named first.
+2. **Fix the base of every figure.** Name the customers, the period and the full unit. Count new money only in the months it arrives. Take out what would have happened anyway. Compare options from the same starting number of people, after costs. Round once, at the end. A markup on cost is not a margin on price. Say which customers the data leaves out, and do not stretch the result to them.
+3. **Work out the value per group.** Take what the buyer gains or saves, subtract everything they must pay to use the product, and compare with their next best alternative and their own approval rule. Then look inside the average: who would pay more than the alternative, and who cannot use the main feature? Say how those customers are handled.
+4. **Try several prices per group before choosing.** Work out the money left at a cautious, a middle and a bold price.
+   - From survey answers: a middle answer is a price about half the group would refuse. Go below it, but only as far as the extra buyers can pay for, and say how many that takes.
+   - For existing customers who get clear value and pay less than their alternative: past losses, not nerves, set the limit. Take the boldest step that stays below the alternative for the typical customer and still pays if losses run several times higher than expected. If it goes far beyond any rise tried before, say so and leave a wider gap to the alternative.
+5. **Beat the plan you reject.** Set your plan beside the strongest version of the other one, carried out properly and on time, after losses and on the user's own measure. If yours brings in less, go back to step 4 before defending the gap. Then state how many customers can leave, or fail to buy, before your plan stops paying, beside the loss you expect.
+6. **Test the line-up.** For every group, show value minus price on every plan. If one price moves, check them all again. Where demand is uncertain, give a second full set of prices, already checked, and the extra sales it needs to earn back the cut. For any limit in a plan, show why a lower and a higher one are worse.
+7. **Test with real offers.** First rerun the individual survey answers, if there are any, at the new prices. That is a filter, not a test: values given feature by feature add up to more than people pay for the whole. Then, before the launch or commitment date, show the real offer to buyers from each group. In a call, ask about past spending, with a bill to check it, and about approval limits. Then name the price with every running cost, and ask at once for a commitment such as a deposit. After a no, ask what stopped them and what price their approver would pass.
+8. **Agree one decision rule in advance.** One main measure, one threshold, one date, and an action for every outcome, mixed ones included. Use money left after costs. Ask for a gap larger than chance would give and say where the threshold comes from. A small sample can warn but not prove. Buyers must be able to reach the bar in the time given, their own approval included, and the proof must fit the size of the spending it releases. Decide only after buyers have had time to pay, renew or leave.
+9. **Limit concessions.** Trade each one for something the customer would not have done anyway. Set the lowest price, the largest number of deals, and the most those deals can cost in the period, using the dearest case. Write any later price step into the signed agreement. Say who decides beyond that.
+10. **Count back from the deadline.** Leave slack for delivery. Say who can approve in time if the formal meeting comes later. Open talks with the largest accounts well before their formal notice.
+
+Before sending, check:
+
+- **Length.** Plan the whole reply at about 85% of the limit, tables and drafts included. Do the same for each piece with its own limit: a 100-word note is planned at 85, subject line included. Decide what to leave out before writing. Cut commentary first, never a sum or a condition.
+- **Easy to read.** The decision, its result and any urgent date come first. Give each test or rule its measure, threshold, date and action in a few short lines. Merge rules that overlap.
+- **Sums.** Every total the user must defend has its working beside it, also for the plan you reject.
+- **Drafts.** A note to decision makers or a colleague carries every condition, the exact threshold, the main doubt, and the number that settles their own proposal. A customer notice has a date, a name or a marked blank, that customer's own old and new price, and the start date. It claims and promises nothing beyond the facts.
+- **Corrections and gaps.** Each wrong belief is corrected with its number, and what the person got right is credited. The rule says who keeps the old terms and closes the obvious way around a limit.
+
 ## Scoring
 
-**Goal: 10/10.** Rate pricing and packaging decisions 0-10 against the principles below. Report the current score and the specific changes needed to reach 10/10.
+**Goal: 10/10.** Score pricing and packaging decisions by the eight [Quick Diagnostic](#quick-diagnostic) rows: `score = round(rows passed / 8 × 10)`.
 
 - **9-10:** WTP validated at concept stage; segments built on value; leader-led tiers with killers unbundled; price metric tracks delivered value; launch monitored against pre-agreed triggers
 - **7-8:** Real WTP research, but it arrived late or packaging still carries a killer feature; monetization model chosen deliberately
 - **5-6:** Price set near launch from costs or competitors; one-size-fits-all offer; tiers or freemium copied from industry fashion
 - **3-4:** Roadmap driven by feature enthusiasm; price a finance afterthought; discounting starts in week one
 - **0-2:** No pricing conversation before launch; feature-shocked flagship, no segments, price cuts as the only lever
+
+When the user asked for a score, a rating or an audit, give the score and say in plain words what failed. For any other request, use the score to check your own work and leave it out of the reply.
 
 ## Framework
 
@@ -37,7 +64,7 @@ A framework for designing the product around the price, distilled from Simon-Kuc
 - Customers cannot name the perfect price, but they reliably reveal a range — ask what feels acceptable, what feels expensive, and what is prohibitively expensive
 - Ask purchase probability on a 1-5 scale and trust only the top box: 5s count (discounted), 4s are maybes, everything below is a no
 - Trade-off questions beat direct ones: ranking features or choosing between priced bundles exposes real priorities
-- Run it as a value conversation ("what would this be worth to you?"), never as a quote — you are researching, not negotiating
+- At the concept stage, run it as a value conversation ("what would this be worth to you?"), not a quote. Once you have a price to check, make a real offer instead
 - If you cannot state the WTP range for a feature, you cannot justify building it
 - Rebuild the business case whenever scope, segment, or price assumptions move — it should live weekly, not annually
 
@@ -115,7 +142,7 @@ See [references/wtp-conversations.md](references/wtp-conversations.md) (the "Bui
 - A killer is not a bad feature — it is value one segment refuses to fund; on-prem deployment is a killer for SMBs and a leader for banks
 - Never give the leader away in the lowest tier — leave a taste of it, not the meal
 - Design the middle tier first: the compromise effect means most buyers take it, so make it the offer you want to sell
-- Plan around roughly 70/20/10 across middle/premium/entry tiers — most buyers at the bottom means weak fences; most at the top means you are minivating
+- When tiers are steps for similar buyers, plan around roughly 70/20/10 across middle/premium/entry. When each plan serves a different group, expect the split to follow the size of the groups instead
 - Bundle when components are complementary and raise total WTP; unbundle the moment segments diverge or a killer sneaks in
 - Three tiers is the default, four the ceiling — beyond that, choice paralysis cuts conversion
 
@@ -127,7 +154,7 @@ See [references/wtp-conversations.md](references/wtp-conversations.md) (the "Bui
 | New feature | Classify before you slot it | Audit log tests as an enterprise leader → Best tier only |
 | Bundle review | Pull killers out as add-ons | White-label reporting becomes a $49 add-on; Pro price drops, conversion rises |
 
-**Ethical boundary:** Fence tiers on value added, never on essentials held hostage — security, privacy, and data export belong in every tier.
+**Ethical boundary:** Fence tiers on value added, never on essentials held hostage — baseline security, privacy controls, and export of the customer's own data belong in every tier. SSO, audit logs, and ERP integrations serve larger buyers and may separate a higher tier.
 
 See [references/packaging-tiers.md](references/packaging-tiers.md) when you are slotting features into tiers: the leader/filler/killer scoring procedure, good-better-best design rules, a feature-allocation matrix, tier naming, upgrade paths, the bundling checklist, and pricing-page implications.
 
@@ -143,7 +170,7 @@ See [references/packaging-tiers.md](references/packaging-tiers.md) when you are 
 - Usage-based pricing lowers the adoption barrier but imports volatility and bill shock — add caps, alerts, or committed tiers
 - Per-seat is easy to budget but taxes collaboration; per-outcome aligns perfectly but requires attribution both sides trust
 - Hybrid (platform fee plus usage) is often the adult answer: a predictable floor with value-tracking upside
-- A model migration reprices every existing customer at once — grandfather generously and lead with the value story
+- A model migration reprices every existing customer at once — grandfather generously, put each customer's old price, new price and start date at the top, then explain why the new model fits better
 
 **Applications:**
 
@@ -168,15 +195,15 @@ See [references/monetization-models.md](references/monetization-models.md) when 
 - The compromise effect pulls buyers to the middle: adding a deliberately premium option moves the whole distribution up
 - A decoy — an option slightly worse than the one you want sold — exists to be rejected; measure whether it shifts choices, not whether it sells
 - Charm endings ($9.99) signal deal; round numbers ($200) signal quality — match the ending to your position instead of defaulting
-- Announce price increases with the value story first, specifics second, and ample notice — never apologize-and-discount in the same breath
-- Underperformance has many causes — awareness, channel, packaging — and price is the last lever to pull; set day-30/60/90 triggers before launch, then monitor instead of panicking
+- Announce a price increase with ample notice. Put the old price, new price and start date where nobody can miss them, then give one concrete, true piece of value. Never apologize and discount in the same breath
+- Underperformance has many causes, such as awareness, channel and packaging, and price is the last lever to pull. Set triggers before launch. Use early checks to find faults, and judge the price only once buyers have had time to pay, renew or leave
 
 **Applications:**
 
 | Context | Application | Example |
 |---------|-------------|---------|
 | Pricing page | Order tiers high to low to set the anchor | Listing $499 Enterprise first lifts $149 Pro conversion |
-| Price increase | Lead with delivered value, give notice | "What shipped this year" recap precedes the +15% renewal notice |
+| Price increase | State the change plainly, support it with delivered value | Renewal notice gives both prices and the date, then one result the customer got this year |
 | Slow launch | Diagnose before discounting | Day-30 review: trial-to-paid is healthy, traffic is low → fix acquisition, hold price |
 
 **Ethical boundary:** Behavioral tactics must frame real value, never manufacture it — anchors, decoys, and endings become deception the moment the claims behind them are false.
@@ -205,7 +232,7 @@ See [references/monetization-models.md](references/monetization-models.md) when 
 | Does the lowest tier withhold the leader feature? | Nobody has a reason to upgrade | Move the leader up; leave a taste, not the meal |
 | Does the price metric grow as customer value grows? | Revenue decouples from success | Re-pick the metric: seat, usage, or outcome |
 | Is there a living business case linking WTP, price, volume, and cost? | Targets are fiction | Build it before launch; update it on every change |
-| Are post-launch reaction triggers agreed in advance? | Week-one fear will set pricing | Define day-30/60/90 metrics, thresholds, and responses now |
+| Are post-launch reaction triggers agreed in advance? | Week-one fear will set pricing | Define metrics, thresholds, responses and review dates that fit the buying cycle now |
 
 ## Worked Examples
 
@@ -218,4 +245,4 @@ See [references/case-studies.md](references/case-studies.md) to watch the whole 
 
 ## About the Authors
 
-**Madhavan Ramanujam** is a board member and partner at Simon-Kucher & Partners who has led hundreds of monetization projects and advised many of Silicon Valley's unicorns on pricing. **Georg Tacke** was co-CEO of Simon-Kucher, the world's largest pricing and monetization consultancy, with three decades advising executives worldwide. Together they distilled the firm's methodology into *Monetizing Innovation*.
+**Madhavan Ramanujam** is a general partner and co-founder of 49 Palms Ventures; as a partner at Simon-Kucher & Partners he led hundreds of monetization projects and advised many of Silicon Valley's unicorns on pricing. **Georg Tacke** was co-CEO of Simon-Kucher, the world's largest pricing and monetization consultancy, with three decades advising executives worldwide. Together they distilled the firm's methodology into *Monetizing Innovation*.

@@ -2,7 +2,7 @@
 
 - **Item:** Context And Decisions (`context-and-decisions`)
 - **Original source:** https://github.com/affaan-m/ECC/tree/main/.agents/skills/context-and-decisions
-- **Repository:** https://github.com/affaan-m/ECC @ `9e53ecea6400`
+- **Repository:** https://github.com/affaan-m/ECC @ `88e768f59660`
 - **License:** MIT (resolved via skill)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

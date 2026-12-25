@@ -2,7 +2,7 @@
 
 - **Item:** Design Space Explore (`design-space-explore`)
 - **Original source:** https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-for-manufacturing/skills/design-space-explore
-- **Repository:** https://github.com/anthropics/claude-plugins-official @ `03ee161f621d`
+- **Repository:** https://github.com/anthropics/claude-plugins-official @ `c9308d8f85c0`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

@@ -19,8 +19,8 @@ Screen S&P 500 stocks for Mark Minervini's Volatility Contraction Pattern (VCP),
 ## Prerequisites
 
 - FMP API key (set `FMP_API_KEY` environment variable or pass `--api-key`)
-- The 250 calls/day free-plan budget covers default screening (top 100 candidates), but the free plan can refuse quote requests (HTTP 402/403); the run then reports a plan restriction instead of VCP candidates, and a paid plan may be needed (see `docs/en/getting-started.md#fmp-plans`)
-- Paid tier recommended for full S&P 500 screening (`--full-sp500`)
+- Live screening needs quotes and daily histories. The free plan can refuse quotes (HTTP 402/403) even with requests remaining. See `docs/en/getting-started.md#fmp-plans`.
+- `--full-sp500` fetches histories for every pre-filter passer, so check the available call budget first.
 - `--universe-us` screens US-listed common stocks and ADRs (NYSE, NASDAQ, AMEX; price > $10,
   daily volume > 200,000) from the FMP `stable/company-screener` endpoint, about 2,300 names.
   It analyzes every pre-filter pass: about 2,300 API calls and 10-15 minutes per run. Use it
@@ -46,7 +46,7 @@ python3 skills/vcp-screener/scripts/screen_vcp.py --output-dir skills/vcp-screen
 # Custom universe
 python3 skills/vcp-screener/scripts/screen_vcp.py --universe AAPL NVDA MSFT AMZN META --output-dir skills/vcp-screener/scripts
 
-# Full S&P 500 (paid API tier)
+# Full S&P 500 (no candidate cap)
 python3 skills/vcp-screener/scripts/screen_vcp.py --full-sp500 --output-dir skills/vcp-screener/scripts
 
 # US-listed common stocks and ADRs (about 2,300 API calls)
@@ -220,8 +220,8 @@ them. Offer these links so the user can check the charts.
 
 ## 3-Phase Pipeline
 
-1. **Pre-Filter** - Quote-based screening (price, volume, 52w position) ~101 API calls
-2. **Trend Template** - 7-point Stage 2 filter with 260-day histories ~100 API calls
+1. **Pre-Filter** - One constituents request plus quotes in groups of five (~101 calls for 500 symbols).
+2. **Trend Template** - Apply the 7-point Stage 2 filter using 260-day histories for SPY and each selected candidate (101 calls for 100 candidates before retries or fallbacks).
 3. **VCP Detection** - Pattern analysis, scoring, report generation (no additional API calls)
 
 ### Consumed price-bar data quality
@@ -286,3 +286,26 @@ Do not treat successful report generation as complete evaluation.
 - `references/fmp_api_endpoints.md` - API endpoints and rate limits
 - `references/minervini_setup_taxonomy.md` - Minervini's setup names (VCP as a trait, cup with handle, cheat, double bottom, IPO base) and the thresholds used by the setup-candidate tier
 - `references/minervini_2021_usic_entries.csv` - Minervini's published 2021 entries, used by `scripts/eval_minervini_recall.py` (reports strict-VCP and setup-tier recall)
+
+### Optional local evaluation archive / 全銘柄の判定記録
+
+Add `--observations-dir ./private-observations` to a current screen (not
+`--history`). Each run writes a separate `vcp_observations_<run_id>.json`
+(`vcp-observations/v1`). Rows cover distinct requested symbols before the
+display limit. A prefilter rejection is evaluated; unavailable input and the
+candidate cap are not. Setup and today's pivot crossing are distinct from
+execution state and report eligibility. A `breakout` row has reason
+`pivot_cross_today`, or `early_entry_today` when only the early trigger fired;
+the `early_entry_today` and `early_entry_level` fields keep the early trigger in
+every row where it was computed. Missing scores and unobserved bar
+sessions are null. The digest covers sorted-key JSON of [config, rows].
+UTC observation and export times describe this run, not provider publication.
+Use the later of export and actual receipt for downstream decisions. No
+additional provider requests. Keep archives local and outside source control.
+
+通常の実行に `--observations-dir ./private-observations` を追加すると、
+上位表示件数に関係なく対象銘柄ごとの評価を別ファイルに保存します。
+当日の突破は、ピボット突破と早期エントリーを理由コードで区別します。
+選外とデータ不足を区別し、未計算値は null のままです。session は取得済みの
+日足の最終日です。公表時刻を推定せず、判断には出力と実際の受領の遅い方を
+使ってください。通常のレポートは変更されません。

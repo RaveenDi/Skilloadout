@@ -1,6 +1,7 @@
 "use client";
 import * as React from "react";
-import { Maximize2, ZoomIn, ZoomOut } from "lucide-react";
+import { Columns3, Maximize2, ZoomIn, ZoomOut } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { DEVICES, canvasSize, centredCrop, creativeSpec, isCreative } from "@/lib/devices";
 import { layoutLabel } from "@/lib/layouts";
@@ -15,6 +16,7 @@ import type {
   Theme,
 } from "@/lib/types";
 import { DeckCanvas, SlideCanvas } from "./slide-canvas";
+import { useCanvasPan } from "./use-canvas-pan";
 import { Zoomed } from "./zoomed";
 
 type Props = {
@@ -30,6 +32,7 @@ type Props = {
   connectedCanvas: boolean;
   scene?: Scene;
   selectedElement: SelectedElement | null;
+  onDropImage: (file: File, slideId: string, point: { x: number; y: number }) => void;
   onActiveSlideChange: (id: string) => void;
   onLabelChange: (slideId: string, v: string) => void;
   onHeadlineChange: (slideId: string, v: string) => void;
@@ -42,7 +45,7 @@ type Props = {
 // Zoom is a multiple of the scale that fits one screen in the stage.
 const MIN_ZOOM = 0.25;
 const MAX_ZOOM = 4;
-const clampZoom = (value: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, value));
+const clampZoom = (value: number, minimum: number) => Math.min(MAX_ZOOM, Math.max(minimum, value));
 
 // Fits one full-resolution screen inside the viewport while keeping the whole
 // deck horizontally scrollable as one connected canvas.
@@ -60,6 +63,7 @@ export function PreviewStage({
   scene,
   selectedElement,
   onActiveSlideChange,
+  onDropImage,
   onLabelChange,
   onHeadlineChange,
   onTextElementTextChange,
@@ -69,15 +73,24 @@ export function PreviewStage({
 }: Props) {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const scrollerRef = React.useRef<HTMLDivElement>(null);
+  useCanvasPan(scrollerRef);
   const canvasRef = React.useRef<HTMLDivElement>(null);
   const suppressNextActiveScreenPanRef = React.useRef(false);
-  const [fitScale, setFitScale] = React.useState(0.2);
-  const [zoom, setZoom] = React.useState(1);
+  const [dropIndex, setDropIndex] = React.useState<number | null>(null);
+  const [zoomSetting, setZoom] = React.useState<number | "all">(1);
   // Stage padding around the deck: roomy on desktop, tight on phones where
   // every pixel of the short stage should go to the screens themselves.
-  const [pad, setPad] = React.useState(48);
+  const [stage, setStage] = React.useState({ width: 0, height: 0 });
+  const pad = stage.width < 640 ? 16 : 48;
   const { cW, cH } = canvasSize(device, orientation);
   const totalW = Math.max(1, slides.length) * cW;
+  const availableWidth = Math.max(1, stage.width - pad * 2);
+  const fitScale = Math.max(0.01, Math.min(availableWidth / cW, (stage.height - pad * 2) / cH));
+  // Keep fitting when the inspector resizes the stage or screens are added.
+  // Manual zoom can always reach the whole strip, even on a long deck.
+  const deckZoom = Math.min(1, availableWidth / (totalW * fitScale));
+  const minZoom = Math.min(MIN_ZOOM, deckZoom);
+  const zoom = zoomSetting === "all" ? deckZoom : clampZoom(zoomSetting, minZoom);
   const scale = fitScale * zoom;
   const activeIndex = Math.max(0, slides.findIndex((slide) => slide.id === activeSlideId));
   const activeSlide = slides[activeIndex] || slides[0] || null;
@@ -87,18 +100,13 @@ export function PreviewStage({
     const el = containerRef.current;
     if (!el) return;
     const update = () => {
-      const rect = el.getBoundingClientRect();
-      const nextPad = rect.width < 640 ? 16 : 48;
-      const sx = (rect.width - nextPad * 2) / cW;
-      const sy = (rect.height - nextPad * 2) / cH;
-      setPad(nextPad);
-      setFitScale(Math.max(0.01, Math.min(sx, sy)));
+      setStage({ width: el.clientWidth, height: el.clientHeight });
     };
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [cW, cH]);
+  }, []);
 
   // Another deck has another canvas size: start it at fit.
   const deck = `${device}/${orientation}`;
@@ -126,7 +134,7 @@ export function PreviewStage({
   const zoomAnchor = React.useRef<{ x: number; y: number; clientX: number; clientY: number } | null>(null);
   const zoomAt = React.useCallback((factor: number, clientX: number, clientY: number) => {
     const canvas = canvasRef.current;
-    const next = clampZoom(zoomRef.current * factor);
+    const next = clampZoom(zoomRef.current * factor, minZoom);
     if (!canvas || next === zoomRef.current) return;
     const box = canvas.getBoundingClientRect();
     // The point under the pointer, as a fraction of the deck.
@@ -139,7 +147,7 @@ export function PreviewStage({
     suppressNextActiveScreenPanRef.current = true;
     zoomRef.current = next;
     setZoom(next);
-  }, []);
+  }, [minZoom]);
 
   React.useLayoutEffect(() => {
     const anchor = zoomAnchor.current;
@@ -226,6 +234,15 @@ export function PreviewStage({
     [onActiveSlideChange],
   );
 
+  function dropTarget(event: React.DragEvent<HTMLDivElement>) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / scale;
+    const y = (event.clientY - rect.top) / scale;
+    const index = Math.floor(x / cW);
+    if (!slides[index] || y < 0 || y >= cH) return null;
+    return { index, x: x - index * cW, y };
+  }
+
   // Stable while its handlers are, so memoised screens skip re-rendering.
   const edit = React.useMemo(
     () => ({
@@ -248,6 +265,28 @@ export function PreviewStage({
       <div ref={scrollerRef} className="flex h-full w-full overflow-auto" style={{ padding: pad }}>
         <div
           ref={canvasRef}
+          data-editor-canvas
+          onDragOver={(event) => {
+            if (!event.dataTransfer.types.includes("Files")) return;
+            event.preventDefault();
+            event.dataTransfer.dropEffect = "copy";
+            setDropIndex(dropTarget(event)?.index ?? null);
+          }}
+          onDragLeave={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDropIndex(null);
+          }}
+          onDrop={(event) => {
+            setDropIndex(null);
+            const files = event.dataTransfer.files;
+            if (!files.length) return;
+            event.preventDefault();
+            if (files.length !== 1) return void toast.error("Drop one image at a time");
+            const target = dropTarget(event);
+            if (!target) return;
+            const slideId = slides[target.index].id;
+            handleCanvasActiveSlideChange(slideId);
+            onDropImage(files[0], slideId, target);
+          }}
           style={{
             margin: "auto",
             width: totalW * scale,
@@ -284,6 +323,14 @@ export function PreviewStage({
               edit={edit}
             />
           </div>
+          {dropIndex !== null && (
+            <div
+              className="pointer-events-none absolute inset-y-0 z-10 grid place-items-center bg-primary/10 ring-2 ring-inset ring-primary"
+              style={{ left: dropIndex * cW * scale, width: cW * scale }}
+            >
+              <span className="rounded-md bg-background px-3 py-2 text-sm shadow">Drop to add image layer</span>
+            </div>
+          )}
         </div>
       </div>
 
@@ -335,20 +382,20 @@ export function PreviewStage({
           variant="ghost"
           size="icon"
           className="h-8 w-8 lg:h-6 lg:w-6"
-          onClick={() => setZoom((value) => clampZoom(Number((value - 0.1).toFixed(2))))}
-          disabled={zoom <= MIN_ZOOM}
+          onClick={() => setZoom(clampZoom(Number((zoom - 0.1).toFixed(2)), minZoom))}
+          disabled={zoom <= minZoom}
           title="Zoom out (Ctrl/⌘ + scroll, or pinch)"
           aria-label="Zoom out"
         >
           <ZoomOut className="h-3.5 w-3.5" />
         </Button>
-        <span className="min-w-10 text-center">{(scale * 100).toFixed(0)}%</span>
+        <span className="min-w-10 text-center">{scale < 0.005 ? "<1" : (scale * 100).toFixed(0)}%</span>
         <Button
           type="button"
           variant="ghost"
           size="icon"
           className="h-8 w-8 lg:h-6 lg:w-6"
-          onClick={() => setZoom((value) => clampZoom(Number((value + 0.1).toFixed(2))))}
+          onClick={() => setZoom(clampZoom(Number((zoom + 0.1).toFixed(2)), minZoom))}
           disabled={zoom >= MAX_ZOOM}
           title="Zoom in (Ctrl/⌘ + scroll, or pinch)"
           aria-label="Zoom in"
@@ -364,11 +411,25 @@ export function PreviewStage({
             setZoom(1);
             panToActiveScreen(fitScale);
           }}
-          title="Fit active screen"
+          title="Fit active screen (pan with Space + drag or middle mouse)"
           aria-label="Fit active screen"
         >
           <Maximize2 className="h-3.5 w-3.5" />
         </Button>
+        {slides.length > 1 && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 aria-pressed:bg-accent aria-pressed:text-accent-foreground lg:h-6 lg:w-6"
+            onClick={() => setZoom(zoomSetting === "all" ? 1 : "all")}
+            aria-pressed={zoomSetting === "all"}
+            title={zoomSetting === "all" ? "Return to active screen" : "Fit all screens"}
+            aria-label="Fit all screens"
+          >
+            <Columns3 className="h-3.5 w-3.5" />
+          </Button>
+        )}
       </div>
     </div>
   );

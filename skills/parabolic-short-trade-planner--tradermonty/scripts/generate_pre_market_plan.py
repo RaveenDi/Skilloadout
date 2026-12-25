@@ -40,6 +40,7 @@ for _p in (
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+from _report_provenance import capture, documented  # noqa: E402
 from broker_short_inventory_adapter import (  # noqa: E402
     BrokerNotConfiguredError,
     ManualBrokerAdapter,
@@ -194,6 +195,7 @@ def build_plan_for_candidate(
         state_caps=state_caps,
         warnings=warnings,
         premarket_levels=premarket,
+        evaluation_unavailable=candidate.get("evaluation_unavailable"),
     )
 
     size_recipe = build_size_recipe(
@@ -301,6 +303,7 @@ def build_plan_report(
     }
 
 
+@capture
 def main(argv: list[str] | None = None) -> int:
     args = build_arg_parser().parse_args(argv)
     logging.basicConfig(
@@ -359,7 +362,7 @@ def main(argv: list[str] | None = None) -> int:
     odir.mkdir(parents=True, exist_ok=True)
     out_path = odir / f"{args.output_prefix}_{as_of}.json"
     with out_path.open("w", encoding="utf-8") as fh:
-        json.dump(report, fh, indent=2, ensure_ascii=False)
+        json.dump(documented(report), fh, indent=2, ensure_ascii=False)
     print(f"Wrote {out_path}")
     return 0
 

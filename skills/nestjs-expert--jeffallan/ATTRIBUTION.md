@@ -2,7 +2,7 @@
 
 - **Item:** Nestjs Expert (`nestjs-expert`)
 - **Original source:** https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/nestjs-expert
-- **Repository:** https://github.com/Jeffallan/claude-skills @ `d1851f38b1b8`
+- **Repository:** https://github.com/Jeffallan/claude-skills @ `2a775921812c`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

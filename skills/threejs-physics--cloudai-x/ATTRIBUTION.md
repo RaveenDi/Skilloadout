@@ -1,0 +1,9 @@
+# Attribution
+
+- **Item:** Threejs Physics (`threejs-physics`)
+- **Original source:** https://github.com/CloudAI-X/threejs-skills/tree/main/skills/threejs-physics
+- **Repository:** https://github.com/CloudAI-X/threejs-skills @ `9dd1234d3a3b`
+- **License:** MIT (resolved via repo-file)
+
+Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.
+

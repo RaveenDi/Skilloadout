@@ -55,7 +55,7 @@ Read `references/scoring_overview.md` for the Phase 3.1 component weights, the w
 ## Prerequisites
 
 **API Requirements:**
-- **FMP API key** (free tier: 250 calls/day, sufficient for 35 stocks; a paid FMP plan for 40+ stocks; see `site.financialmodelingprep.com/pricing-plans`)
+- **FMP API key**. Check remaining quota and endpoint access separately. Ownership data may be restricted even with quota available.
   - Sign up: https://site.financialmodelingprep.com/developer/docs
   - Set via environment variable: `export FMP_API_KEY=your_key_here`
 
@@ -123,11 +123,75 @@ to reasons. An incomplete verdict makes the full-universe result undetermined.
 A measured low score (including nonpositive annual EPS) remains evaluated.
 Explicit `--disable-rs` excludes L from the required components; supported
 Finviz ownership recovery and usable relative-strength fallback remain valid.
+If a 13F summary omits the holder count or supplies an invalid count, preserve
+known names and ownership. Report the count as null, mark I unavailable and
+use a 0-point placeholder in the composite. An explicit count of zero with an
+empty holder page remains measured.
+If the FMP ownership summary succeeds but the top-holder request fails, keep
+the count and ownership percentage. The I score gets no superinvestor bonus,
+`superinvestor_present` is null, and I is unavailable in coverage.
 L counts as evaluated only when `l_component.rs_scoring_path` is
 `weighted_relative` or `legacy_relative`. A benchmark too short for any period
 window scores L on the penalized absolute path, so L stays unavailable.
 A run where no stock could be fetched still writes both reports with verdict
 `not_evaluable`, then exits 1; the RS price gap case above also exits 1.
+
+### Per-symbol observations
+
+Add `--observations-dir ./private-observations` to compare the names a report
+shows with the ones it leaves out. The run also writes
+`canslim_observations_<run_id>.json` (`canslim-observations/v1`), with one row per
+distinct requested symbol. Reports and API requests stay the same.
+
+| `status` | Meaning | `reason` |
+|---|---|---|
+| `ranked` | every configured component was measured | `thresholds_met` or `below_thresholds` |
+| `ranked_with_fallback` | ranked, but a component was unavailable | the coverage reason |
+| `unavailable` | not ranked | the coverage reason |
+| `not_screened` | a requested symbol past `--max-candidates` | `max_candidates` |
+
+- `rank` is the place before `--top`; the report shows ranks up to `display_limit`.
+  Equal scores keep the report's order. Rows and `content_sha256` (sorted-key JSON
+  of `[config, rows]`) do not depend on `--top`.
+- `ranking_score` is what the report ranks by. `composite_score` is the same number
+  only when every configured component was measured, and null otherwise.
+- An unavailable component of a ranked stock has a null score and its reason in
+  `component_reasons`. A row without a rank has only null scores.
+  Under `--disable-rs`, L is null with reason `disabled`, and the composite still
+  includes the neutral 50.
+- `evaluation_coverage` is the report's block. It counts every row except
+  `not_screened`, which has its own count.
+- `session` is the date of the newest daily bar fetched, or null. `retrieved_at`,
+  `observed_at` and `available_at` are UTC times of this run. The provider's
+  publication time is unknown, so `provider_published_at` is null. For later
+  decisions, use the later of `available_at` and when you received the file.
+
+A run that stops because of RS price gaps writes this file but no reports. A run that
+stops at the S&P 500 quote writes neither. If the file cannot be written, the run
+prints a warning and keeps the reports. Keep these files local and out of source
+control.
+
+`--observations-dir ./private-observations` を付けると、レポートに載る銘柄と載らない銘柄を
+後から比較できるように、指定した全銘柄の評価を `canslim_observations_<run_id>.json`
+（`canslim-observations/v1`）へ1銘柄1行で保存します。通常のレポートと API の照会数は変わりません。
+
+| `status` | 意味 | `reason` |
+|---|---|---|
+| `ranked` | 設定された全コンポーネントを実測 | `thresholds_met` または `below_thresholds` |
+| `ranked_with_fallback` | 順位はあるが、未評価のコンポーネントがある | カバレッジの理由 |
+| `unavailable` | 順位なし | カバレッジの理由 |
+| `not_screened` | `--max-candidates` を超えた指定銘柄 | `max_candidates` |
+
+- `rank` は `--top` 適用前の順位です。レポートに載るのは `display_limit` 位までです。同点はレポートと同じ順です。
+  行と `content_sha256`（`[config, rows]` のキー順 JSON）は `--top` に左右されません。
+- `ranking_score` はレポートの順位付けに使った点数です。`composite_score` は全コンポーネントを実測した場合だけ同じ値になり、それ以外は null です。
+- 順位がある銘柄の未評価コンポーネントは点数が null で、理由は `component_reasons` にあります。順位のない行の点数はすべて null です。`--disable-rs` では L が null（理由は `disabled`）になり、合成点には中立の 50 が含まれます。
+- `evaluation_coverage` はレポートと同じ内容です。`not_screened` の行は含まず、別に数えます。
+- `session` は取得済みの日足の最終日で、不明なら null です。`retrieved_at`・`observed_at`・`available_at` はこの実行の UTC 時刻です。
+  提供元の公表時刻は不明なため `provider_published_at` は null です。判断には `available_at` と実際の受領時刻の遅い方を使ってください。
+
+RS の価格欠損で停止した実行では、レポートは出力されませんが、このファイルは保存されます。S&P 500 の気配値が取得できずに停止した場合は、どちらも出力されません。
+書き込みに失敗すると警告を表示し、レポートは残ります。ファイルはローカルに置き、ソース管理に含めないでください。
 
 ### Zero-result reason codes
 
@@ -172,14 +236,14 @@ annual-growth evaluation. Rerun prior analyses affected by these missing fields.
 Check if user has FMP API key configured:
 
 ```bash
-# Check environment variable
-echo $FMP_API_KEY
+# Check environment variable without printing the key
+test -n "${FMP_API_KEY:-}" && echo "FMP key configured"
 
 # If not set, prompt user to provide it
 ```
 
 **Requirements:**
-- **FMP API key** (free tier: 250 calls/day, sufficient for 40 stocks)
+- **FMP API key** with access to the required endpoints (see `references/fmp_api_endpoints.md`)
 - **Python 3.9+** with required libraries:
   - `requests` (FMP API calls)
   - `beautifulsoup4` (Finviz web scraping)
@@ -192,7 +256,7 @@ pip install requests beautifulsoup4 lxml
 
 If API key is missing, guide user to:
 1. Sign up at https://site.financialmodelingprep.com/developer/docs
-2. Get free API key (250 calls/day)
+2. Obtain an API key and check the plan limits
 3. Set environment variable: `export FMP_API_KEY=your_key_here`
 
 ### Step 2: Determine Stock Universe
@@ -215,13 +279,22 @@ python3 skills/canslim-screener/scripts/screen_canslim.py \
 **Option C: Sector-Specific**
 User can provide sector-focused list (Technology, Healthcare, etc.)
 
-**API Budget Considerations (Phase 3):**
-- 40 stocks × 7 FMP calls/stock = 280 API calls
-  - FMP: 7 calls/stock (profile, quote, income×2, historical_90d, historical_365d, institutional)
-  - Finviz: ~1.8 calls/stock (institutional ownership fallback, 2s rate limit, not counted in FMP budget)
-- Market data (^GSPC quote, ^VIX quote, ^GSPC 52-week history): 3 FMP calls
-- Total: ~283 FMP calls per screening run (exceeds 250 free tier)
-- **Recommendation**: Use `--max-candidates 35` for free tier (35 × 7 + 3 = 248 calls), or use a paid FMP plan (see `site.financialmodelingprep.com/pricing-plans` in a browser) for full 40-stock screening
+**Estimating FMP requests**
+
+With an empty cache, distinct stocks and successful first attempts, allow 3 shared
+requests (`^GSPC` and `^VIX` quotes, `^GSPC` history) plus 8 per stock (profile,
+quote, two statements, two histories, ownership summary and top holders).
+That means **283 for 35 stocks and 323 for the default 40**, both over a
+250-request allowance. A different `--rs-benchmark` adds one shared request.
+`--disable-rs` skips that extra request and the 365-bar history per stock,
+leaving 3 + 7 per stock and a neutral L score.
+
+Start with a small `--max-candidates` and leave room for older 13F quarters,
+legacy fallbacks and retries. Cache hits and early stops can reduce usage.
+The CLI shows an estimate before screening and counts actual FMP attempts,
+including failed requests. Both reports include these figures (JSON
+`metadata.fmp_requests`). Finviz requests are separate. Check provider billing
+in your account and review `evaluation_coverage` for missing data.
 
 ### Step 3: Execute CANSLIM Screening Script
 
@@ -268,9 +341,9 @@ python3 screen_canslim.py --disable-rs
 - L component requires 365-day historical data for each stock
 
 **Finviz Fallback Behavior:**
-- Triggers automatically when FMP `sharesOutstanding` unavailable
+- Tries Finviz when FMP data cannot establish the ownership percentage
 - Scrapes institutional ownership % from Finviz.com (free, no API key)
-- Increases I component accuracy from 35/100 (partial data) to 60-100/100 (full data)
+- If ownership remains unknown, the I component is unavailable in evaluation coverage
 - User sees: `✅ Using Finviz institutional ownership for NVDA: 68.3%`
 
 ### Step 4: Read and Parse Screening Results
@@ -378,7 +451,7 @@ Read `references/script_inventory.md` for what each script, calculator and suppo
   - Institutional holder endpoint documentation
   - Finviz fallback strategy explanation
   - Rate limiting strategy
-  - Cost analysis (Phase 3: ~283 FMP calls for 40 stocks, exceeds 250 free tier)
+  - Request estimates, measured attempts and endpoint restrictions
 
 - `references/interpretation_guide.md` (18KB) - User guidance
   - Portfolio construction rules
@@ -417,7 +490,7 @@ Read `references/implementation_notes.md` for Phase 3 implementation status, Fin
 
 **Version:** Phase 3.1 (multi-period RS)
 **Last Updated:** 2026-05-03
-**API Requirements:** FMP API (free tier: up to 35 stocks; a paid plan recommended for 40 stocks) + BeautifulSoup/requests/lxml for Finviz
+**API Requirements:** FMP API key + BeautifulSoup/requests/lxml for Finviz
 **Execution Time:** ~2 minutes for 40 stocks
 **Output Formats:** JSON + Markdown (now includes Summary Table and `schema_version: "3.1"`)
 **Components Implemented:** C, A, N, S, L, I, M (7 of 7, 100% coverage)

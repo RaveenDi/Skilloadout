@@ -1,10 +1,10 @@
 ---
 name: refactoring-patterns
-description: 'Apply named refactoring transformations to improve code structure without changing behavior. Use when the user mentions "refactor this", "code smells", "extract method", "replace conditional", "technical debt", "move method", "inline variable", "decompose conditional", or "clean up this messy code". Also trigger when cleaning up legacy code, preparing code for new features by restructuring, or identifying which transformation fits a specific code smell. Covers smell-driven refactoring, safe transformation sequences, and testing guards. For code-quality foundations, see clean-code. For managing complexity, see software-design-philosophy.'
+description: 'Load before you restructure, merge or split working code, or approve somebody''s cleanup, even when the user pastes all of it. Use for "refactor this", "remove this duplication" or "is this tidy-up safe to merge". Needs tests; if the code has none, see working-with-legacy-code.'
 license: MIT
 metadata:
   author: wondelai
-  version: "1.4.1"
+  version: "1.6.0"
 ---
 
 # Refactoring Patterns Framework
@@ -17,14 +17,39 @@ A disciplined approach to improving the internal structure of existing code with
 
 **The foundation:** Bad code is a natural consequence of delivering under time pressure, not a character flaw. Code smells are objective signals of degraded structure; the smell catalog tells you *where* to look, and the refactoring catalog tells you *what to do*.
 
+## Working a Case
+
+Work in this order:
+
+1. **Set the length first.** Plan the whole reply at about 85% of the user's limit, tables and messages included. Decide what to leave out before writing. To shorten, drop a whole point.
+2. **Plan a message with its own cap in sentences.** Allow one sentence of at most 15 words for every 20 words of the cap, and count the greeting and each list item as a sentence. A 200 word cap gives ten. Put in the finding, its effect and what the reader must do. The rest stays in the reply.
+3. **Test what the user believes.** Check each claim about the code ("dead", "thread safe", "only used here") against the code itself. Correct a wrong one early, with the line that disproves it. Answer each doubt with a plain yes or no and the reason, and name the parts you checked and found sound.
+4. **Write down today's behavior, faults included.** Cover limits, defaults, errors raised, rounding, call order, stored state, and anything outside the callers that depends on names or shape. Work the user's examples through by hand, in the unit the code uses, and name that unit in the table.
+5. **Pin it with tests before moving code.** Give expected figures from the current code. Test both sides of every limit, including limits in code whose tests you were not shown. Let each case exercise one rule and keep the other inputs neutral, so that a failure points to one cause. Mark the cases that fail on a faulty version. If a test stand-in is simpler than the real part, add one test against the real part.
+6. **Choose where each rule lives.** Keep a rule, its limit and the value it checks in one piece. For each new piece, say what it needs from the others and how it gets it. Before rejecting a piece the user asked for, list everything that could belong in it.
+7. **Order the steps.** Each one ships alone, moves one rule or one group of callers, and changes structure or behavior, never both. Check dates against a calendar, say what moves if a step slips, and say what undoing a step leaves behind, such as rows already migrated.
+8. **Keep fixes provisional until someone approves them.** Write "if approved by" and the name beside the step in the plan, and make it conditional in any message too. Say what happens to that step or date if the answer is no or late. Show the fix in code and list the expected figures it changes.
+9. **Cover the time around a fix.** Find out which earlier results the code will compute again, including ones created after the work started, and say how to keep those already issued. Say what will still go wrong until the fix is live and what to check by hand. If a stored record needs repair, make sure the method used does not change other state.
+10. **Finish the job in code.** Show the version that ships now and, if temporary flags or old names remain, the complete end state without them. Name the step that moves the callers and the tests and deletes the old helpers. Include every accessor that other code needs.
+
+Check before sending:
+
+- **Code:** read it as a compiler would. Every call matches its signature and no leftover helper uses an old one. A call that writes, sends or locks runs as often as it did before, and any calculation that ran before it still does.
+- **Tests:** every rule the user stated has a case. For a rule that says something does not apply, pick an input where it would show if it did. New test helpers fit the existing tests, or you say what must change.
+- **Amounts:** each has its period, group and unit, and says what is not counted. Take a difference between two results from the rounded figures people see. A range comes with its reason, in the message itself: which other rule in the code could shrink or raise it, and which records would settle it. Suggest comparing a few real records with the code before an amount goes to anyone else.
+- **Decisions:** one line each, with its own date and your recommendation. Do not group them under a shared deadline. If someone is relying on a wrong result right now, that decision comes first and is due today, and so is the reply to whoever reported the problem.
+- **Text to be sent on:** test each "every", "always" and "never" against a case where two effects pull in opposite directions. Promise nothing that is not agreed. Do not say when a gap began or whose it is unless the material shows it. Use no code terms for a reader who does not code.
+- **Wording:** leave out names of smells and refactorings unless the user uses them or the name saves an explanation.
+
 ## Scoring
 
-**Goal: 10/10.** Score structural quality by how many of the eight [Quick Diagnostic](#quick-diagnostic) rows pass — `score = round(passed / 8 × 10)`, adjusting down when a single smell is severe. Bands:
+**Goal: 10/10.** Score structural quality by how many of the eight [Quick Diagnostic](#quick-diagnostic) rows pass — `score = round(passed / 8 × 10)`, adjusting down when a single smell is severe. When only the code is available, leave out the rows about process (tests before you start, commit cadence) and divide by the rows left. Bands:
 - **9-10**: no obvious smells remain, each function does one thing, names reveal intent, duplication is eliminated, conditionals use polymorphism where apt, and tests cover the refactored paths.
-- **5-6**: a few smells remain (a Long Method, some duplication) but structure is mostly sound.
+- **7-8**: a couple of isolated smells remain; structure and tests are otherwise sound.
+- **4-6**: a few smells remain (a Long Method, some duplication) but structure is mostly sound.
 - **≤3**: pervasive smells — tangled conditionals, God classes, duplication everywhere — or no tests to refactor safely.
 
-Always state the current score, name the smells driving it down, and list the specific refactorings needed to reach 10/10.
+When the user asked for a score, a rating or an audit, state the current score, name the smells driving it down, and list the specific refactorings needed to reach 10/10, in plain words. For any other request, use the score to check your own work and leave it out of the reply.
 
 ## The Refactoring Patterns Framework
 
@@ -38,7 +63,6 @@ Six areas of focus for systematically improving code structure:
 
 **Key insights:**
 - Smells cluster into five families: Bloaters, Object-Orientation Abusers, Change Preventers, Dispensables, Couplers
-- Long Method is the most common smell; Duplicate Code is the most expensive
 - A method that needs a comment to explain *what* it does is a smell — extract and name the block instead
 - Shotgun Surgery (one change, many classes) and Divergent Change (one class, many reasons to change) are opposite signals of misplaced responsibilities
 - Primitive Obsession — raw strings/ints instead of small domain objects — spreads errors and duplication
@@ -61,7 +85,6 @@ See [references/smell-catalog.md](references/smell-catalog.md) when you need to 
 **Why it works:** Short methods with intention-revealing names eliminate comments, make bugs obvious at a glance, and enable reuse; a method call costs nothing to read when the name says everything.
 
 **Key insights:**
-- Extract Method is the single most important refactoring — master it first
 - Urge to write a comment? Extract the block and use the comment as the method name
 - Inline Method when the body is as clear as the name — indirection without value is noise
 - Replace Temp with Query for computed values used in multiple places; Split Temporary Variable when one temp serves two purposes
@@ -96,7 +119,7 @@ See [references/composing-methods.md](references/composing-methods.md) when appl
 |---------|---------|---------|
 | Method envies another class | Move Method | `calculateShipping()` from `Order` to `ShippingPolicy` |
 | God class 500+ lines | Extract Class | Pull `Address` fields/methods into own class |
-| Client calls `a.getB().getC()` | Hide Delegate | Add `a.getCThroughB()` |
+| Client calls `a.getB().getC()` | Hide Delegate | Add `a.getC()`, which forwards to B |
 | Class only forwards calls | Remove Middle Man | Let client call the delegate directly |
 
 See [references/moving-features.md](references/moving-features.md) when deciding where a responsibility belongs — mechanics for Move Method/Field, Extract/Inline Class, Hide Delegate, and Remove Middle Man.
@@ -135,7 +158,7 @@ See [references/organizing-data.md](references/organizing-data.md) when replacin
 - Decompose Conditional: extract condition, then-branch, and else-branch into named methods
 - Consolidate Conditional Expression: merge conditions with the same result into one named check
 - Replace Nested Conditional with Guard Clauses: handle edge cases early and return, keeping the main path unindented
-- Replace Conditional with Polymorphism is the gold standard for type-based conditionals
+- Replace Conditional with Polymorphism when the same type check recurs and the branches hold real logic; leave a single simple switch alone
 - Introduce Special Case (Null Object) eliminates scattered `if (x == null)` checks; Introduce Assertion makes assumptions fail fast
 
 **Code applications:**
@@ -182,7 +205,6 @@ See [references/refactoring-workflow.md](references/refactoring-workflow.md) bef
 | Refactoring while adding features | Two hats at once — neither change verifiable | Refactor first (commit), then add feature (commit) |
 | Renaming without updating callers | Broken build or dead code | Use IDE rename; search all references |
 | Extracting too many tiny methods | Indirection without clarity when names are poor | Each name must remove the need to read the body |
-| Ignoring the smell catalog | Reinvents fixes instead of applying proven recipes | Learn named smells; each maps to refactorings |
 | Refactoring doomed code | Polish on condemned code is waste | Check the code's lifespan justifies the investment |
 | Optimizing while refactoring | Conflates clarity with performance | Clarity first, then profile, then optimize hot path |
 
@@ -194,7 +216,7 @@ See [references/refactoring-workflow.md](references/refactoring-workflow.md) bef
 | Can you name the smell you're fixing? | Refactoring by instinct, not catalog | Identify the smell, apply its prescribed refactoring |
 | Is each method under ~10 lines? | Long Methods likely | Extract Method into named steps |
 | Does each class have one reason to change? | Divergent Change or Large Class | Extract Class to separate responsibilities |
-| Are there duplicated code blocks? | The most expensive smell | Extract shared logic into common method/base class |
+| Is the code free of duplicated blocks? | Duplicated Code: the most expensive smell | Extract shared logic into common method/base class |
 | Do conditionals use polymorphism where apt? | Switch Statements remain | Replace Conditional with Polymorphism |
 | Are you committing after each step? | Risk losing work, mixing changes | Commit after every green-to-green transformation |
 | Is the code easier to read after your change? | Refactoring added complexity | Revert and try a different approach |
@@ -203,9 +225,9 @@ See [references/refactoring-workflow.md](references/refactoring-workflow.md) bef
 
 The definitive guides to improving existing code:
 
-- [*"Refactoring: Improving the Design of Existing Code (2nd Edition)"*](https://www.amazon.com/Refactoring-Improving-Existing-Addison-Wesley-Signature/dp/0134757599?tag=wondelai00-20) by Martin Fowler
-- [*"Working Effectively with Legacy Code"*](https://www.amazon.com/Working-Effectively-Legacy-Michael-Feathers/dp/0131177052?tag=wondelai00-20) by Michael Feathers (companion for code without tests)
-- [*"Clean Code: A Handbook of Agile Software Craftsmanship"*](https://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882?tag=wondelai00-20) by Robert C. Martin (complementary naming and style principles)
+- [*"Refactoring: Improving the Design of Existing Code (2nd Edition)"*](https://www.amazon.com/Refactoring-Improving-Existing-Addison-Wesley-Signature/dp/0134757599) by Martin Fowler
+- [*"Working Effectively with Legacy Code"*](https://www.amazon.com/Working-Effectively-Legacy-Michael-Feathers/dp/0131177052) by Michael Feathers (companion for code without tests)
+- [*"Clean Code: A Handbook of Agile Software Craftsmanship"*](https://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882) by Robert C. Martin (complementary naming and style principles)
 
 ## About the Author
 

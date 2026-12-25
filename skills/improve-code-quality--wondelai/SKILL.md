@@ -1,27 +1,48 @@
 ---
 name: improve-code-quality
-description: 'Guided journey from a working-but-untested vibe-coded prototype to a production-ready product with tests, clean structure, a business-rules boundary, and resilience at scale. Orchestrates nine skills phase by phase - working-with-legacy-code, clean-code, refactoring-patterns, software-design-philosophy, clean-architecture, pragmatic-programmer, release-it, system-design, ddia-systems - asking the user questions at every decision point and recording results in the project docs/ folder (TESTING.md, TECH-DEBT.md, IMPROVE-CODE-QUALITY-PLAN.md) so the journey resumes across sessions. Use when the user wants to harden an AI-generated prototype, add tests before refactoring, make code safe to change, or says ''this works on my machine but I am scared to touch it''. For an aged codebase, remove-technical-debt; for greenfield structure, design-code-architecture; for a product and UX pass, improve-app; to optimize speed and structure, architecture-optimization. For one framework in isolation, invoke that skill directly.'
+description: 'Load before you judge if an AI-built app is safe to launch, add tests before changing it, or make a prototype production-ready, even with all the facts given. Use for "I''m scared to change it" or "is it safe to launch". Old, large codebase nobody dares touch: remove-technical-debt.'
 license: MIT
 metadata:
   author: wondelai
-  version: "1.0.2"
+  version: "1.2.0"
 ---
 
 # Improve Code Quality
 
-Turn a working-but-untested vibe-coded prototype into a product you can ship and operate. This is an
-interactive, resumable journey of nine phases: the agent asks before every decision and records the
-outcome in your project's `docs/` folder, so you can stop after any phase and pick up later. A
-week-old prototype is already legacy code — so the first move is a safety net, and every phase after
-it is verifiable because of that net.
+Turn a working-but-untested vibe-coded prototype into a product you can ship and operate. There are
+two ways to use this skill. For a concrete request (a fix, a verdict, tests, a release plan), follow
+Working a Case and answer it in one reply. For a full clean-up inside a project, run the resumable
+journey of nine phases: the agent asks before every decision and records the outcome in `docs/`.
 
 ## Core Principle
 
 **A week-old untested prototype is already legacy code: flip tactical to strategic — safety net
-first, then readability, structure, and production hardening in order.** This skill sequences the
-phases, asks the decision questions, and records every choice in `docs/`. The constituent skills
-carry the method — invoke them rather than improvising their frameworks. Skipping ahead (refactoring
-before tests, scaling before sizing) is the exact failure mode this ordering exists to prevent.
+first, then readability, structure, and production hardening in order.** Skipping ahead (refactoring
+before tests, scaling before sizing) is the exact failure mode this ordering exists to prevent. In
+the full journey, the constituent skills carry the method, so invoke them for each phase.
+
+## Working a Case
+
+Answer what was asked, in the user's order. No tracker, intake questions or `docs/` files unless they want the full journey. Unless asked, don't mention this skill, its phases, or what you used or skipped. Open with the decision or the main finding. State once, briefly, what you could not run.
+
+1. **Trace first.** Walk the user's real examples through the code in order, carrying over any state that survives between calls. List every fault, including those nobody asked about. For each key figure, give what the code produced and what the rule requires.
+2. **Check what the user believes.** Passing tests and quiet users don't prove the code is right. Correct a wrong belief early, with the line or record that disproves it. An outside rule or contract outranks what the code, its tests or its docs say.
+3. **Stop the harm today.** Say what to do before the fix is live, without waiting for a developer. Hold the stopgap against every fault on your list and say what it leaves open. If people's data or money stays exposed, switch that part off until the checks pass, not just until the code is in.
+4. **Find everyone affected,** not only the person who complained. State plainly what each is owed or must be told, and which amounts depend on a decision still open. Say how to find the other past cases.
+5. **Make the smallest fix.** Give complete code to paste in. Name each change beyond the request and why it is needed. Keep any rewrite separate and later, and say if it is not worth doing.
+6. **Trace your own fix too.** Try normal, boundary, repeated and recovered cases, and data saved before the change. Look for other rules that now flip because a value changed, and for repeats that never stop. Fix a side effect if it is small. Otherwise describe it exactly and recommend what to do.
+7. **Make outside effects safe to repeat.** For anything that sends, charges or writes elsewhere: record the intent first, keep one key per intended action through every retry, reject a reused key with changed details, and let only one recovery run take an item. Anyone told to wait must hear the result, good or bad.
+8. **Write tests that isolate.** Replay the real failure first, covering every serious fault in it. Then test one fault at a time, with inputs that reach the faulty line. Give no more tests than the user asked for. Say which tests must fail on the old code and which must pass on both. Compare old and new code over a wide range of inputs. For access rules, include a wrong caller who is close to the rightful one. A test of the fix must not demand behavior you call a flaw. A characterization test may pin a known flaw, so that any change shows, but label it as a flaw.
+9. **Order the release.** Rehearse on a copy before the release window. Test any data conversion script, have it report duplicates and unmatched rows, and reconcile its counts. Then stop, back up, switch, and check known cases. A rollback keeps data written since the switch and brings the stopgap back.
+10. **Set stop rules.** Add up the hours people really have. For each check, say what happens if it fails, who decides and by when, early enough to act. Know who can switch the system off when the developer is away.
+
+Before sending, check:
+
+- **Length.** Decide what to leave out before writing. Plan for about 85% of any limit, tables and drafts included. Cut general advice first.
+- **Fallbacks.** No "go ahead anyway" may break something the user said must stay true, or rely on the very thing that failed its check.
+- **Figures.** Recalculate each amount and recount the tests you say will pass or fail. Never call untested code proven.
+- **Loose ends.** Every person, date, absence, rule and odd remark in the material is used or answered. Open decisions stay with their owner.
+- **Text to send.** It admits a known fault that affects the reader, claims only what is confirmed, and promises only what is agreed.
 
 ## Journey Map
 
@@ -38,6 +59,8 @@ before tests, scaling before sizing) is the exact failure mode this ordering exi
 | 9 | ddia-systems | Is the data layer correct and durable under concurrency? | Extends docs/ARCHITECTURE.md |
 
 ## Operating Rules
+
+These rules, the intake and the phases apply only to the full guided journey. For a direct request, follow [Working a Case](#working-a-case).
 
 1. **Resume first.** Before anything else, read `docs/IMPROVE-CODE-QUALITY-PLAN.md` and every artifact in the Journey Map. If the tracker exists, summarize the journey state in 3-5 lines and ask which phase to enter. Done when the user has confirmed an entry point. A journey with a tracker is resumed, never restarted.
 2. **Intake on first run only.** No tracker: run the Intake below, then create `docs/IMPROVE-CODE-QUALITY-PLAN.md` with every phase statused `pending | in-progress | awaiting-evidence | done | deferred: reason | skipped: reason`. Done when the tracker exists and the user has confirmed the phase plan.
@@ -58,9 +81,9 @@ Ask these before creating the tracker:
 4. What is the stack — framework, ORM, database? (gates Phases 5 and 9 — the boundary and data decisions)
 5. Is this in production with real user data, and roughly how many active users or requests? (gates Phases 7-9 — resilience is requirements-driven)
 6. What outbound dependencies does it call — third-party APIs, payments, email, queues? (gates Phase 7 — the integration-point audit)
-7. How much of the journey do you want now? (Phases 1-3 before real users; Phase 7 before launch; Phases 8-9 track actual growth)
+7. How much of the journey do you want now? (Phases 1-3 before real users; Phase 7 before launch; Phase 8 and Phase 9's storage choices track actual growth)
 
-Phase-skip heuristics: skip Phases 8-9 when real load is far below any scaling threshold (start with requirements, not solutions — don't build for 50k users while at 50). Phase 7 is not optional once real users exist — timeouts and a circuit breaker are table stakes even at low traffic (it may stay `deferred: reason`, never `skipped`). Never skip Phase 1; it is the gate. Then create the tracker from the template and confirm the plan.
+Phase-skip heuristics: skip Phase 8 and Phase 9's storage choices when real load is far below any scaling threshold (start with requirements, not solutions — don't build for 50k users while at 50). Keep Phase 9's isolation and locking check whenever the app takes payments, bookings, stock, or balances: two concurrent requests are enough to corrupt them. Phase 7 is not optional once real users exist — timeouts and a circuit breaker are table stakes even at low traffic (it may stay `deferred: reason`, never `skipped`). Never skip Phase 1; it is the gate. Then create the tracker from the template and confirm the plan.
 
 Done when `docs/IMPROVE-CODE-QUALITY-PLAN.md` exists with every phase statused and the user has confirmed the plan.
 
@@ -227,19 +250,20 @@ token bucket returning `429 Retry-After`).
 **Purpose:** Protect the data that outlives the code — correctness under concurrency, and datastore choices made by requirement, not habit.
 
 **Brief (fallback):** Data outlives code. Most databases default to read-committed or snapshot, not
-serializable — naive read-then-write triggers write skew (two requests both selling the last item).
+serializable — a naive read-then-write loses updates (two requests both selling the last item) or,
+when the rule spans several rows, causes write skew.
 Fix explicitly with `SELECT ... FOR UPDATE` or a serializable transaction; know your actual default.
 Replication lag means read-your-writes and monotonic-reads must be deliberate once replicas exist.
 Match data model to access pattern; polyglot persistence is often correct; separate system-of-record
 from derived data (CDC / event sourcing) rather than dual writes.
 
-**Invoke:** Use the `ddia-systems` skill with the database from intake and the replica plan from Phase 8. Ask it to find write-skew-prone read-then-write paths, state the actual default isolation level and its anomalies, and fix the risky paths.
+**Invoke:** Use the `ddia-systems` skill with the database from intake and the replica plan from Phase 8. Ask it to find read-then-write paths prone to lost updates or write skew, state the actual default isolation level and its anomalies, and fix the risky paths.
 
 **Decide with the user:** Which paths need locking versus a serializable transaction, and whether a new workload (search, feed) justifies a second datastore kept in sync by CDC.
 
 **Artifact:** Extend docs/ARCHITECTURE.md `## Data & Storage Decisions` with the isolation level, locked paths, and any polyglot / derived-data choices; log the reasoning in `## Decision Log`. Update the tracker.
 
-**Done when:** the default isolation level is documented, every write-skew-prone path is locked or made serializable, and any new datastore has a defined sync mechanism.
+**Done when:** the default isolation level is documented, every path prone to lost updates or write skew is locked or made serializable, and any new datastore has a defined sync mechanism.
 
 ## Optional Phases
 
@@ -258,11 +282,11 @@ Optional phases follow the same operating rules — load and use each listed ski
 | Calling external APIs with no timeout | In Phase 7 (release-it) add connect + read timeouts on every outbound call, plus a circuit breaker on critical dependencies. |
 | Scaling before sizing anything | Do back-of-envelope estimation first (system-design); the numbers usually say a cache and a read replica are years of runway. |
 | Mistaking microservices for architecture | Apply the Dependency Rule inside the service first (clean-architecture); services sharing one data model are a distributed monolith. |
-| Assuming the database is serializable | Check the actual default isolation level and lock read-then-write paths (ddia-systems) — write skew passes every single-user test. |
+| Assuming the database is serializable | Check the actual default isolation level and lock read-then-write paths (ddia-systems) — lost updates and write skew pass every single-user test. |
 
 ## Completing the Journey
 
-Ship in order, not all at once: Phases 1-3 (net, readability, refactoring) belong before real users arrive; the Phase 5 boundary pays off most before the codebase doubles again; harden Phase 7 before launch (timeouts and a breaker are not optional even at low traffic); let Phases 8-9 track your actual growth numbers.
+Ship in order, not all at once: Phases 1-3 (net, readability, refactoring) belong before real users arrive; the Phase 5 boundary pays off most before the codebase doubles again; harden Phase 7 before launch (timeouts and a breaker are not optional even at low traffic); let Phase 8 and the storage half of Phase 9 track your actual growth numbers — the Phase 9 locking check comes with the first payment, booking, or stock count.
 
 Exit checklist — every box tied to an artifact:
 
@@ -272,4 +296,4 @@ Exit checklist — every box tied to an artifact:
 - [ ] Database isolation level known and read-then-write paths locked (ARCHITECTURE.md Data & Storage Decisions).
 - [ ] No untracked hacks remain; every deferred item is a Debt Ledger row with priority (TECH-DEBT.md).
 
-Close the tracker: every phase `done` or `skipped: reason`, with remaining Next Actions carried into the TECH-DEBT.md Debt Ledger so nothing is lost. Then route forward: when the codebase is old and large rather than young and messy, continue with the `remove-technical-debt` skill; when the next system deserves deliberate structure from day one, continue with the `design-code-architecture` skill.
+Close the tracker: every phase `done`, `skipped: reason`, or `deferred: reason`, with remaining Next Actions carried into the TECH-DEBT.md Debt Ledger so nothing is lost. Then route forward: when the codebase is old and large rather than young and messy, continue with the `remove-technical-debt` skill; when the next system deserves deliberate structure from day one, continue with the `design-code-architecture` skill.

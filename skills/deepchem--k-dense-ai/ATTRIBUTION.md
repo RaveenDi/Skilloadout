@@ -2,7 +2,7 @@
 
 - **Item:** Deepchem (`deepchem`)
 - **Original source:** https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/deepchem
-- **Repository:** https://github.com/K-Dense-AI/scientific-agent-skills @ `157fc7be3a4b`
+- **Repository:** https://github.com/K-Dense-AI/scientific-agent-skills @ `e4e38c16181e`
 - **License:** MIT (resolved via frontmatter)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.

@@ -61,7 +61,7 @@ else
     RESOLVER="${SCRIPT_DIR}/resolve-plan-dir.sh"
     RESOLVED_DIR=""
     if [ -f "${RESOLVER}" ]; then
-        RESOLVED_DIR="$(sh "${RESOLVER}" 2>/dev/null)"
+        RESOLVED_DIR="$(sh "${RESOLVER}" --include-pinned-root 2>/dev/null)"
         if [ -z "$RESOLVED_DIR" ] && [ "$(sh "${RESOLVER}" --check-ambiguity 2>/dev/null)" = "PWF_PLAN_AMBIGUOUS_V1" ]; then
             [ "$VALIDATE" -eq 1 ] && { echo "[planning-with-files] Plan format invalid: select one plan before validation." >&2; exit 1; }
             exit 0
@@ -221,11 +221,11 @@ PLAN_COUNTS=$(LC_ALL=C awk '
         { sub(/\r$/, "") }
         scan_plan_line($0) { next }
         { $0 = visible_line }
-        /^ ? ? ?### Phase([0-9:]|-[0-9])/ { finish_phase(); malformed_heading = 1; next }
-        /^ ? ? ?### Phase([ \t]|$)/ {
+        /^ ? ? ?###[ \t]+Phase([0-9:]|-[0-9])/ { finish_phase(); malformed_heading = 1; next }
+        /^ ? ? ?###[ \t]+Phase([ \t]|$)/ {
             finish_phase(); total++; in_phase = 1; heading = $0
         }
-        !/^ ? ? ?### Phase([ \t]|$)/ && /^ ? ? ?(###|##|#)([ \t]|$)/ { finish_phase() }
+        !/^ ? ? ?###[ \t]+Phase([ \t]|$)/ && /^ ? ? ?(###|##|#)([ \t]|$)/ { finish_phase() }
         in_phase {
             read_status($0)
             if (open_task) has_open_item = 1
@@ -269,7 +269,7 @@ advisory_report() {
         echo "[planning-with-files] Plan format or read error: phase completion unavailable."
     elif [ "$COMPLETE" -eq "$TOTAL" ] && [ "$TOTAL" -gt 0 ]; then
         [ "$GATE" -eq 1 ] && return 0
-        echo "[planning-with-files] ALL PHASES COMPLETE ($COMPLETE/$TOTAL). If the user has additional work, add new phases to task_plan.md before starting."
+        echo "[planning-with-files] ALL PHASES COMPLETE ($COMPLETE/$TOTAL). Phase count only. Verify each deliverable against current evidence. If the user has additional work, add new phases to task_plan.md before starting."
     else
         echo "[planning-with-files] Task in progress ($COMPLETE/$TOTAL phases complete). Update progress.md before stopping."
         if [ "$UNCHECKED_PHASE" -eq 1 ]; then
@@ -468,12 +468,9 @@ json_escape() {
         | tr '\001-\037' ' '
 }
 
-# first_in_progress_phase: heading text of the first phase whose Status is
-# in_progress. Reads the plan top-to-bottom, remembers the most recent
-# "### " heading, and prints it (with the "### " prefix stripped) at the first
-# in_progress status line. Plain text only — no plan body beyond the heading.
+# Strip the Markdown prefix from the active heading on the second line.
 first_in_progress_phase() {
-    printf '%s\n' "$PLAN_COUNTS" | sed -n '2s/^ *### //p'
+    printf '%s\n' "$PLAN_COUNTS" | sed -n '2s/^ *###[[:blank:]][[:blank:]]*//p'
 }
 
 PHASE_NAME="$(first_in_progress_phase)"

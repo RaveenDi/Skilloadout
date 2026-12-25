@@ -35,6 +35,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "pre_enrichment_limit": 180,
     "seed_limit_cap": 200,
     "quality_probe_limit": 35,
+    "quality_probe_income_statement": True,
     "candidate_packet_reserve_calls": 30,
     "retry_reserve_calls": 25,
     "exact_liquidity_limit": 40,
@@ -358,6 +359,8 @@ def _persist_partial_snapshot_diagnostic(
 def _invalidate_final_screen_audit(audit: Mapping[str, Any]) -> dict[str, Any]:
     """Make a pre-packet screen audit explicitly non-authoritative."""
     invalidated = dict(audit)
+    # An interrupted run has no authoritative screen, so it claims no coverage.
+    invalidated.pop("evaluation_coverage", None)
     invalidated.update(
         {
             "status": "incomplete",
@@ -458,6 +461,17 @@ def _path_is_within(path: Path, parent: Path) -> bool:
     return True
 
 
+def quality_probe_income_statement_enabled(config: Mapping[str, Any]) -> bool:
+    """Return whether the quality probe may call the annual income statement."""
+    value = config.get("quality_probe_income_statement", True)
+    if not isinstance(value, bool):
+        raise ValueError(
+            "quality_probe_income_statement must be a boolean, "
+            f"got {type(value).__name__}: {value!r}"
+        )
+    return value
+
+
 def load_config(path: Path | None) -> dict[str, Any]:
     config = json.loads(json.dumps(DEFAULT_CONFIG))
     if path is None:
@@ -470,6 +484,7 @@ def load_config(path: Path | None) -> dict[str, Any]:
             config[key].update(item)
         else:
             config[key] = item
+    quality_probe_income_statement_enabled(config)
     return config
 
 

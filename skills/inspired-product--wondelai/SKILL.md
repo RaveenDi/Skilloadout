@@ -1,10 +1,10 @@
 ---
 name: inspired-product
-description: 'Build empowered product teams using discovery and delivery dual-track. Use when the user mentions "product discovery", "empowered teams", "feature factory", "opportunity assessment", "product vision", "product strategy", "what should we build", or "our roadmap is just a feature list". Also trigger when restructuring teams away from output-driven models, or deciding what to build next based on outcomes. Covers discovery techniques, team structure, opportunity assessment, vision/strategy, and continuous delivery. For customer interviews, see mom-test. For ongoing discovery systems, see continuous-discovery.'
+description: 'Load before you judge a product idea, plan a roadmap, staff product teams or write a product vision, even when the user supplies all the facts. Use for "our roadmap is just a feature list" or "should we build this". For a weekly customer research habit, see continuous-discovery.'
 license: MIT
 metadata:
   author: wondelai
-  version: "1.4.0"
+  version: "1.6.0"
 ---
 
 # Empowered Product Teams Framework
@@ -17,9 +17,31 @@ Framework for building products customers love through empowered teams that own 
 
 Most product failures come not from bad engineering or design but from building things nobody wants. Feature teams receive roadmaps and execute; empowered teams receive objectives and discover solutions. The difference between a feature factory and an innovation engine is whether teams are missionaries (driven by vision and empathy) or mercenaries (driven by a handed-down backlog).
 
+## Working a Case
+
+Work through the steps that fit the request and keep them out of the reply. Use the user's own words and headings, not this skill's terms. A check should change a line, not add a section.
+
+1. **Set the length before you write.** You cannot count words while writing, and drafts land above their aim. Plan the whole reply at about 85% of the user's limit, with headings, tables and drafts included. Do the same for each message or page with its own limit; for a range, aim at the middle. Give each requested part a share, then decide what to leave out: repeated facts, second examples and side risks that change no decision.
+2. **Collect claims and loose facts.** List each claim the leader or stakeholder makes, and each person, date, absence, contract term and odd remark. Each one that affects the decision gets an answer or a place in the plan. Correct a wrong belief with the evidence beside it. Say so when two claims in one plan pull against each other.
+3. **Redo the sums from the raw data.** Keep one period, one group and one unit per figure, and check that each input is what its label says. Apply your own assumptions, such as a minimum team size, to every option you compare. If a fixed commitment changes the result, show the result with and without it.
+4. **Weigh the evidence.** Repeated paid use beats a free trial, and a free trial beats stated interest. Two things moving together, or a reason people give, is a lead and not proof. Name the quickest check that could prove you wrong before the decision.
+5. **Separate obligations from ideas.** For an obligation set by law or contract, read what is actually owed, find the smallest thing that meets it, and set a date with slack that engineering confirms. If that is less than somebody promised, the customer must agree before the plan is presented as settled. Name who asks, and what a refusal costs. Everything else is an idea to test, including the ones aimed at the right problem. Give ideas a decision date, not a delivery date.
+6. **Give each team a problem, a number and a reading date.** Every team gets one; where none exists yet, propose a draft and mark it as yours. Pick an early measure the team can move, say how to check that it predicts the business result, and name what it misses. Count only customers or cases that began after the change could reach them, and read the number once the last of them has had time to show the result. Set an earlier date to review what was tried. Share obligations out so that they do not crowd out the biggest problem, and check whether one depends on another team's work.
+7. **Staff each team before it starts.** Name who decides what to build, who designs and who builds, and check that the mix can release without borrowing people. Set start dates from hiring times and absences. A team with a gap starts later or takes limited work, and the reply says which work. Somebody unproven in a role gets a trial with a review date, away from the most important goal if the staffing allows. Hand over knowledge held by one person first.
+8. **Make a test settle the decision.** Fix the go, stop and in-between results in advance. Take the go figure from what the investment needs to pay back, not from what the pilot reached, and give any separate commitment its own figure. Say which income counts towards it, record that income in the test, and check that the sample, price and budget can produce it. Keep two tests out of the same group, add a comparison group where you can, and measure whether the promised service was delivered.
+9. **Make a vision a scene and a principle a choice.** Show one customer's day, keep to the story to the end, and remove any moment that breaks its own promise. Each principle grows out of the scene, settles a live argument and names its cost. Try it on an awkward case: whom does it leave out, and what unrelated work would it block? The verdict on each project must match the principles. If work goes in stages, say what result opens the next stage.
+10. **Plan for no.** For each person in a new role, approval or target, say what happens if it fails. The fallback must pass the same staffing rule and budget as the plan.
+
+Before sending, check:
+
+- **Text in the user's name:** state as fact only what is settled. Unconfirmed dates, work nobody has agreed to do and terms the other side has not accepted are proposals. Give the actual dates and the decision needed, include the most urgent request, and correct any wrong input the reader's plan rests on. Answer their strongest argument in one respectful sentence.
+- **Pages that travel alone:** a page that others will read without your notes carries its main evidence itself.
+- **Judgment:** mark which targets, dates and budget splits are yours and who must confirm them. No recommendation may ignore a caveat in the same reply.
+- **People:** say who must hear the change before it is public, and from whom. Do not send the user around their own boss.
+
 ## Scoring
 
-**Goal: 7/7.** Score product team structures, discovery practices, or delivery processes by the Quick Diagnostic below -- **1 point per satisfied row**, scored 0-7. Bands: **6-7** = empowered teams own outcomes and discovery runs continuously with engineers; **4-5** = discovery happens but inconsistently, or teams own output with partial outcome accountability; **<=3** = a feature factory: teams receive a roadmap of dated features and skip discovery. Always state the current score and the specific failed diagnostic rows to fix to reach 7/7.
+**Goal: 10/10.** Score product team structures, discovery practices, or delivery processes by the seven-row Quick Diagnostic below: `score = round(rows satisfied / 7 × 10)`. Bands: **9-10** (6-7 rows) = empowered teams own outcomes and discovery runs continuously with engineers; **7-8** (5 rows) = the model is in place with one or two weak habits; **5-6** (4 rows) = discovery happens but inconsistently, or teams own output with partial outcome accountability; **<=4** (0-3 rows) = a feature factory: teams receive a roadmap of dated features and skip discovery. When the user asked for a score, a rating or an audit, state the current score and the specific failed diagnostic rows to fix to reach 10/10, in plain words. For any other request, leave the score out of the reply.
 
 ## Framework
 
@@ -32,7 +54,7 @@ Most product failures come not from bad engineering or design but from building 
 **Key insights:**
 - Discovery answers four risks: value (will customers use it?), usability (can they figure it out?), feasibility (can we build it?), viability (does it work for the business?)
 - Discovery output is validated ideas backed by evidence, not PRDs or specifications
-- Run 10-20 discovery iterations per feature that reaches delivery -- most ideas won't work, so fail fast and cheap
+- Aim for 10-20 discovery iterations per week, where an iteration tries at least one new idea or approach -- most ideas won't work, so fail fast and cheap
 - Discovery is not a phase; it runs continuously alongside delivery, with engineers participating
 
 **Product applications:**
@@ -40,7 +62,7 @@ Most product failures come not from bad engineering or design but from building 
 | Context | Application | Example |
 |---------|-------------|---------|
 | New feature | Validate all four risks before committing | Prototype-test onboarding flow with 5 users before building |
-| Roadmap prioritization | Prioritize strongest discovery evidence | Ship the feature with 4/5 successful user tests, not the CEO's request |
+| Roadmap prioritization | Prioritize strongest discovery evidence | Back the idea customers paid for in a trial over the one they only said they liked |
 | Sprint planning | Feed backlog from validated discovery output | Only discovery-tested items enter the sprint |
 
 **Ethical boundary:** Never cherry-pick discovery evidence to justify a conclusion you already chose; report the tests that failed alongside the ones that passed.
@@ -79,7 +101,7 @@ See [references/empowered-teams.md](references/empowered-teams.md) when staffing
 **Why it works:** Ideas are assumptions; without rapid testing, teams build for months on untested assumptions and discover failure only after launch. Discovery techniques compress learning cycles from months to days.
 
 **Key insights:**
-- Prototypes are the primary tool: high-fidelity for usability, live-data for feasibility, Wizard of Oz for value
+- Prototypes are the primary tool: high-fidelity user prototypes for usability, engineer-built feasibility prototypes for technical risk, live-data or Wizard of Oz prototypes for value
 - Test with real target users, not colleagues; qualitative testing (5 users) reveals problems, quantitative validates at scale
 - Interview for behavior (what they did), not opinion (what they say they want)
 - Data reveals patterns but not causes -- pair it with qualitative discovery
@@ -91,10 +113,10 @@ See [references/empowered-teams.md](references/empowered-teams.md) when staffing
 |---------|-------------|---------|
 | Early idea | Opportunity assessment before design work | Who is it for, what problem, how will we measure success? |
 | Usability | High-fidelity prototype with 5 target users | Clickable Figma prototype testing task completion |
-| Value | Fake door or Wizard of Oz test | Button for unbuilt feature, measure click-through |
+| Value | Fake door or Wizard of Oz test | Button for unbuilt feature: clicks show interest, only payment or repeat use shows value |
 | Feasibility | Engineering spike | Two-day investigation of real-time sync risk |
 
-**Ethical boundary:** Never deceive users beyond what valid results require -- Wizard of Oz prototypes are acceptable; collecting payment for non-existent products is not.
+**Ethical boundary:** Never deceive users beyond what valid results require -- Wizard of Oz prototypes are acceptable; taking money for a product that isn't built yet is acceptable only when the buyer is told so and can get a refund.
 
 ### 4. Opportunity Assessment
 
@@ -138,9 +160,9 @@ See [references/stakeholder-management.md](references/stakeholder-management.md)
 
 | Context | Application | Example |
 |---------|-------------|---------|
-| Company alignment | Vision aligns all teams on a shared future | "Every small business can access world-class financial tools" |
+| Company alignment | Vision aligns all teams on a shared future | A nurse ends the shift with every patient note already written, and goes home on time |
 | Team autonomy | Strategy scopes each team's focus | "This quarter: cut mid-market churn via top 3 pain points" |
-| Decision-making | Principles resolve tradeoffs | "When in doubt, choose simplicity over power" |
+| Decision-making | Principles resolve tradeoffs | "We support few languages and do each one fully, even when that loses us a market" |
 
 **Ethical boundary:** Never present a vision you know is unachievable to motivate teams or attract investment.
 
@@ -176,11 +198,8 @@ See [references/case-studies.md](references/case-studies.md) when you want a wor
 | Mistake | Why It Fails | Fix |
 |---------|-------------|-----|
 | Treating PMs as project managers | Order-takers with no ownership of value or viability | Hire for customer knowledge, data fluency, business acumen; hold accountable for outcomes |
-| Skipping discovery | Months of engineering on features nobody wants | Require validated evidence before ideas enter the delivery backlog |
-| Measuring output, not outcomes | Teams optimize shipping speed over customer value | Define success as adoption, retention, revenue impact |
 | Handing teams solutions, not problems | Feature factories with no motivation or creativity | Assign objectives and key results; let teams discover solutions |
-| Isolating engineers from customers | Best source of innovation never sees the problem | Include engineers in interviews, discovery, prototype testing |
-| Roadmaps of promised features with dates | Commitments calcify before discovery can validate | Use outcome-based roadmaps: problems to solve, not features |
+| Roadmaps of promised features with dates | Commitments calcify before discovery can validate | Use outcome-based roadmaps: problems to solve, with dates for results. Keep delivery dates for the few real obligations, once engineers have confirmed them |
 
 ## Quick Diagnostic
 
@@ -203,4 +222,4 @@ For the complete methodology, case studies, and deeper insights:
 
 ## About the Author
 
-**Marty Cagan** is the founder of Silicon Valley Product Group (SVPG) and a former VP of Product at eBay, with senior product roles at HP, Netscape, and AOL. His book *Inspired* (2008; 2nd ed. 2017) became the definitive guide to modern product management, and *Empowered* (2020) extends the framework to product leadership. Through SVPG he coaches product teams from startups to Fortune 500 enterprises.
+**Marty Cagan** is the founder of Silicon Valley Product Group (SVPG) and a former senior vice president of product and design at eBay, after product leadership at Netscape and engineering at HP Labs. His book *Inspired* (2008; 2nd ed. 2017) became the definitive guide to modern product management, and *Empowered* (2020) and *Transformed* (2024) extend the framework to product leadership and to moving a company to the product model. Through SVPG he coaches product teams from startups to Fortune 500 enterprises.

@@ -1,8 +1,8 @@
 # Attribution
 
 - **Item:** Mem Search (`mem-search`)
-- **Original source:** https://github.com/thedotmack/claude-mem/tree/main/cowork/skills/mem-search
-- **Repository:** https://github.com/thedotmack/claude-mem @ `3e78a796177c`
+- **Original source:** https://github.com/thedotmack/claude-mem/tree/main/plugin/skills/mem-search
+- **Repository:** https://github.com/thedotmack/claude-mem @ `d027f9e72547`
 - **License:** Apache-2.0 (resolved via repo-file)
 
 Mirrored verbatim by Skill Loadout (skillloadout.com); all credit belongs to the original authors.
